@@ -1,0 +1,122 @@
+"use client";
+
+import { useCartStore } from "@/store/cartStore";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+export default function CheckoutPage() {
+  const router = useRouter();
+  const { items, totalPrice, clearCart } = useCartStore();
+  const [mounted, setMounted] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  if (items.length === 0) {
+    router.push('/cart');
+    return null;
+  }
+
+  const subtotal = totalPrice();
+  const shipping = subtotal > 50 ? 0 : 4.99;
+  const total = subtotal + shipping;
+
+  const handleCheckout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsProcessing(true);
+    
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items,
+          successUrl: `${window.location.origin}/checkout/success`,
+          cancelUrl: `${window.location.origin}/cart`,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      const { url } = await response.json();
+      
+      if (url) {
+        // Since Stripe handles the success page, we don't clear cart here.
+        // It should ideally be cleared on the success page itself.
+        window.location.href = url;
+      }
+    } catch (error) {
+      console.error('Error during checkout:', error);
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h1 className="font-serif text-3xl font-bold mb-8">Checkout</h1>
+      
+      <div className="bg-brand-sand/10 p-8 rounded-2xl border border-brand-sand shadow-sm">
+        <h2 className="font-serif text-2xl font-semibold mb-6">Order Summary</h2>
+        
+        <div className="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2">
+          {items.map(item => (
+            <div key={`${item.product.id}-${item.variant}`} className="flex gap-4 items-center">
+              <div className="relative w-16 h-16 rounded overflow-hidden bg-brand-sand/20">
+                <Image src={item.product.image} alt={item.product.name} fill className="object-cover" />
+                <span className="absolute -top-2 -right-2 bg-foreground text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">
+                  {item.quantity}
+                </span>
+              </div>
+              <div className="flex-1">
+                <h4 className="text-sm font-medium line-clamp-2">{item.product.name}</h4>
+                <p className="text-xs text-foreground/70">Qty: {item.quantity}</p>
+              </div>
+              <div className="font-medium">
+                £{(item.product.price * item.quantity).toFixed(2)}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-3 text-sm mb-6 border-t border-brand-sand pt-4">
+          <div className="flex justify-between">
+            <span className="text-foreground/70">Subtotal</span>
+            <span className="font-medium">£{subtotal.toFixed(2)}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-foreground/70">Shipping</span>
+            <span className="font-medium">{shipping === 0 ? 'Free' : `£${shipping.toFixed(2)}`}</span>
+          </div>
+        </div>
+        
+        <div className="border-t border-brand-sand pt-4 mb-8 text-lg font-bold flex justify-between items-center">
+          <span>Total</span>
+          <span>£{total.toFixed(2)}</span>
+        </div>
+
+        <form onSubmit={handleCheckout}>
+          <button 
+            type="submit"
+            disabled={isProcessing}
+            className={`w-full py-4 rounded-full font-medium transition-colors ${
+              isProcessing ? 'bg-brand-green/70 text-white cursor-not-allowed' : 'bg-brand-green hover:bg-brand-green/90 text-white'
+            }`}
+          >
+            {isProcessing ? 'Redirecting to Stripe...' : `Proceed to Payment (£${total.toFixed(2)})`}
+          </button>
+        </form>
+        <p className="text-center text-sm text-foreground/60 mt-4">
+          You will be redirected to a secure Stripe page to complete your payment and shipping details.
+        </p>
+      </div>
+  );
+}

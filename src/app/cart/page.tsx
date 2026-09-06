@@ -1,0 +1,124 @@
+"use client";
+
+import { useCartStore } from "@/store/cartStore";
+import Image from "next/image";
+import Link from "next/link";
+import { Minus, Plus, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+
+export default function CartPage() {
+  const [mounted, setMounted] = useState(false);
+  const { items, removeItem, updateQuantity, totalPrice } = useCartStore();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h1 className="font-serif text-4xl font-bold mb-12">Your Cart</h1>
+
+      {items.length === 0 ? (
+        <div className="text-center py-16 bg-brand-sand/10 rounded-2xl">
+          <p className="text-lg text-foreground/70 mb-6">Your cart is currently empty.</p>
+          <Link 
+            href="/shop" 
+            className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white px-8 py-4 rounded-full font-medium transition-colors"
+          >
+            Continue Shopping
+          </Link>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+          <div className="lg:col-span-2 space-y-8">
+            {items.map((item) => (
+              <div key={`${item.product.id}-${item.variant}`} className="flex gap-6 items-center border-b border-brand-sand pb-8">
+                <div className="relative w-24 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-brand-sand/20">
+                  <Image 
+                    src={item.product.image}
+                    alt={item.product.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                
+                <div className="flex-grow flex flex-col sm:flex-row justify-between gap-4">
+                  <div>
+                    <h3 className="font-medium text-lg">
+                      <Link href={`/shop/${item.product.slug}`} className="hover:text-brand-orange transition-colors">
+                        {item.product.name}
+                      </Link>
+                    </h3>
+                    <p className="text-foreground/70 text-sm mt-1">{item.product.category}</p>
+                    <p className="font-medium mt-2">£{item.product.price.toFixed(2)}</p>
+                  </div>
+
+                  <div className="flex items-center gap-6">
+                    <div className="flex items-center border border-brand-sand rounded-full">
+                      <button 
+                        onClick={() => updateQuantity(item.product.id, item.quantity - 1, item.variant)}
+                        className="p-2 text-foreground/70 hover:text-brand-orange transition-colors"
+                        disabled={item.quantity <= 1}
+                      >
+                        <Minus className="w-4 h-4" />
+                      </button>
+                      <span className="w-8 text-center font-medium">{item.quantity}</span>
+                      <button 
+                        onClick={() => updateQuantity(item.product.id, item.quantity + 1, item.variant)}
+                        className="p-2 text-foreground/70 hover:text-brand-orange transition-colors"
+                      >
+                        <Plus className="w-4 h-4" />
+                      </button>
+                    </div>
+                    
+                    <button 
+                      onClick={() => removeItem(item.product.id, item.variant)}
+                      className="text-foreground/50 hover:text-brand-terracotta transition-colors p-2"
+                      aria-label="Remove item"
+                    >
+                      <Trash2 className="w-5 h-5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-brand-sand/10 p-8 rounded-2xl h-fit">
+            <h2 className="font-serif text-2xl font-semibold mb-6">Order Summary</h2>
+            
+            <div className="space-y-4 text-sm mb-6">
+              <div className="flex justify-between">
+                <span className="text-foreground/70">Subtotal</span>
+                <span className="font-medium">£{totalPrice().toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-foreground/70">Shipping (UK Standard)</span>
+                <span className="font-medium">{totalPrice() > 50 ? 'Free' : '£4.99'}</span>
+              </div>
+            </div>
+            
+            <div className="border-t border-brand-sand pt-4 mb-8">
+              <div className="flex justify-between items-center text-lg font-bold">
+                <span>Total</span>
+                <span>£{(totalPrice() + (totalPrice() > 50 ? 0 : 4.99)).toFixed(2)}</span>
+              </div>
+            </div>
+
+            <Link 
+              href="/checkout"
+              className="block w-full bg-brand-green hover:bg-brand-green/90 text-white text-center py-4 rounded-full font-medium transition-colors"
+            >
+              Proceed to Checkout
+            </Link>
+            <p className="text-xs text-center text-foreground/60 mt-4">
+              Secure checkout. GBP only.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

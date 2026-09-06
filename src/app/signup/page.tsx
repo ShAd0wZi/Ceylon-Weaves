@@ -1,0 +1,98 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
+import { useRouter } from "next/navigation";
+
+export default function SignupPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName
+          }
+        }
+      });
+
+      if (error) throw error;
+      
+      router.push('/account');
+    } catch (err: any) {
+      setError(err.message || "Failed to sign up");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="max-w-md mx-auto px-4 py-24">
+      <h1 className="font-serif text-3xl font-bold text-center mb-8">Create an Account</h1>
+      
+      {error && (
+        <div className="bg-red-50 text-red-600 p-4 rounded-lg text-sm mb-6">
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSignup} className="space-y-6">
+        <div>
+          <label className="block text-sm font-medium mb-2">Full Name</label>
+          <input 
+            type="text" 
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:ring-2 focus:ring-brand-orange outline-none" 
+            required 
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">Email Address</label>
+          <input 
+            type="email" 
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:ring-2 focus:ring-brand-orange outline-none" 
+            required 
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">Password</label>
+          <input 
+            type="password" 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:ring-2 focus:ring-brand-orange outline-none" 
+            required 
+          />
+        </div>
+        
+        <button 
+          type="submit" 
+          disabled={loading}
+          className="w-full bg-brand-green hover:bg-brand-green/90 text-white py-4 rounded-full font-medium transition-colors disabled:opacity-70"
+        >
+          {loading ? "Creating Account..." : "Create Account"}
+        </button>
+      </form>
+
+      <div className="text-center mt-8 text-sm text-foreground/70">
+        Already have an account? <Link href="/login" className="text-brand-orange font-medium hover:underline">Sign in</Link>
+      </div>
+    </div>
+  );
+}
