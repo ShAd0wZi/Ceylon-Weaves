@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import NewsletterForm from "@/components/layout/NewsletterForm";
 
 export default function Home() {
   return (
@@ -101,20 +102,7 @@ export default function Home() {
         <p className="text-foreground/70">
           Subscribe to our newsletter to receive 10% off your first order, plus updates on new collections and artisan stories.
         </p>
-        <form className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-          <input 
-            type="email" 
-            placeholder="Your email address" 
-            className="flex-grow px-6 py-4 rounded-full border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange bg-white"
-            required
-          />
-          <button 
-            type="submit"
-            className="bg-brand-green hover:bg-brand-green/90 text-white px-8 py-4 rounded-full font-medium transition-colors"
-          >
-            Subscribe
-          </button>
-        </form>
+        <NewsletterForm />
       </section>
 
     </div>

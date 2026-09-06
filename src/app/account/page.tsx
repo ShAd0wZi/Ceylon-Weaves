@@ -5,9 +5,38 @@ import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import { User } from "@supabase/supabase-js";
 
+interface Order {
+  id: string;
+  created_at: string;
+  total_amount: number;
+  status: string;
+}
+
+const STATUS_STYLES: Record<string, string> = {
+  pending:    "bg-yellow-100 text-yellow-800",
+  processing: "bg-blue-100 text-blue-800",
+  shipped:    "bg-brand-blue/10 text-brand-blue",
+  delivered:  "bg-green-100 text-green-800",
+  cancelled:  "bg-red-100 text-red-800",
+};
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function truncateId(id: string) {
+  return `#${id.substring(0, 8).toUpperCase()}`;
+}
+
 export default function AccountPage() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -17,6 +46,19 @@ export default function AccountPage() {
         router.push('/login');
       } else {
         setUser(user);
+        // Fetch orders after we have the user
+        setOrdersLoading(true);
+        try {
+          const res = await fetch('/api/orders');
+          if (res.ok) {
+            const data = await res.json();
+            setOrders(Array.isArray(data) ? data : data.orders ?? []);
+          }
+        } catch {
+          // silently fail — orders just won't show
+        } finally {
+          setOrdersLoading(false);
+        }
       }
       setLoading(false);
     };
@@ -61,9 +103,51 @@ export default function AccountPage() {
         <div className="md:col-span-2 space-y-6">
           <div className="bg-brand-sand/10 p-8 rounded-2xl border border-brand-sand">
             <h2 className="font-serif text-2xl font-semibold mb-6">Order History</h2>
-            <p className="text-foreground/70 text-center py-8">
-              You haven't placed any orders yet.
-            </p>
+
+            {ordersLoading ? (
+              <div className="flex items-center justify-center py-12 gap-3 text-foreground/60">
+                <span className="inline-block w-5 h-5 border-2 border-brand-orange border-t-transparent rounded-full animate-spin" />
+                Loading orders…
+              </div>
+            ) : orders.length === 0 ? (
+              <p className="text-foreground/70 text-center py-8">
+                You haven&apos;t placed any orders yet.
+              </p>
+            ) : (
+              <div className="space-y-4">
+                {orders.map((order) => {
+                  const badgeClass =
+                    STATUS_STYLES[order.status?.toLowerCase()] ??
+                    "bg-gray-100 text-gray-700";
+
+                  return (
+                    <div
+                      key={order.id}
+                      className="border border-brand-sand rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                    >
+                      <div className="space-y-1">
+                        <p className="font-semibold text-foreground font-mono">
+                          {truncateId(order.id)}
+                        </p>
+                        <p className="text-sm text-foreground/60">
+                          {formatDate(order.created_at)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <span className="font-semibold text-foreground">
+                          £{(order.total_amount / 100).toFixed(2)}
+                        </span>
+                        <span
+                          className={`text-xs font-medium px-3 py-1 rounded-full capitalize ${badgeClass}`}
+                        >
+                          {order.status ?? "processing"}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,17 +1,20 @@
-import { supabase } from "@/lib/supabase";
+﻿import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { AddToCartButton } from "@/components/shop/AddToCartButton";
+import { ImageGallery } from "@/components/shop/ImageGallery";
+import { AddToCartButtonWithVariant } from "@/components/shop/AddToCartButtonWithVariant";
+import RelatedProducts from "@/components/shop/RelatedProducts";
 
-export default async function ProductPage(props: { params: Promise<{ slug: string }> }) {
+export default async function ProductPage(props: {
+  params: Promise<{ slug: string }>;
+}) {
   const params = await props.params;
-  
+
   const { data, error } = await supabase
-    .from('products')
-    .select('*')
-    .eq('slug', params.slug)
+    .from("products")
+    .select("*")
+    .eq("slug", params.slug)
     .single();
 
   if (error || !data) {
@@ -24,18 +27,28 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
     name: data.name,
     price: Number(data.price),
     category: data.category,
-    image: data.images && data.images.length > 0 ? data.images[0] : "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2574&auto=format&fit=crop"
+    image:
+      data.images && data.images.length > 0
+        ? data.images[0]
+        : "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2574&auto=format&fit=crop",
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Breadcrumbs */}
       <nav className="flex text-sm text-foreground/60 mb-8 items-center space-x-2">
-        <Link href="/" className="hover:text-brand-orange">Home</Link>
+        <Link href="/" className="hover:text-brand-orange">
+          Home
+        </Link>
         <ChevronRight className="w-4 h-4" />
-        <Link href="/shop" className="hover:text-brand-orange">Shop</Link>
+        <Link href="/shop" className="hover:text-brand-orange">
+          Shop
+        </Link>
         <ChevronRight className="w-4 h-4" />
-        <Link href={`/shop?category=${encodeURIComponent(data.category)}`} className="hover:text-brand-orange">
+        <Link
+          href={`/shop?category=${encodeURIComponent(data.category)}`}
+          className="hover:text-brand-orange"
+        >
           {data.category}
         </Link>
         <ChevronRight className="w-4 h-4" />
@@ -43,52 +56,56 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
       </nav>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-        {/* Product Image */}
-        <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-brand-sand/20">
-          <Image 
-            src={productForCart.image}
-            alt={data.name}
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
+        {/* Product Image Gallery */}
+        <ImageGallery
+          images={data.images && data.images.length > 0 ? data.images : [productForCart.image]}
+          productName={data.name}
+        />
 
         {/* Product Info */}
         <div className="space-y-8 py-4">
           <div>
-            <h1 className="font-serif text-3xl md:text-4xl font-bold">{data.name}</h1>
+            <h1 className="font-serif text-3xl md:text-4xl font-bold">
+              {data.name}
+            </h1>
             <p className="text-2xl mt-4">£{Number(data.price).toFixed(2)}</p>
           </div>
-
           <div className="prose prose-sm text-foreground/80">
             <p>
-              {data.description || "Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans, bringing timeless elegance and ethical craftsmanship to your wardrobe."}
+              {data.description ||
+                "Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans, bringing timeless elegance and ethical craftsmanship to your wardrobe."}
             </p>
             <p>
-              Due to the handcrafted nature of this item, slight variations in weave and color may occur, adding to its unique charm.
+              Due to the handcrafted nature of this item, slight variations in
+              weave and color may occur, adding to its unique charm.
             </p>
           </div>
-
           <div className="pt-8 border-t border-brand-sand">
-            <AddToCartButton product={productForCart} />
+            <AddToCartButtonWithVariant product={productForCart} />
           </div>
-
           <div className="space-y-4 pt-8 text-sm text-foreground/70">
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
               <span className="font-medium">Material</span>
-              <span>100% Handloom Cotton</span>
+              <span>{data.material || "100% Handloom Cotton"}</span>
             </div>
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
               <span className="font-medium">Care</span>
-              <span>Hand wash cold, dry in shade</span>
+              <span>{data.care_instructions || "Hand wash cold, dry in shade"}</span>
             </div>
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
               <span className="font-medium">Origin</span>
-              <span>Woven in Sri Lanka</span>
+              <span>{data.origin || "Woven in Sri Lanka"}</span>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Related Products */}
+      <div className="mt-24">
+        <RelatedProducts
+          currentProductId={data.id}
+          category={data.category}
+        />
       </div>
     </div>
   );

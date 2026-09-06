@@ -1,4 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import { ContactForm } from "@/components/layout/ContactForm";
+
 
 export default function ContactPage() {
   return (
@@ -51,35 +53,7 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form */}
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-brand-sand/50">
-          <h2 className="font-serif text-2xl font-semibold mb-6">Send a Message</h2>
-          <form className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label htmlFor="firstName" className="text-sm font-medium">First Name</label>
-                <input type="text" id="firstName" className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange" required />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="lastName" className="text-sm font-medium">Last Name</label>
-                <input type="text" id="lastName" className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange" required />
-              </div>
-            </div>
-            
-            <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium">Email Address</label>
-              <input type="email" id="email" className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange" required />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-medium">Message</label>
-              <textarea id="message" rows={5} className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange resize-none" required></textarea>
-            </div>
-
-            <button type="submit" className="w-full bg-brand-green hover:bg-brand-green/90 text-white font-medium py-4 rounded-lg transition-colors">
-              Send Message
-            </button>
-          </form>
-        </div>
+        <ContactForm />
       </div>
     </div>
   );

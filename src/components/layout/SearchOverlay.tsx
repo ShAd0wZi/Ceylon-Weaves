@@ -1,0 +1,132 @@
+'use client';
+
+import Link from 'next/link';
+import { X, Search } from 'lucide-react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { supabase } from '@/lib/supabase';
+
+interface SearchOverlayProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  images: string[];
+  price: number;
+}
+
+export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Focus input when overlay opens
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 50);
+    } else {
+      setQuery('');
+      setResults([]);
+    }
+  }, [isOpen]);
+
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setQuery(value);
+
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+
+    if (value.trim().length < 2) {
+      setResults([]);
+      return;
+    }
+
+    debounceRef.current = setTimeout(async () => {
+      setLoading(true);
+      const { data } = await supabase
+        .from('products')
+        .select('id,name,slug,images,price')
+        .ilike('name', `%${value.trim()}%`)
+        .limit(6);
+      setResults((data as Product[]) ?? []);
+      setLoading(false);
+    }, 300);
+  }, []);
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (isOpen) document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col items-center pt-24 px-4" role="dialog" aria-modal="true" aria-label="Search overlay">
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/80" onClick={onClose} aria-hidden="true" />
+
+      {/* Content */}
+      <div className="relative w-full max-w-2xl z-10">
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute -top-12 right-0 text-white/70 hover:text-white transition-colors"
+          aria-label="Close search"
+        >
+          <X className="w-7 h-7" />
+        </button>
+
+        {/* Search input */}
+        <div className="flex items-center border-b-2 border-white/40 focus-within:border-brand-orange transition-colors pb-2">
+          <Search className="w-6 h-6 text-white/50 mr-3 flex-shrink-0" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={handleChange}
+            placeholder="Search products..."
+            className="flex-1 bg-transparent text-white text-2xl placeholder:text-white/30 outline-none"
+            autoComplete="off"
+          />
+        </div>
+
+        {/* Results */}
+        {loading && (
+          <p className="text-white/50 mt-6 text-center">Searching...</p>
+        )}
+
+        {!loading && results.length > 0 && (
+          <ul className="mt-4 divide-y divide-white/10">
+            {results.map((product) => (
+              <li key={product.id}>
+                <Link
+                  href={`/shop/${product.slug}`}
+                  onClick={onClose}
+                  className="flex items-center justify-between py-3 px-2 text-white hover:bg-white/10 rounded transition-colors"
+                >
+                  <span className="text-base font-medium">{product.name}</span>
+                  <span className="text-brand-orange text-sm ml-4 flex-shrink-0">
+                    ${product.price.toFixed(2)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {!loading && results.length === 0 && query.length > 1 && (
+          <p className="text-white/50 mt-6 text-center text-base">No products found.</p>
+        )}
+      </div>
+    </div>
+  );
+}

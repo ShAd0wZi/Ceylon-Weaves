@@ -1,6 +1,10 @@
 import Link from "next/link";
 
 export function Footer() {
+  const instagram = process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#';
+  const facebook = process.env.NEXT_PUBLIC_FACEBOOK_URL || '#';
+  const pinterest = process.env.NEXT_PUBLIC_PINTEREST_URL || '#';
+
   return (
     <footer className="bg-brand-sand/20 border-t border-brand-sand pt-16 pb-8 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,9 +33,9 @@ export function Footer() {
             <h4 className="font-semibold mb-4">Help</h4>
             <ul className="space-y-2 text-sm text-foreground/70">
               <li><Link href="/faqs" className="hover:text-brand-orange">FAQs</Link></li>
-              <li><Link href="/shipping-returns" className="hover:text-brand-orange">Shipping & Returns</Link></li>
+              <li><Link href="/shipping-returns" className="hover:text-brand-orange">Shipping &amp; Returns</Link></li>
               <li><Link href="/size-guide" className="hover:text-brand-orange">Size Guide</Link></li>
-              <li><Link href="/terms" className="hover:text-brand-orange">Terms & Conditions</Link></li>
+              <li><Link href="/terms" className="hover:text-brand-orange">Terms &amp; Conditions</Link></li>
             </ul>
           </div>
 
@@ -52,10 +56,27 @@ export function Footer() {
         <div className="border-t border-brand-sand pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-foreground/60">
           <p>&copy; {new Date().getFullYear()} Ceylon Weaves. All rights reserved.</p>
           <div className="flex space-x-4 mt-4 md:mt-0">
-            {/* Social links placeholders */}
-            <a href="#" className="hover:text-brand-orange">Instagram</a>
-            <a href="#" className="hover:text-brand-orange">Facebook</a>
-            <a href="#" className="hover:text-brand-orange">Pinterest</a>
+            <a
+              href={instagram}
+              className="hover:text-brand-orange"
+              {...(instagram !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              Instagram
+            </a>
+            <a
+              href={facebook}
+              className="hover:text-brand-orange"
+              {...(facebook !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              Facebook
+            </a>
+            <a
+              href={pinterest}
+              className="hover:text-brand-orange"
+              {...(pinterest !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              Pinterest
+            </a>
           </div>
         </div>
       </div>

@@ -33,9 +33,7 @@ export default function CheckoutPage() {
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items,
           successUrl: `${window.location.origin}/checkout/success`,
@@ -43,15 +41,10 @@ export default function CheckoutPage() {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
+      if (!response.ok) throw new Error('Network response was not ok');
 
       const { url } = await response.json();
-      
       if (url) {
-        // Since Stripe handles the success page, we don't clear cart here.
-        // It should ideally be cleared on the success page itself.
         window.location.href = url;
       }
     } catch (error) {
@@ -80,9 +73,7 @@ export default function CheckoutPage() {
                 <h4 className="text-sm font-medium line-clamp-2">{item.product.name}</h4>
                 <p className="text-xs text-foreground/70">Qty: {item.quantity}</p>
               </div>
-              <div className="font-medium">
-                £{(item.product.price * item.quantity).toFixed(2)}
-              </div>
+              <div className="font-medium">£{(item.product.price * item.quantity).toFixed(2)}</div>
             </div>
           ))}
         </div>
@@ -113,10 +104,19 @@ export default function CheckoutPage() {
           >
             {isProcessing ? 'Redirecting to Stripe...' : `Proceed to Payment (£${total.toFixed(2)})`}
           </button>
+
+          <div className="flex flex-wrap justify-center gap-6 mt-6 text-xs text-foreground/60">
+            <span className="flex items-center gap-1.5">🔒 Secure payment via Stripe</span>
+            <span className="flex items-center gap-1.5">🔄 14-day easy returns</span>
+            <span className="flex items-center gap-1.5">🌱 Ethically sourced</span>
+            <span className="flex items-center gap-1.5">📦 Free UK shipping over £50</span>
+          </div>
         </form>
+
         <p className="text-center text-sm text-foreground/60 mt-4">
           You will be redirected to a secure Stripe page to complete your payment and shipping details.
         </p>
       </div>
+    </div>
   );
 }

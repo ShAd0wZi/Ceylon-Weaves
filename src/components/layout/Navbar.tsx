@@ -1,41 +1,68 @@
-import Link from "next/link";
-import { Search, User } from "lucide-react";
-import { CartIcon } from "./CartIcon";
+﻿'use client';
+
+import Link from 'next/link';
+import { Search, User, Menu } from 'lucide-react';
+import { useState } from 'react';
+import { CartIcon } from './CartIcon';
+import { MobileMenu } from './MobileMenu';
+import { SearchOverlay } from './SearchOverlay';
 
 export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
   return (
-    <nav className="border-b border-brand-sand/30 bg-background sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          
-          {/* Logo */}
-          <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="font-serif text-2xl font-bold text-foreground">
-              Ceylon <span className="text-brand-magenta">Weaves</span>
-            </Link>
-          </div>
+    <>
+      <nav className="border-b border-brand-sand/30 bg-background sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex space-x-8 items-center">
-            <Link href="/shop" className="text-foreground/80 hover:text-brand-orange transition-colors">Shop</Link>
-            <Link href="/about" className="text-foreground/80 hover:text-brand-orange transition-colors">Our Craft</Link>
-            <Link href="/journal" className="text-foreground/80 hover:text-brand-orange transition-colors">Journal</Link>
-            <Link href="/contact" className="text-foreground/80 hover:text-brand-orange transition-colors">Contact</Link>
-          </div>
+            {/* Left side: Hamburger (mobile) + Logo */}
+            <div className="flex items-center gap-4">
+              {/* Hamburger — mobile only */}
+              <button
+                onClick={() => setMobileOpen(true)}
+                className="md:hidden text-foreground hover:text-brand-orange transition-colors"
+                aria-label="Open menu"
+              >
+                <Menu className="w-6 h-6" />
+              </button>
 
-          {/* Icons */}
-          <div className="flex items-center space-x-6">
-            <button aria-label="Search" className="text-foreground hover:text-brand-orange transition-colors">
-              <Search className="w-5 h-5" />
-            </button>
-            <Link href="/account" aria-label="Account" className="text-foreground hover:text-brand-orange transition-colors">
-              <User className="w-5 h-5" />
-            </Link>
-            <CartIcon />
-          </div>
+              {/* Logo */}
+              <Link href="/" className="font-serif text-2xl font-bold text-foreground flex-shrink-0">
+                Ceylon <span className="text-brand-magenta">Weaves</span>
+              </Link>
+            </div>
 
+            {/* Desktop Nav — hidden on mobile */}
+            <div className="hidden md:flex space-x-8 items-center">
+              <Link href="/shop" className="text-foreground/80 hover:text-brand-orange transition-colors">Shop</Link>
+              <Link href="/about" className="text-foreground/80 hover:text-brand-orange transition-colors">Our Craft</Link>
+              <Link href="/journal" className="text-foreground/80 hover:text-brand-orange transition-colors">Journal</Link>
+              <Link href="/contact" className="text-foreground/80 hover:text-brand-orange transition-colors">Contact</Link>
+            </div>
+
+            {/* Icons */}
+            <div className="flex items-center space-x-6">
+              <button
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search"
+                className="text-foreground hover:text-brand-orange transition-colors"
+              >
+                <Search className="w-5 h-5" />
+              </button>
+              <Link href="/account" aria-label="Account" className="text-foreground hover:text-brand-orange transition-colors">
+                <User className="w-5 h-5" />
+              </Link>
+              <CartIcon />
+            </div>
+
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 }

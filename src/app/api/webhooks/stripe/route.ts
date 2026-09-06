@@ -7,7 +7,7 @@ import Stripe from "stripe";
 // Create a Supabase client with the service role key to bypass RLS for inserts
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '', // Using anon fallback if service key missing, but usually a bad idea
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
   {
     auth: {
       autoRefreshToken: false,
@@ -29,53 +29,61 @@ export async function POST(req: Request) {
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!
     );
-  } catch (err: any) {
-    console.error("Webhook signature verification failed.", err.message);
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    console.error("Webhook signature verification failed.", message);
     return NextResponse.json({ error: "Webhook Error" }, { status: 400 });
   }
 
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object as Stripe.Checkout.Session;
-    
-    // Parse metadata
-    let items = [];
+
+    // Parse cart items from session metadata
+    let cartItems: Array<{ id: string; quantity: number; price: number; name: string }> = [];
     try {
       if (session.metadata?.cartItems) {
-        items = JSON.parse(session.metadata.cartItems);
+        cartItems = JSON.parse(session.metadata.cartItems);
       }
     } catch (e) {
       console.error("Error parsing cart metadata:", e);
     }
 
+    // Attempt to look up user_id via Stripe customer email
+    let userId: string | null = null;
     try {
-      // 1. Create the order
-      const { data: order, error: orderError } = await supabaseAdmin
+      if (session.customer_details?.email) {
+        const { data: profile } = await supabaseAdmin
+          .from('users') // adjust table name if using profiles table
+          .select('id')
+          .eq('email', session.customer_details.email)
+          .single();
+        if (profile) userId = profile.id;
+      }
+    } catch {
+      // user_id is optional — orders placed by guests will have null user_id
+    }
+
+    try {
+      // Insert the order using the schema from migrations/003_orders_table.sql
+      const { error: orderError } = await supabaseAdmin
         .from('orders')
         .insert({
-          total: session.amount_total ? session.amount_total / 100 : 0,
-          status: 'paid',
+          user_id: userId,
           stripe_session_id: session.id,
-          shipping_address: session.shipping_details?.address || null,
-        })
-        .select()
-        .single();
+          status: 'paid',
+          total_amount: session.amount_total ? session.amount_total / 100 : 0,
+          currency: session.currency || 'gbp',
+          items: cartItems,              // stored as JSONB
+          shipping_address: session.collected_information?.shipping_details?.address || null,
+        });
 
-      if (orderError) throw orderError;
-
-      // 2. Insert order items
-      if (order && items.length > 0) {
-        const orderItems = items.map((item: any) => ({
-          order_id: order.id,
-          product_id: item.id,
-          quantity: item.quantity,
-          price: 0, // In a real app, you might want to store the actual price paid per item. We'd fetch it or pass it.
-        }));
-
-        const { error: itemsError } = await supabaseAdmin
-          .from('order_items')
-          .insert(orderItems);
-
-        if (itemsError) throw itemsError;
+      if (orderError) {
+        // If this is a duplicate (webhook fired twice), silently succeed
+        if (orderError.code === '23505') {
+          console.log('Order already exists for session', session.id);
+        } else {
+          throw orderError;
+        }
       }
     } catch (dbError) {
       console.error("Error inserting order to Supabase:", dbError);
