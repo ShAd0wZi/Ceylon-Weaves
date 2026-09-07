@@ -27,8 +27,9 @@ export default function LoginPage() {
       if (error) throw error;
       
       router.push('/account');
-    } catch (err: any) {
-      setError(err.message || "Failed to log in");
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to log in";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -76,7 +77,7 @@ export default function LoginPage() {
       </form>
 
       <div className="text-center mt-8 text-sm text-foreground/70">
-        Don't have an account? <Link href="/signup" className="text-brand-orange font-medium hover:underline">Create one</Link>
+        Don&apos;t have an account? <Link href="/signup" className="text-brand-orange font-medium hover:underline">Create one</Link>
       </div>
     </div>
   );

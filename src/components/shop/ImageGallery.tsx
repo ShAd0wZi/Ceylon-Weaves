@@ -27,6 +27,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
           src={images[selectedIndex]}
           alt={`${productName} view ${selectedIndex + 1}`}
           fill
+          sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover transition-opacity duration-300"
           priority
         />
@@ -50,6 +51,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
                 src={src}
                 alt={`${productName} thumbnail ${index + 1}`}
                 fill
+                sizes="64px"
                 className="object-cover"
               />
             </button>
