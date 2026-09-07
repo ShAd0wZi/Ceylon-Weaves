@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
+import { Turnstile } from '@marsidev/react-turnstile';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -16,7 +18,7 @@ export default function NewsletterForm() {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, cfTurnstileResponse: turnstileToken }),
       });
 
       const data = await res.json();
@@ -35,6 +37,8 @@ export default function NewsletterForm() {
       );
     }
   };
+
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   return (
     <div className="space-y-4">
@@ -68,6 +72,12 @@ export default function NewsletterForm() {
           )}
         </button>
       </form>
+
+      {siteKey && (
+        <div className="flex justify-center pt-2">
+          <Turnstile siteKey={siteKey} onSuccess={(token) => setTurnstileToken(token)} />
+        </div>
+      )}
 
       {status === 'success' && message && (
         <p className="text-green-600 font-medium text-sm text-center">{message}</p>

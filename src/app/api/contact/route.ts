@@ -1,18 +1,52 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { z } from 'zod';
+
+const contactSchema = z.object({
+  firstName: z.string().min(1, 'First name is required').max(100, 'First name is too long'),
+  lastName: z.string().min(1, 'Last name is required').max(100, 'Last name is too long'),
+  email: z.string().email('Please provide a valid email address.'),
+  message: z.string().min(10, 'Message must be at least 10 characters').max(5000, 'Message is too long'),
+  cfTurnstileResponse: z.string().optional(),
+});
+
+async function verifyTurnstile(token?: string) {
+  const secretKey = process.env.TURNSTILE_SECRET_KEY;
+  if (!secretKey) return true; // Gracefully bypass if not configured yet
+  if (!token) return false;
+
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: `secret=${encodeURIComponent(secretKey)}&response=${encodeURIComponent(token)}`,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+    });
+    const data = await res.json();
+    return data.success;
+  } catch (err) {
+    console.error('Turnstile verification failed:', err);
+    return false;
+  }
+}
 
 export async function POST(req: Request) {
   try {
-    const { firstName, lastName, email, message } = await req.json();
+    const body = await req.json();
 
-    // Basic validation
-    if (!firstName || !lastName || !email || !message) {
-      return NextResponse.json({ error: 'All fields are required.' }, { status: 400 });
+    // Zod validation
+    const parsed = contactSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.errors[0].message }, { status: 400 });
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 400 });
+    const { firstName, lastName, email, message, cfTurnstileResponse } = parsed.data;
+
+    // Turnstile validation
+    const isHuman = await verifyTurnstile(cfTurnstileResponse);
+    if (!isHuman) {
+      return NextResponse.json({ error: 'Security check failed. Please try again.' }, { status: 400 });
     }
 
     const { error } = await supabase.from('contact_enquiries').insert({

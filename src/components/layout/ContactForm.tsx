@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -14,6 +15,7 @@ export function ContactForm() {
   });
   const [status, setStatus] = useState<Status>("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -27,10 +29,12 @@ export function ContactForm() {
     setStatusMessage("");
 
     try {
+      const payload = { ...form, cfTurnstileResponse: turnstileToken };
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -51,6 +55,8 @@ export function ContactForm() {
       );
     }
   };
+
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   return (
     <div className="bg-white p-8 rounded-2xl shadow-sm border border-brand-sand/50">
@@ -135,6 +141,12 @@ export function ContactForm() {
             className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange resize-none disabled:opacity-60"
           />
         </div>
+
+        {siteKey && (
+          <div className="flex justify-center pt-2">
+            <Turnstile siteKey={siteKey} onSuccess={(token) => setTurnstileToken(token)} />
+          </div>
+        )}
 
         <button
           type="submit"

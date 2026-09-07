@@ -1,35 +1,66 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { z } from 'zod';
 
-export async function POST(req: Request) {
-  let body: { email?: unknown };
+const newsletterSchema = z.object({
+  email: z.string().email('Valid email required'),
+  cfTurnstileResponse: z.string().optional(),
+});
+
+async function verifyTurnstile(token?: string) {
+  const secretKey = process.env.TURNSTILE_SECRET_KEY;
+  if (!secretKey) return true; // Gracefully bypass if not configured yet
+  if (!token) return false;
 
   try {
-    body = await req.json();
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: `secret=${encodeURIComponent(secretKey)}&response=${encodeURIComponent(token)}`,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+    });
+    const data = await res.json();
+    return data.success;
+  } catch (err) {
+    console.error('Turnstile verification failed:', err);
+    return false;
+  }
+}
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+
+    // Validate with Zod
+    const parsed = newsletterSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.errors[0].message }, { status: 400 });
+    }
+
+    const { email, cfTurnstileResponse } = parsed.data;
+
+    // Turnstile validation
+    const isHuman = await verifyTurnstile(cfTurnstileResponse);
+    if (!isHuman) {
+      return NextResponse.json({ error: 'Security check failed. Please try again.' }, { status: 400 });
+    }
+
+    const { error } = await supabase
+      .from('newsletter_subscribers')
+      .insert({ email, subscribed_at: new Date().toISOString() });
+
+    if (error) {
+      // Postgres unique-violation error code
+      if (error.code === '23505') {
+        return NextResponse.json({ message: 'Already subscribed!' }, { status: 200 });
+      }
+      console.error('Newsletter insert error:', error);
+      return NextResponse.json({ error: 'Something went wrong' }, { status: 500 });
+    }
+
+    return NextResponse.json({ message: 'Subscribed successfully!' }, { status: 200 });
   } catch {
     return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
   }
-
-  const { email } = body;
-
-  // Validate email presence and format
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || typeof email !== 'string' || !emailRegex.test(email)) {
-    return NextResponse.json({ error: 'Valid email required' }, { status: 400 });
-  }
-
-  const { error } = await supabase
-    .from('newsletter_subscribers')
-    .insert({ email, subscribed_at: new Date().toISOString() });
-
-  if (error) {
-    // Postgres unique-violation error code
-    if (error.code === '23505') {
-      return NextResponse.json({ message: 'Already subscribed!' }, { status: 200 });
-    }
-    console.error('Newsletter insert error:', error);
-    return NextResponse.json({ error: 'Something went wrong' }, { status: 500 });
-  }
-
-  return NextResponse.json({ message: 'Subscribed successfully!' }, { status: 200 });
 }
