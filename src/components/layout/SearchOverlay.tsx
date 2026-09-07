@@ -30,7 +30,9 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 50);
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery('');
+
       setResults([]);
     }
   }, [isOpen]);

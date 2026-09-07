@@ -7,11 +7,12 @@ import Image from "next/image";
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, totalPrice, clearCart } = useCartStore();
+  const { items, totalPrice } = useCartStore();
   const [mounted, setMounted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
@@ -64,7 +65,7 @@ export default function CheckoutPage() {
           {items.map(item => (
             <div key={`${item.product.id}-${item.variant}`} className="flex gap-4 items-center">
               <div className="relative w-16 h-16 rounded overflow-hidden bg-brand-sand/20">
-                <Image src={item.product.image} alt={item.product.name} fill className="object-cover" />
+                <Image src={item.product.image} alt={item.product.name} fill sizes="64px" className="object-cover" />
                 <span className="absolute -top-2 -right-2 bg-foreground text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">
                   {item.quantity}
                 </span>

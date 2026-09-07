@@ -7,7 +7,7 @@ export default function AboutPage() {
       <section className="text-center max-w-3xl mx-auto space-y-6">
         <h1 className="font-serif text-4xl md:text-5xl font-bold">Our Craft & Story</h1>
         <p className="text-lg text-foreground/80 leading-relaxed">
-          Ceylon Weaves was born from a deep appreciation for the rich, vibrant heritage of Sri Lankan handloom textiles. We bring authentic, ethically sourced, and beautifully crafted pieces directly from the artisans' looms to the UK.
+          Ceylon Weaves was born from a deep appreciation for the rich, vibrant heritage of Sri Lankan handloom textiles. We bring authentic, ethically sourced, and beautifully crafted pieces directly from the artisans&apos; looms to the UK.
         </p>
       </section>
 

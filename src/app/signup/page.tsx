@@ -32,8 +32,9 @@ export default function SignupPage() {
       if (error) throw error;
       
       router.push('/account');
-    } catch (err: any) {
-      setError(err.message || "Failed to sign up");
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to sign up";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
