@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { CartItem } from "@/store/cartStore";
+import { supabase } from "@/lib/supabase";
 
 export async function POST(req: Request) {
   try {
@@ -14,22 +15,45 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
     }
 
-    // Convert cart items to Stripe line items
-    const lineItems = items.map(item => ({
-      price_data: {
-        currency: 'gbp',
-        product_data: {
-          name: item.product.name,
-          images: [item.product.image], // Stripe needs an array of images
-        },
-        // Stripe expects amounts in cents/pence
-        unit_amount: Math.round(item.product.price * 100),
-      },
-      quantity: item.quantity,
-    }));
+    const productIds = items.map(item => item.product.id);
+    const { data: dbProducts, error } = await supabase
+      .from('products')
+      .select('id, price, name, images')
+      .in('id', productIds);
 
-    // Check if free shipping applies
-    const subtotal = items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+    if (error || !dbProducts) {
+      console.error("Error fetching products from database:", error);
+      return NextResponse.json({ error: "Error verifying product prices" }, { status: 500 });
+    }
+
+    // Convert cart items to Stripe line items
+    const lineItems = items.map(item => {
+      const dbProduct = dbProducts.find(p => p.id === item.product.id);
+
+      if (!dbProduct) {
+        throw new Error(`Product not found: ${item.product.id}`);
+      }
+
+      return {
+        price_data: {
+          currency: 'gbp',
+          product_data: {
+            name: dbProduct.name || item.product.name,
+            images: dbProduct.images && dbProduct.images.length > 0 ? [dbProduct.images[0]] : [item.product.image],
+          },
+          // Stripe expects amounts in cents/pence - using database price
+          unit_amount: Math.round(dbProduct.price * 100),
+        },
+        quantity: item.quantity,
+      };
+    });
+
+    // Check if free shipping applies using verified prices
+    const subtotal = items.reduce((acc, item) => {
+      const dbProduct = dbProducts.find(p => p.id === item.product.id);
+      const price = dbProduct ? dbProduct.price : item.product.price;
+      return acc + (price * item.quantity);
+    }, 0);
     const shippingAmount = subtotal > 50 ? 0 : 499; // 4.99 in pence
 
     if (shippingAmount > 0) {
