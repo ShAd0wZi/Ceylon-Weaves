@@ -8,7 +8,7 @@ export default function ContactPage() {
       <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
         <h1 className="font-serif text-4xl md:text-5xl font-bold">Contact Us</h1>
         <p className="text-lg text-foreground/80">
-          Have a question about our products, an order, or our craft? We'd love to hear from you.
+          Have a question about our products, an order, or our craft? We&apos;d love to hear from you.
         </p>
       </div>
 

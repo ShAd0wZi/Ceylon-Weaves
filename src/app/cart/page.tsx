@@ -11,6 +11,7 @@ export default function CartPage() {
   const { items, removeItem, updateQuantity, totalPrice } = useCartStore();
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
@@ -40,6 +41,7 @@ export default function CartPage() {
                     src={item.product.image}
                     alt={item.product.name}
                     fill
+                    sizes="96px"
                     className="object-cover"
                   />
                 </div>

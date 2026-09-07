@@ -14,6 +14,7 @@ export default function Home() {
             src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2574&auto=format&fit=crop" 
             alt="Handloom weaving process"
             fill
+            sizes="100vw"
             className="object-cover brightness-50"
             priority
           />
@@ -53,6 +54,7 @@ export default function Home() {
                 src={category.image}
                 alt={category.name}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -74,6 +76,7 @@ export default function Home() {
                 src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=2670&auto=format&fit=crop"
                 alt="Weaver at work"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
