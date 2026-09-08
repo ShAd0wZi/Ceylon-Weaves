@@ -1,0 +1,4 @@
+## 2026-09-08 - Fix Open Redirect and Information Disclosure in Checkout API
+**Vulnerability:** The `/api/checkout` API route was susceptible to Open Redirect, allowing attackers to specify arbitrary URLs (`successUrl` and `cancelUrl`) in the request payload. In addition, errors returned from `err.message` in the `catch` block leaked internal details to the client.
+**Learning:** Constructing redirects directly from client input exposes the application to Open Redirect attacks. Exposing specific error messages from catch blocks directly to the frontend exposes internal application behavior and configuration.
+**Prevention:** Always construct redirect URLs on the server securely (using HTTP headers like `origin` or environment variables) and return generic error messages to the client for unexpected exceptions.
