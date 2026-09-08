@@ -96,6 +96,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             value={query}
             onChange={handleChange}
             placeholder="Search products..."
+            aria-label="Search products"
             className="flex-1 bg-transparent text-white text-2xl placeholder:text-white/30 outline-none"
             autoComplete="off"
           />

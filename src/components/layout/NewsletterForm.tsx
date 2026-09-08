@@ -49,6 +49,7 @@ export default function NewsletterForm() {
         <input
           type="email"
           placeholder="Your email address"
+          aria-label="Your email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="flex-grow px-6 py-4 rounded-full border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange bg-white"
