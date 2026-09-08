@@ -24,11 +24,17 @@ export default async function ShopPage(props: {
     query = query.order("created_at", { ascending: false });
   }
 
-  const { data: products, error } = await query;
+  // ⚡ Bolt: Performance Optimization
+  // By using Promise.all to fetch both the filtered products and the categories list
+  // concurrently, we eliminate a server-side data fetching waterfall.
+  // Impact: Reduces overall TTFB for the shop page by the latency of a full database round-trip.
+  const [productsResult, allProductsResult] = await Promise.all([
+    query,
+    supabase.from("products").select("category")
+  ]);
 
-  const { data: allProducts } = await supabase
-    .from("products")
-    .select("category");
+  const { data: products, error } = productsResult;
+  const { data: allProducts } = allProductsResult;
   const categories = Array.from(
     new Set((allProducts || []).map((p) => p.category))
   );
