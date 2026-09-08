@@ -3,17 +3,22 @@ import { stripe } from "@/lib/stripe";
 import { CartItem } from "@/store/cartStore";
 import { supabase } from "@/lib/supabase";
 
+import { headers } from "next/headers";
+
 export async function POST(req: Request) {
   try {
-    const { items, successUrl, cancelUrl } = await req.json() as { 
-      items: CartItem[], 
-      successUrl: string, 
-      cancelUrl: string 
+    const { items } = await req.json() as {
+      items: CartItem[]
     };
 
     if (!items || items.length === 0) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
     }
+
+    const headersList = await headers();
+    const origin = headersList.get('origin') || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const successUrl = `${origin}/checkout/success`;
+    const cancelUrl = `${origin}/cart`;
 
     const productIds = items.map(item => item.product.id);
     const { data: dbProducts, error } = await supabase
@@ -97,7 +102,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ sessionId: session.id, url: session.url });
   } catch (err: unknown) {
     console.error("Error creating checkout session:", err);
-    const errorMessage = err instanceof Error ? err.message : "An unknown error occurred";
-    return NextResponse.json({ error: errorMessage }, { status: 500 });
+    return NextResponse.json({ error: "An error occurred while creating the checkout session" }, { status: 500 });
   }
 }
