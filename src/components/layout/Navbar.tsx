@@ -22,24 +22,24 @@ export function Navbar() {
               {/* Hamburger — mobile only */}
               <button
                 onClick={() => setMobileOpen(true)}
-                className="md:hidden text-foreground hover:text-brand-orange transition-colors"
+                className="md:hidden text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
                 aria-label="Open menu"
               >
                 <Menu className="w-6 h-6" />
               </button>
 
               {/* Logo */}
-              <Link href="/" className="font-serif text-2xl font-bold text-foreground flex-shrink-0">
+              <Link href="/" className="font-serif text-2xl font-bold text-foreground flex-shrink-0 focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
                 Ceylon <span className="text-brand-magenta">Weaves</span>
               </Link>
             </div>
 
             {/* Desktop Nav — hidden on mobile */}
             <div className="hidden md:flex space-x-8 items-center">
-              <Link href="/shop" className="text-foreground/80 hover:text-brand-orange transition-colors">Shop</Link>
-              <Link href="/about" className="text-foreground/80 hover:text-brand-orange transition-colors">Our Craft</Link>
-              <Link href="/journal" className="text-foreground/80 hover:text-brand-orange transition-colors">Journal</Link>
-              <Link href="/contact" className="text-foreground/80 hover:text-brand-orange transition-colors">Contact</Link>
+              <Link href="/shop" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Shop</Link>
+              <Link href="/about" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Our Craft</Link>
+              <Link href="/journal" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Journal</Link>
+              <Link href="/contact" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Contact</Link>
             </div>
 
             {/* Icons */}
@@ -47,11 +47,11 @@ export function Navbar() {
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search"
-                className="text-foreground hover:text-brand-orange transition-colors"
+                className="text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
               >
                 <Search className="w-5 h-5" />
               </button>
-              <Link href="/account" aria-label="Account" className="text-foreground hover:text-brand-orange transition-colors">
+              <Link href="/account" aria-label="Account" className="text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
                 <User className="w-5 h-5" />
               </Link>
               <CartIcon />
