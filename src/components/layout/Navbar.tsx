@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { Search, User, Menu } from 'lucide-react';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { CartIcon } from './CartIcon';
-import { MobileMenu } from './MobileMenu';
-import { SearchOverlay } from './SearchOverlay';
+
+const MobileMenu = dynamic(() => import('./MobileMenu').then(mod => mod.MobileMenu));
+const SearchOverlay = dynamic(() => import('./SearchOverlay').then(mod => mod.SearchOverlay));
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
