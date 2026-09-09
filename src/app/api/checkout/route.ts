@@ -3,8 +3,6 @@ import { stripe } from "@/lib/stripe";
 import { CartItem } from "@/store/cartStore";
 import { supabase } from "@/lib/supabase";
 
-import { headers } from "next/headers";
-
 export async function POST(req: Request) {
   try {
     const { items } = await req.json() as {
@@ -15,8 +13,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
     }
 
-    const headersList = await headers();
-    const origin = headersList.get('origin') || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    // 🛡️ Sentinel: Fix Open Redirect / Host Header Injection
+    // Do not trust the 'Origin' header from the client as it can be spoofed in direct API requests.
+    // Always rely on the server environment configuration for sensitive redirect URLs.
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
     const successUrl = `${origin}/checkout/success`;
     const cancelUrl = `${origin}/cart`;
 
