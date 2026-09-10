@@ -2,9 +2,24 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { Suspense } from "react";
 import { ImageGallery } from "@/components/shop/ImageGallery";
 import { AddToCartButtonWithVariant } from "@/components/shop/AddToCartButtonWithVariant";
 import RelatedProducts from "@/components/shop/RelatedProducts";
+import { ProductSkeleton } from "@/components/shop/ProductSkeleton";
+
+function RelatedProductsFallback() {
+  return (
+    <section>
+      <h2 className="font-serif text-2xl font-semibold mb-8">You May Also Like</h2>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <ProductSkeleton key={i} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default async function ProductPage(props: {
   params: Promise<{ slug: string }>;
@@ -102,10 +117,16 @@ export default async function ProductPage(props: {
 
       {/* Related Products */}
       <div className="mt-24">
-        <RelatedProducts
-          currentProductId={data.id}
-          category={data.category}
-        />
+        {/* ⚡ Bolt: Performance Optimization
+            Wrap RelatedProducts in Suspense to allow Next.js to stream the main product
+            content immediately, improving TTFB and LCP, without waiting for related products to fetch.
+        */}
+        <Suspense fallback={<RelatedProductsFallback />}>
+          <RelatedProducts
+            currentProductId={data.id}
+            category={data.category}
+          />
+        </Suspense>
       </div>
     </div>
   );
