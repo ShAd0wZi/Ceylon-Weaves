@@ -61,15 +61,20 @@ export default function CartPage() {
                     <div className="flex items-center border border-brand-sand rounded-full">
                       <button 
                         onClick={() => updateQuantity(item.product.id, item.quantity - 1, item.variant)}
-                        className="p-2 text-foreground/70 hover:text-brand-orange transition-colors"
+                        className="p-2 text-foreground/70 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={item.quantity <= 1}
+                        aria-label="Decrease quantity"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="w-8 text-center font-medium">{item.quantity}</span>
+                      <span className="w-8 text-center font-medium" aria-live="polite" aria-atomic="true">
+                        <span className="sr-only">Quantity: </span>
+                        {item.quantity}
+                      </span>
                       <button 
                         onClick={() => updateQuantity(item.product.id, item.quantity + 1, item.variant)}
-                        className="p-2 text-foreground/70 hover:text-brand-orange transition-colors"
+                        className="p-2 text-foreground/70 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-full"
+                        aria-label="Increase quantity"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -77,7 +82,7 @@ export default function CartPage() {
                     
                     <button 
                       onClick={() => removeItem(item.product.id, item.variant)}
-                      className="text-foreground/50 hover:text-brand-terracotta transition-colors p-2"
+                      className="text-foreground/50 hover:text-brand-terracotta transition-colors p-2 focus-visible:ring-2 focus-visible:ring-brand-terracotta focus-visible:outline-none rounded-full"
                       aria-label="Remove item"
                     >
                       <Trash2 className="w-5 h-5" />
