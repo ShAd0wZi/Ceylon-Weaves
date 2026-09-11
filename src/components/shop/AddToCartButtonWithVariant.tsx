@@ -6,7 +6,6 @@ import { useCartStore, Product } from '@/store/cartStore';
 
 interface Variant {
   size?: string;
-  collar?: string;
   price: number;
 }
 
@@ -19,7 +18,7 @@ interface Props {
 export function AddToCartButtonWithVariant({ product, variants = [], description }: Props) {
   const addItem = useCartStore((state) => state.addItem);
   
-  // Extract unique sizes and collars
+  // Extract unique sizes
   const availableSizes = useMemo(() => {
     const sizes = new Set<string>();
     variants.forEach(v => {
@@ -30,34 +29,14 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
 
   const [selectedSize, setSelectedSize] = useState<string>(availableSizes.length > 0 ? availableSizes[0] : '');
   
-  const availableCollars = useMemo(() => {
-    const collars = new Set<string>();
-    variants.forEach(v => {
-      if (!selectedSize || v.size === selectedSize) {
-        if (v.collar) collars.add(v.collar);
-      }
-    });
-    return Array.from(collars).sort((a, b) => Number(a) - Number(b));
-  }, [variants, selectedSize]);
-
-  const [userSelectedCollar, setUserSelectedCollar] = useState<string | null>(null);
-
-  const selectedCollar = (userSelectedCollar && availableCollars.includes(userSelectedCollar))
-    ? userSelectedCollar
-    : (availableCollars.length > 0 ? availableCollars[0] : '');
-
-  const setSelectedCollar = setUserSelectedCollar;
-
   const [added, setAdded] = useState(false);
 
   const selectedVariant = useMemo(() => {
     if (variants.length === 0) return null;
     return variants.find(v => {
-      const matchSize = selectedSize ? v.size === selectedSize : true;
-      const matchCollar = selectedCollar ? v.collar === selectedCollar : true;
-      return matchSize && matchCollar;
+      return selectedSize ? v.size === selectedSize : true;
     }) || null;
-  }, [variants, selectedSize, selectedCollar]);
+  }, [variants, selectedSize]);
 
   const currentPrice = selectedVariant ? selectedVariant.price : product.price;
 
@@ -65,10 +44,6 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
     if (variants.length > 0) {
       if (availableSizes.length > 0 && !selectedSize) {
         alert("Please select a size.");
-        return;
-      }
-      if (availableCollars.length > 0 && !selectedCollar) {
-        alert("Please select a collar size.");
         return;
       }
     }
@@ -80,7 +55,6 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
 
     const variantParts = [];
     if (selectedSize) variantParts.push(`Size: ${selectedSize}`);
-    if (selectedCollar) variantParts.push(`Collar: ${selectedCollar}`);
     const variantString = variantParts.join(', ');
 
     addItem(productToAdd, 1, variantString || undefined);
@@ -127,26 +101,6 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
           </div>
         )}
 
-        {availableCollars.length > 0 && (
-          <div>
-            <p className="text-sm font-medium mb-3">Collar Size</p>
-            <div className="flex flex-wrap gap-2">
-              {availableCollars.map((collar) => (
-                <button
-                  key={collar}
-                  onClick={() => setSelectedCollar(collar)}
-                  className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
-                    selectedCollar === collar
-                      ? 'bg-brand-orange text-white border-brand-orange'
-                      : 'bg-white text-foreground border-brand-sand hover:border-brand-orange'
-                  }`}
-                >
-                  {collar}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         <button
           onClick={handleAdd}

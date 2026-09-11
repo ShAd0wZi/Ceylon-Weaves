@@ -101,6 +101,10 @@ export default async function ProductPage(props: {
               <span className="font-medium">Origin</span>
               <span>{data.origin || "Woven in Sri Lanka"}</span>
             </div>
+            <div className="flex justify-between border-b border-brand-sand/50 pb-2">
+              <span className="font-medium">Delivery</span>
+              <span>Made to order, please allow around 2 weeks for delivery</span>
+            </div>
           </div>
         </div>
       </div>
