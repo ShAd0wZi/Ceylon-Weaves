@@ -1,0 +1,4 @@
+## 2024-05-15 - Form Accessibility\n**Learning:** This Next.js app has a few custom forms (Login, Signup) where labels were missing `htmlFor` attributes to associate with inputs, and some inputs lacked `id` attributes. Additionally, some inputs (Newsletter, SearchOverlay) relied purely on placeholders instead of visible labels or `aria-label`s.\n**Action:** Always verify that all `label` elements are explicitly tied to their inputs using `htmlFor` and `id`, and add `aria-label` to inputs that do not have visible text labels.
+## 2024-05-16 - Focus Accessibility
+**Learning:** This Next.js app's interactive header elements (links, icons) were lacking keyboard focus indicators, making navigation inaccessible for screen reader or keyboard users.
+**Action:** Always verify that interactive elements like Links and buttons have visible focus states utilizing Tailwind utilities like `focus-visible:ring-2`.
