@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Check, ShoppingCart } from 'lucide-react';
 import { useCartStore, Product } from '@/store/cartStore';
 
@@ -40,14 +40,13 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
     return Array.from(collars).sort((a, b) => Number(a) - Number(b));
   }, [variants, selectedSize]);
 
-  const [selectedCollar, setSelectedCollar] = useState<string>(availableCollars.length > 0 ? availableCollars[0] : '');
+  const [userSelectedCollar, setUserSelectedCollar] = useState<string | null>(null);
 
-  // Reset collar when size changes, if the new size has collars
-  useEffect(() => {
-    if (availableCollars.length > 0 && !availableCollars.includes(selectedCollar)) {
-      setSelectedCollar(availableCollars[0]);
-    }
-  }, [selectedSize, availableCollars, selectedCollar]);
+  const selectedCollar = (userSelectedCollar && availableCollars.includes(userSelectedCollar))
+    ? userSelectedCollar
+    : (availableCollars.length > 0 ? availableCollars[0] : '');
+
+  const setSelectedCollar = setUserSelectedCollar;
 
   const [added, setAdded] = useState(false);
 
