@@ -109,6 +109,7 @@ export default function CheckoutPage() {
             <span className="flex items-center gap-1.5">🔄 14-day easy returns</span>
             <span className="flex items-center gap-1.5">🌱 Ethically sourced</span>
             <span className="flex items-center gap-1.5">📦 Free UK shipping over £50</span>
+            <span className="flex items-center gap-1.5">🚚 Made to order: ~2 weeks delivery</span>
           </div>
         </form>
 

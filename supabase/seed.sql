@@ -5,23 +5,20 @@ values
   (
     'cotton-shirt',
     'Cotton Shirt',
-    'Classic handcrafted cotton shirt available in various collar and chest sizes.',
+    'Classic handcrafted cotton shirt available in various chest sizes.',
     17.00,
     'Shirts',
     array[]::text[],
     '[
-      {"size": "Small", "collar": "14", "price": 17.00},
-      {"size": "Small", "collar": "14.5", "price": 17.00},
-      {"size": "Medium", "collar": "15", "price": 18.00},
-      {"size": "Medium", "collar": "15.5", "price": 18.00},
-      {"size": "Large", "collar": "16", "price": 20.00},
-      {"size": "Large", "collar": "16.5", "price": 20.00},
-      {"size": "XL", "collar": "17", "price": 21.00},
-      {"size": "2XL", "collar": "17.5", "price": 21.00},
-      {"size": "3XL", "collar": "18", "price": 23.00},
-      {"size": "4XL", "collar": "18.5", "price": 25.00},
-      {"size": "5XL", "collar": "19", "price": 27.00},
-      {"size": "6XL", "collar": "19.5", "price": 27.00}
+      {"size": "Small", "price": 17.00},
+      {"size": "Medium", "price": 18.00},
+      {"size": "Large", "price": 20.00},
+      {"size": "XL", "price": 21.00},
+      {"size": "2XL", "price": 21.00},
+      {"size": "3XL", "price": 23.00},
+      {"size": "4XL", "price": 25.00},
+      {"size": "5XL", "price": 27.00},
+      {"size": "6XL", "price": 27.00}
     ]'::jsonb,
     false
   ),
