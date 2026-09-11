@@ -49,7 +49,12 @@ export default function AccountPage() {
         // Fetch orders after we have the user
         setOrdersLoading(true);
         try {
-          const res = await fetch('/api/orders');
+          const { data: { session } } = await supabase.auth.getSession();
+          const res = await fetch('/api/orders', {
+            headers: session?.access_token ? {
+              Authorization: `Bearer ${session.access_token}`
+            } : undefined
+          });
           if (res.ok) {
             const data = await res.json();
             setOrders(Array.isArray(data) ? data : data.orders ?? []);
