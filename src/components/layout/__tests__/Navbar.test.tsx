@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Navbar } from '../Navbar';
-import { vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { ReactNode } from 'react';
 
 // Mock Next.js router/link
