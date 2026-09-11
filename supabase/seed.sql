@@ -1,11 +1,135 @@
--- Seed script for Ceylon Weaves Products
-
-insert into products (slug, name, price, category, images, description)
+-- Insert all 9 current products
+insert into products (slug, name, description, price, category, images, variants, is_bestseller)
 values
-  ('classic-kandyan-saree-red', 'Classic Kandyan Saree - Red & Gold', 85.00, 'Sarees', array['https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2574&auto=format&fit=crop'], 'Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans.'),
-  ('dumbara-weave-kurtha', 'Dumbara Weave Kurtha', 45.00, 'Kurthas & Blouses', array['https://images.unsplash.com/photo-1583391733958-d19f0b36e2f1?q=80&w=2670&auto=format&fit=crop'], 'Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans.'),
-  ('striped-cotton-sarong', 'Striped Cotton Sarong', 25.00, 'Sarongs & Lungis', array['https://images.unsplash.com/photo-1596455607563-ad6193f76b19?q=80&w=2670&auto=format&fit=crop'], 'Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans.'),
-  ('raw-cotton-handloom-shirt', 'Raw Cotton Handloom Shirt', 55.00, 'Handloom Shirts', array['https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=2670&auto=format&fit=crop'], 'Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans.'),
-  ('geometric-cushion-cover', 'Geometric Cushion Cover Set', 35.00, 'Home Textiles', array['https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=2574&auto=format&fit=crop'], 'Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans.'),
-  ('woven-bead-necklace', 'Woven Bead Necklace', 20.00, 'Jewelry', array['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=2670&auto=format&fit=crop'], 'Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans.')
-on conflict (slug) do nothing;
+  -- 1. Cotton Shirt
+  (
+    'cotton-shirt',
+    'Cotton Shirt',
+    'Classic handcrafted cotton shirt available in various collar and chest sizes.',
+    17.00,
+    'Shirts',
+    array[]::text[],
+    '[
+      {"size": "Small", "collar": "14", "price": 17.00},
+      {"size": "Small", "collar": "14.5", "price": 17.00},
+      {"size": "Medium", "collar": "15", "price": 18.00},
+      {"size": "Medium", "collar": "15.5", "price": 18.00},
+      {"size": "Large", "collar": "16", "price": 20.00},
+      {"size": "Large", "collar": "16.5", "price": 20.00},
+      {"size": "XL", "collar": "17", "price": 21.00},
+      {"size": "2XL", "collar": "17.5", "price": 21.00},
+      {"size": "3XL", "collar": "18", "price": 23.00},
+      {"size": "4XL", "collar": "18.5", "price": 25.00},
+      {"size": "5XL", "collar": "19", "price": 27.00},
+      {"size": "6XL", "collar": "19.5", "price": 27.00}
+    ]'::jsonb,
+    false
+  ),
+
+  -- 2. Kurutha (Normal Height)
+  (
+    'kurutha-normal-height',
+    'Kurutha (Normal Height)',
+    'Traditional normal-height Kurutha tailored for regular fit and everyday comfort.',
+    18.00,
+    'Kuruthas',
+    array[]::text[],
+    '[
+      {"size": "Small", "price": 18.00},
+      {"size": "Medium", "price": 18.00},
+      {"size": "Large", "price": 20.00},
+      {"size": "XL", "price": 20.00},
+      {"size": "2XL", "price": 22.00},
+      {"size": "3XL", "price": 23.00},
+      {"size": "4XL", "price": 23.00},
+      {"size": "5XL", "price": 25.00}
+    ]'::jsonb,
+    false
+  ),
+
+  -- 3. Necklace
+  (
+    'necklace',
+    'Necklace',
+    'Handcrafted traditional statement necklace available in small and large designs.',
+    7.50,
+    'Jewelry',
+    array[]::text[],
+    '[
+      {"size": "Small", "price": 7.50},
+      {"size": "Large", "price": 9.00}
+    ]'::jsonb,
+    false
+  ),
+
+  -- 4. Earrings
+  (
+    'earrings',
+    'Earrings',
+    'Handmade artisan earrings featuring traditional craft elements.',
+    1.50,
+    'Jewelry',
+    array[]::text[],
+    '[]'::jsonb,
+    false
+  ),
+
+  -- 5. Brooches
+  (
+    'brooches',
+    'Brooches',
+    'Intricately designed decorative accessory pins.',
+    1.50,
+    'Accessories',
+    array[]::text[],
+    '[]'::jsonb,
+    false
+  ),
+
+  -- 6. Dumbara Rata Cushion Cover
+  (
+    'dumbara-rata-cushion-cover',
+    'Dumbara Rata Cushion Cover',
+    'Authentic Dumbara pattern woven cushion cover showcasing heritage Sri Lankan weaving techniques.',
+    13.00,
+    'Home Decor',
+    array[]::text[],
+    '[]'::jsonb,
+    false
+  ),
+
+  -- 7. Gray Cloth Bag
+  (
+    'gray-cloth-bag',
+    'Gray Cloth Bag',
+    'Lightweight, durable gray cloth tote bag suitable for daily essentials.',
+    7.00,
+    'Bags',
+    array[]::text[],
+    '[]'::jsonb,
+    false
+  ),
+
+  -- 8. Handloom Lunch Bag
+  (
+    'handloom-lunch-bag',
+    'Handloom Lunch Bag',
+    'Compact, eco-friendly woven handloom lunch carrier bag.',
+    6.00,
+    'Bags',
+    array[]::text[],
+    '[]'::jsonb,
+    false
+  ),
+
+  -- 9. Handloom Travelling Bag
+  (
+    'handloom-travelling-bag',
+    'Handloom Travelling Bag',
+    'Spacious handloom woven travel bag designed for weekend trips and getaways.',
+    23.00,
+    'Bags',
+    array[]::text[],
+    '[]'::jsonb,
+    false
+  );
