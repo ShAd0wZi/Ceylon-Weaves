@@ -3,7 +3,7 @@
 import { useCartStore } from "@/store/cartStore";
 import Image from "next/image";
 import Link from "next/link";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function CartPage() {
@@ -22,11 +22,13 @@ export default function CartPage() {
       <h1 className="font-serif text-4xl font-bold mb-12">Your Cart</h1>
 
       {items.length === 0 ? (
-        <div className="text-center py-16 bg-brand-sand/10 rounded-2xl">
-          <p className="text-lg text-foreground/70 mb-6">Your cart is currently empty.</p>
+        <div className="text-center py-16 px-4 bg-brand-sand/10 rounded-2xl">
+          <ShoppingCart className="w-16 h-16 mx-auto mb-4 text-brand-orange/50" />
+          <h2 className="text-2xl font-serif font-semibold mb-2">Your cart is empty</h2>
+          <p className="text-lg text-foreground/70 mb-8 max-w-md mx-auto">Looks like you haven&apos;t added any items to your cart yet.</p>
           <Link 
             href="/shop" 
-            className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white px-8 py-4 rounded-full font-medium transition-colors"
+            className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white px-8 py-4 rounded-full font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none"
           >
             Continue Shopping
           </Link>
