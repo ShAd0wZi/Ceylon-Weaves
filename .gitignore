@@ -20,6 +20,9 @@
 # production
 /build
 
+# local configs
+/.Jules
+
 # misc
 .DS_Store
 *.pem
@@ -41,5 +44,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-#bat fles
+# bat files
 *.bat
