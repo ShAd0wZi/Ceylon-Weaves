@@ -1,4 +1,4 @@
-﻿import { supabase } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -79,25 +79,15 @@ export default async function ProductPage(props: {
 
         {/* Product Info */}
         <div className="space-y-8 py-4">
-          <div>
-            <h1 className="font-serif text-3xl md:text-4xl font-bold">
-              {data.name}
-            </h1>
-            <p className="text-2xl mt-4">£{Number(data.price).toFixed(2)}</p>
-          </div>
-          <div className="prose prose-sm text-foreground/80">
-            <p>
-              {data.description ||
-                "Authentic Sri Lankan handloom woven with care. This piece embodies the rich textile heritage of our artisans, bringing timeless elegance and ethical craftsmanship to your wardrobe."}
-            </p>
-            <p>
-              Due to the handcrafted nature of this item, slight variations in
-              weave and color may occur, adding to its unique charm.
-            </p>
-          </div>
-          <div className="pt-8 border-t border-brand-sand">
-            <AddToCartButtonWithVariant product={productForCart} />
-          </div>
+          <h1 className="font-serif text-3xl md:text-4xl font-bold">
+            {data.name}
+          </h1>
+
+          <AddToCartButtonWithVariant 
+            product={productForCart} 
+            variants={data.variants || []} 
+            description={data.description} 
+          />
           <div className="space-y-4 pt-8 text-sm text-foreground/70">
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
               <span className="font-medium">Material</span>

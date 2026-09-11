@@ -56,6 +56,7 @@ export default function CartPage() {
                       </Link>
                     </h3>
                     <p className="text-foreground/70 text-sm mt-1">{item.product.category}</p>
+                    {item.variant && <p className="text-foreground/70 text-sm mt-1">{item.variant}</p>}
                     <p className="font-medium mt-2">£{item.product.price.toFixed(2)}</p>
                   </div>
 
