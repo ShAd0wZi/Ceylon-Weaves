@@ -9,6 +9,7 @@ export function CookieBanner() {
 
   useEffect(() => {
     if (!hasCookie("localConsent")) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowConsent(true);
     }
   }, []);
@@ -30,7 +31,7 @@ export function CookieBanner() {
       <div className="max-w-5xl mx-auto">
         <div className="p-4 sm:p-5 rounded-2xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-brand-sand flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-foreground/80 text-center sm:text-left flex-1">
-            We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept", you consent to our use of cookies. Read our{" "}
+            We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking &quot;Accept&quot;, you consent to our use of cookies. Read our{" "}
             <Link href="/cookies" className="font-semibold underline hover:text-brand-orange">
               Cookie Policy
             </Link>

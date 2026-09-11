@@ -34,7 +34,7 @@ export default function CookiesPage() {
           2. How We Use Cookies
         </h2>
         <p className="text-foreground/70 leading-relaxed text-sm">
-          We use cookies for several reasons. Some cookies are required for technical reasons in order for our website to operate (we refer to these as "essential" cookies). Other cookies enable us to track and target the interests of our users to enhance the experience on our site or track usage analytics.
+          We use cookies for several reasons. Some cookies are required for technical reasons in order for our website to operate (we refer to these as &quot;essential&quot; cookies). Other cookies enable us to track and target the interests of our users to enhance the experience on our site or track usage analytics.
         </p>
       </section>
 
