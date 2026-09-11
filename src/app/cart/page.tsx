@@ -4,16 +4,11 @@ import { useCartStore } from "@/store/cartStore";
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useMounted } from "@/hooks/useMounted";
 
 export default function CartPage() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const { items, removeItem, updateQuantity, totalPrice } = useCartStore();
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 

@@ -2,19 +2,15 @@
 
 import { useCartStore } from "@/store/cartStore";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
+import { useMounted } from "@/hooks/useMounted";
 
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, totalPrice } = useCartStore();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [isProcessing, setIsProcessing] = useState(false);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 

@@ -3,16 +3,11 @@
 import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { useCartStore } from "@/store/cartStore";
-import { useEffect, useState } from "react";
+import { useMounted } from "@/hooks/useMounted";
 
 export function CartIcon() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const totalItems = useCartStore((state) => state.totalItems());
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
 
   return (
     <Link href="/cart" aria-label="Cart" className="text-foreground hover:text-brand-orange transition-colors relative focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">

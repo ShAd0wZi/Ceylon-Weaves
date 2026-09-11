@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       </div>
 
       <p className="text-foreground/70 leading-relaxed">
-        Ceylon Weaves ("we", "our", "us") respects your privacy and is committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website (regardless of where you visit it from) and tell you about your privacy rights and how the law protects you.
+        Ceylon Weaves (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) respects your privacy and is committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website (regardless of where you visit it from) and tell you about your privacy rights and how the law protects you.
       </p>
 
       {/* 1. Information We Collect */}
