@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from "vitest";
 import { useCartStore, Product } from './cartStore';
 
 // Mock localStorage for Zustand persist middleware

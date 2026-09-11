@@ -1,17 +1,42 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { CartItem } from "@/store/cartStore";
 import { supabase } from "@/lib/supabase";
+import { z } from "zod";
+
+// 🛡️ Sentinel: Fix Missing Input Validation
+// Validate the incoming JSON payload to prevent malformed requests and potential DoS
+// by limiting the number of items and ensuring valid positive quantities.
+const checkoutSchema = z.object({
+  items: z.array(
+    z.object({
+      product: z.object({
+        id: z.string().uuid(),
+        name: z.string().optional(),
+        image: z.string().optional(),
+        price: z.number().optional(),
+      }),
+      quantity: z.number().int().positive(),
+      variant: z.string().optional(),
+    })
+  ).min(1, "Cart is empty").max(100, "Too many items in cart"),
+});
+
 
 export async function POST(req: Request) {
   try {
-    const { items } = await req.json() as {
-      items: CartItem[]
-    };
+    const body = await req.json();
+    const parsed = checkoutSchema.safeParse(body);
 
-    if (!items || items.length === 0) {
-      return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid request payload", details: parsed.error.issues },
+        { status: 400 }
+      );
     }
+
+    const { items } = parsed.data;
+
+
 
     // 🛡️ Sentinel: Fix Open Redirect / Host Header Injection
     // Do not trust the 'Origin' header from the client as it can be spoofed in direct API requests.
