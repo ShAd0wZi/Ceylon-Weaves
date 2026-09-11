@@ -9,3 +9,7 @@
 - **Bottleneck**: Inside the `POST` handler for `/api/checkout`, `.find()` was being used inside a `.map()` and `.reduce()` iteration. Given potentially large carts and database product catalogs, this results in `O(N^2)` complexity.
 - **Solution**: Pre-computed a lookup `Map` (`dbProductMap`) from the database products array. Using this `Map` for lookups during the subsequent `.map()` and `.reduce()` loops brought the time complexity down to `O(N)`.
 - **Impact**: Measured locally with 1,000 products: time dropped from ~1344ms to ~56ms, resulting in a 95% performance improvement.
+
+## 2024-05-18 - [Typeahead Race Conditions & Network Waste]
+**Learning:** Debouncing user input is not enough for async typeaheads. If a user continues typing after a debounce fires, an older slow request can overwrite a newer fast request, causing race conditions. Furthermore, network and database resources are wasted processing queries that the client no longer cares about.
+**Action:** Always attach an `AbortController` signal to the `supabase.from()` query (via `.abortSignal()`) and `abort()` the previous controller when new input is received to cancel in-flight requests.

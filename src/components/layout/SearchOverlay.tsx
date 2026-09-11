@@ -24,6 +24,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   // Focus input when overlay opens
   useEffect(() => {
@@ -43,6 +44,13 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
     if (debounceRef.current) clearTimeout(debounceRef.current);
 
+    // ⚡ Bolt: Performance Optimization
+    // Cancel any pending request when user continues typing to prevent race conditions
+    // and save network/database resources.
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+
     if (value.trim().length < 2) {
       setResults([]);
       return;
@@ -50,13 +58,40 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
     debounceRef.current = setTimeout(async () => {
       setLoading(true);
-      const { data } = await supabase
-        .from('products')
-        .select('id,name,slug,images,price')
-        .ilike('name', `%${value.trim()}%`)
-        .limit(6);
-      setResults((data as Product[]) ?? []);
-      setLoading(false);
+
+      abortControllerRef.current = new AbortController();
+
+      try {
+        const currentSignal = abortControllerRef.current.signal;
+
+        const { data, error } = await supabase
+          .from('products')
+          .select('id,name,slug,images,price')
+          .ilike('name', `%${value.trim()}%`)
+          .limit(6)
+          .abortSignal(currentSignal);
+
+        if (currentSignal.aborted) {
+          return;
+        }
+
+        if (error) {
+          // Supabase uses 'AbortError' name in fetch implementation when aborted.
+          // However, checking `currentSignal.aborted` is safer and covers more cases.
+          console.error('Search error:', error);
+        }
+
+        setResults((data as Product[]) ?? []);
+      } catch (err) {
+        if (abortControllerRef.current?.signal.aborted) {
+          return;
+        }
+        console.error('Search error:', err);
+      } finally {
+        if (!abortControllerRef.current?.signal.aborted) {
+          setLoading(false);
+        }
+      }
     }, 300);
   }, []);
 
