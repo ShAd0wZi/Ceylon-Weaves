@@ -2,3 +2,6 @@
 ## 2024-05-16 - Focus Accessibility
 **Learning:** This Next.js app's interactive header elements (links, icons) were lacking keyboard focus indicators, making navigation inaccessible for screen reader or keyboard users.
 **Action:** Always verify that interactive elements like Links and buttons have visible focus states utilizing Tailwind utilities like `focus-visible:ring-2`.
+## 2024-05-17 - Dynamic Live Regions
+**Learning:** Screen readers won't announce changes to dynamically updated quantities (like in a cart) unless they are wrapped in an `aria-live` region. Adding `aria-label` to the container span wasn't enough; the screen reader needs to know when the content actually changes.
+**Action:** When creating text that updates based on user interaction without a page reload (like cart quantities), wrap the text in a `span` with `aria-live="polite"` and `aria-atomic="true"`, and provide context using a `.sr-only` class.
