@@ -31,9 +31,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Error verifying product prices" }, { status: 500 });
     }
 
+    // Create a dictionary of products for O(1) lookup
+    const dbProductMap = new Map(dbProducts.map(p => [p.id, p]));
+
     // Convert cart items to Stripe line items
     const lineItems = items.map(item => {
-      const dbProduct = dbProducts.find(p => p.id === item.product.id);
+      const dbProduct = dbProductMap.get(item.product.id);
 
       if (!dbProduct) {
         throw new Error(`Product not found: ${item.product.id}`);
@@ -55,7 +58,7 @@ export async function POST(req: Request) {
 
     // Check if free shipping applies using verified prices
     const subtotal = items.reduce((acc, item) => {
-      const dbProduct = dbProducts.find(p => p.id === item.product.id);
+      const dbProduct = dbProductMap.get(item.product.id);
       const price = dbProduct ? dbProduct.price : item.product.price;
       return acc + (price * item.quantity);
     }, 0);
