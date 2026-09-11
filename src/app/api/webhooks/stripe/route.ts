@@ -79,9 +79,7 @@ export async function POST(req: Request) {
 
       if (orderError) {
         // If this is a duplicate (webhook fired twice), silently succeed
-        if (orderError.code === '23505') {
-          console.log('Order already exists for session', session.id);
-        } else {
+        if (orderError.code !== '23505') {
           throw orderError;
         }
       }
