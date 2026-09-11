@@ -29,6 +29,15 @@ jobs:
       - name: Run build check
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://dummy.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-key
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy_anon_key
+          SUPABASE_SERVICE_ROLE_KEY: dummy_service_role_key
+          NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_dummy_key
           STRIPE_SECRET_KEY: sk_test_dummy_key_for_ci_build_check
+          STRIPE_WEBHOOK_SECRET: whsec_dummy_webhook_secret
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+          TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+          NEXT_PUBLIC_INSTAGRAM_URL: https://instagram.com
+          NEXT_PUBLIC_FACEBOOK_URL: https://facebook.com
+          NEXT_PUBLIC_PINTEREST_URL: https://pinterest.com
+          NEXT_PUBLIC_ANNOUNCEMENT: "CI Build Check Active"
         run: npm run build
