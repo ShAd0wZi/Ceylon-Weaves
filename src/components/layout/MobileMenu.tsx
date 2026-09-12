@@ -27,6 +27,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
       {/* Slide-in Panel */}
       <div
+        id="mobile-menu"
         className={`fixed left-0 top-0 h-full w-72 bg-background z-50 flex flex-col transition-transform duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
         role="dialog"
         aria-modal="true"

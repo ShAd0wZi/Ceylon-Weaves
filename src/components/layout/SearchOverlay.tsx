@@ -107,7 +107,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center pt-24 px-4" role="dialog" aria-modal="true" aria-label="Search overlay">
+    <div id="search-overlay" className="fixed inset-0 z-50 flex flex-col items-center pt-24 px-4" role="dialog" aria-modal="true" aria-label="Search overlay">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/80" onClick={onClose} aria-hidden="true" />
 

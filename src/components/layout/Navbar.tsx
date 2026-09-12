@@ -26,6 +26,8 @@ export function Navbar() {
                 onClick={() => setMobileOpen(true)}
                 className="md:hidden text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
                 aria-label="Open menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -49,6 +51,8 @@ export function Navbar() {
               <button
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search"
+                aria-expanded={searchOpen}
+                aria-controls="search-overlay"
                 className="text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
               >
                 <Search className="w-5 h-5" />
