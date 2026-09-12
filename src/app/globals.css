@@ -3,7 +3,7 @@
 :root {
   --background: #FDFBF7; /* Warm cream */
   --foreground: #2D3748; /* Dark gray for text */
-  --color-brand-orange: #F5A623;
+  --color-brand-orange: #D97706;
   --color-brand-green: #1B5E32;
   --color-brand-blue: #1E9BD7;
   --color-brand-magenta: #A0198C;
@@ -33,4 +33,5 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }

@@ -1,6 +1,12 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Shop | Ceylon Weaves",
+  description: "Browse our collection of authentic Sri Lankan handloom sarees, kurthas, sarongs, and more.",
+};
 
 export default async function ShopPage(props: {
   searchParams: Promise<{ category?: string; sort?: string }>;
