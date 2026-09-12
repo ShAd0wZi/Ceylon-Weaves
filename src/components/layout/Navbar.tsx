@@ -12,6 +12,8 @@ const SearchOverlay = dynamic(() => import('./SearchOverlay').then(mod => mod.Se
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [hasMountedMobile, setHasMountedMobile] = useState(false);
+  const [hasMountedSearch, setHasMountedSearch] = useState(false);
 
   return (
     <>
@@ -23,7 +25,10 @@ export function Navbar() {
             <div className="flex items-center gap-4">
               {/* Hamburger — mobile only */}
               <button
-                onClick={() => setMobileOpen(true)}
+                onClick={() => {
+                  setMobileOpen(true);
+                  setHasMountedMobile(true);
+                }}
                 className="md:hidden text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
@@ -49,7 +54,10 @@ export function Navbar() {
             {/* Icons */}
             <div className="flex items-center space-x-6">
               <button
-                onClick={() => setSearchOpen(true)}
+                onClick={() => {
+                  setSearchOpen(true);
+                  setHasMountedSearch(true);
+                }}
                 aria-label="Search"
                 aria-expanded={searchOpen}
                 aria-controls="search-overlay"
@@ -67,8 +75,16 @@ export function Navbar() {
         </div>
       </nav>
 
-      <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
-      <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      {/* ⚡ Bolt: Performance Optimization
+          Only render these heavy dynamic components once the user interacts with them.
+          This prevents Next.js from immediately fetching their chunks on page load,
+          saving significant initial bundle size. */}
+      {hasMountedMobile && (
+        <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      )}
+      {hasMountedSearch && (
+        <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      )}
     </>
   );
 }
