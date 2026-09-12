@@ -1,5 +1,11 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/layout/ContactForm";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us | Ceylon Weaves",
+  description: "Get in touch with Ceylon Weaves for any questions, order updates, or styling advice.",
+};
 
 
 export default function ContactPage() {

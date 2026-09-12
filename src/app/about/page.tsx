@@ -1,4 +1,10 @@
 import Image from "next/image";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us | Ceylon Weaves",
+  description: "Learn about the heritage, craftsmanship, and story behind Ceylon Weaves and our artisan communities.",
+};
 
 export default function AboutPage() {
   return (
