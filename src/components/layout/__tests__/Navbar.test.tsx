@@ -51,37 +51,31 @@ describe('Navbar Component', () => {
 
   it('opens mobile menu on hamburger click', () => {
     render(<Navbar />);
-    const dynamicComponents = screen.getAllByTestId('dynamic-component');
-
-    // Initially closed
-    expect(dynamicComponents[0]).toHaveAttribute('data-is-open', 'false');
-    expect(dynamicComponents[1]).toHaveAttribute('data-is-open', 'false');
+    // Initially not rendered
+    expect(screen.queryAllByTestId('dynamic-component')).toHaveLength(0);
 
     // Click hamburger menu
     const hamburgerBtn = screen.getByLabelText('Open menu');
     fireEvent.click(hamburgerBtn);
 
-    // After click, MobileMenu should be open
+    // After click, MobileMenu should be rendered and open
     const updatedComponents = screen.getAllByTestId('dynamic-component');
+    expect(updatedComponents).toHaveLength(1);
     expect(updatedComponents[0]).toHaveAttribute('data-is-open', 'true');
-    expect(updatedComponents[1]).toHaveAttribute('data-is-open', 'false');
   });
 
   it('opens search overlay on search click', () => {
     render(<Navbar />);
-    const dynamicComponents = screen.getAllByTestId('dynamic-component');
-
-    // Initially closed
-    expect(dynamicComponents[0]).toHaveAttribute('data-is-open', 'false');
-    expect(dynamicComponents[1]).toHaveAttribute('data-is-open', 'false');
+    // Initially not rendered
+    expect(screen.queryAllByTestId('dynamic-component')).toHaveLength(0);
 
     // Click search icon
     const searchBtn = screen.getByLabelText('Search');
     fireEvent.click(searchBtn);
 
-    // After click, SearchOverlay should be open
+    // After click, SearchOverlay should be rendered and open
     const updatedComponents = screen.getAllByTestId('dynamic-component');
-    expect(updatedComponents[0]).toHaveAttribute('data-is-open', 'false');
-    expect(updatedComponents[1]).toHaveAttribute('data-is-open', 'true');
+    expect(updatedComponents).toHaveLength(1);
+    expect(updatedComponents[0]).toHaveAttribute('data-is-open', 'true');
   });
 });

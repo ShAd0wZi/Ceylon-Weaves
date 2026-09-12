@@ -13,3 +13,7 @@
 ## 2024-05-18 - [Typeahead Race Conditions & Network Waste]
 **Learning:** Debouncing user input is not enough for async typeaheads. If a user continues typing after a debounce fires, an older slow request can overwrite a newer fast request, causing race conditions. Furthermore, network and database resources are wasted processing queries that the client no longer cares about.
 **Action:** Always attach an `AbortController` signal to the `supabase.from()` query (via `.abortSignal()`) and `abort()` the previous controller when new input is received to cancel in-flight requests.
+
+## 2024-05-18 - [Conditional Rendering for next/dynamic]
+**Learning:** Using `next/dynamic` for lazy loading is only effective if the component is conditionally rendered. If a dynamic component is rendered unconditionally (e.g., `<MyComponent isOpen={false} />`), Next.js will still fetch its JavaScript chunk on initial page load, negating the performance benefit.
+**Action:** Always conditionally render dynamic components that aren't needed on initial load (e.g., `{hasMounted && <MyComponent ... />}`) to ensure their chunks are truly deferred until interaction.
