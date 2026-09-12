@@ -36,6 +36,7 @@ export function Footer() {
               <li><Link href="/shipping-returns" className="hover:text-brand-orange">Shipping &amp; Returns</Link></li>
               <li><Link href="/size-guide" className="hover:text-brand-orange">Size Guide</Link></li>
               <li><Link href="/terms" className="hover:text-brand-orange">Terms &amp; Conditions</Link></li>
+              <li><Link href="/privacy" className="hover:text-brand-orange">Privacy Policy</Link></li>
             </ul>
           </div>
 
@@ -47,6 +48,9 @@ export function Footer() {
               <p>MK42 8RU, UK</p>
               <p className="pt-2">
                 <a href="tel:+447951324601" className="hover:text-brand-orange">+44 7951 324601</a>
+              </p>
+              <p>
+                <a href="mailto:hello@ceylonweaves.co.uk" className="hover:text-brand-orange">hello@ceylonweaves.co.uk</a>
               </p>
             </address>
           </div>

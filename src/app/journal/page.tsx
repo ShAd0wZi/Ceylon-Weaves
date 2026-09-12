@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Metadata } from "next";
 
-const PLACEHOLDER_POSTS = [
+export const metadata: Metadata = {
+  title: "Journal | Ceylon Weaves",
+  description: "Stories from the loom, styling tips, and deep dives into Sri Lankan heritage.",
+};
+
+const JOURNAL_POSTS = [
   {
     id: 1,
     title: "The Origins of Dumbara Weaving",
@@ -36,7 +42,7 @@ export default function JournalPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {PLACEHOLDER_POSTS.map((post) => (
+        {JOURNAL_POSTS.map((post) => (
           <article key={post.id} className="group cursor-pointer">
             <div className="relative h-64 mb-6 overflow-hidden rounded-2xl">
               <Image 

@@ -15,6 +15,7 @@ export default function Home() {
             alt="Handloom weaving process"
             fill
             sizes="100vw"
+            quality={85}
             className="object-cover brightness-50"
             priority
           />
@@ -23,13 +24,13 @@ export default function Home() {
           <h1 className="font-serif text-5xl md:text-7xl font-bold leading-tight">
             Authentic Sri Lankan <br/> Handloom Craftsmanship
           </h1>
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto drop-shadow-md">
             Discover our curated collection of heritage textiles, handwoven by skilled artisans using generations-old techniques.
           </p>
           <div className="pt-4">
             <Link 
               href="/shop" 
-              className="inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange/90 text-white px-8 py-4 rounded-full font-medium transition-transform hover:scale-105"
+              className="inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange/90 text-white px-10 py-5 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
             >
               Shop the Collection
             </Link>
