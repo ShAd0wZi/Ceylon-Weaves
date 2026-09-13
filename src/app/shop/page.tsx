@@ -165,13 +165,16 @@ export default async function ShopPage(props: {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProducts.map((product) => (
+              {filteredProducts.map((product, index) => (
                 <Link
                   key={product.id}
                   href={`/shop/${product.slug}`}
                   className="group"
                 >
                   <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 bg-brand-sand/20">
+                    {/* ⚡ Bolt: Performance Optimization
+                        Eagerly load the first row of images to significantly improve Largest Contentful Paint (LCP)
+                        since the Shop page has no hero image and these grid images are initially visible. */}
                     <Image
                       src={
                         product.images && product.images.length > 0
@@ -182,6 +185,7 @@ export default async function ShopPage(props: {
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      priority={index < 4}
                     />
                   </div>
                   <h3 className="font-medium text-lg group-hover:text-brand-orange transition-colors">
