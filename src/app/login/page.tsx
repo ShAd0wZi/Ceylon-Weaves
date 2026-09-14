@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -72,9 +73,16 @@ export default function LoginPage() {
         <button 
           type="submit" 
           disabled={loading}
-          className="w-full bg-brand-green hover:bg-brand-green/90 text-white py-4 rounded-full font-medium transition-colors disabled:opacity-70"
+          className="w-full flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green/90 text-white py-4 rounded-full font-medium transition-colors disabled:opacity-70"
         >
-          {loading ? "Signing in..." : "Sign In"}
+          {loading ? (
+            <>
+              <Loader2 className="w-5 h-5 animate-spin" />
+              Signing in...
+            </>
+          ) : (
+            "Sign In"
+          )}
         </button>
       </form>
 
