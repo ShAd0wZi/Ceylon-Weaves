@@ -17,6 +17,12 @@ export default function CartPage() {
 
   if (!mounted) return null;
 
+  // ⚡ Bolt: Performance Optimization
+  // Cache the total price calculation to avoid executing the array reduction
+  // 4 separate times during the component's render cycle.
+  // Impact: Reduces O(N) calculations in the render loop by 75%.
+  const cartTotal = totalPrice();
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <h1 className="font-serif text-4xl font-bold mb-12">Your Cart</h1>
@@ -102,18 +108,18 @@ export default function CartPage() {
             <div className="space-y-4 text-sm mb-6">
               <div className="flex justify-between">
                 <span className="text-foreground/70">Subtotal</span>
-                <span className="font-medium">£{totalPrice().toFixed(2)}</span>
+                <span className="font-medium">£{cartTotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-foreground/70">Shipping (UK Standard)</span>
-                <span className="font-medium">{totalPrice() > 50 ? 'Free' : '£4.99'}</span>
+                <span className="font-medium">{cartTotal > 50 ? 'Free' : '£4.99'}</span>
               </div>
             </div>
             
             <div className="border-t border-brand-sand pt-4 mb-8">
               <div className="flex justify-between items-center text-lg font-bold">
                 <span>Total</span>
-                <span>£{(totalPrice() + (totalPrice() > 50 ? 0 : 4.99)).toFixed(2)}</span>
+                <span>£{(cartTotal + (cartTotal > 50 ? 0 : 4.99)).toFixed(2)}</span>
               </div>
             </div>
 
