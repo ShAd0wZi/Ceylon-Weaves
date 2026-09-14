@@ -17,3 +17,7 @@
 ## 2024-05-18 - [Conditional Rendering for next/dynamic]
 **Learning:** Using `next/dynamic` for lazy loading is only effective if the component is conditionally rendered. If a dynamic component is rendered unconditionally (e.g., `<MyComponent isOpen={false} />`), Next.js will still fetch its JavaScript chunk on initial page load, negating the performance benefit.
 **Action:** Always conditionally render dynamic components that aren't needed on initial load (e.g., `{hasMounted && <MyComponent ... />}`) to ensure their chunks are truly deferred until interaction.
+
+## 2024-05-18 - [LCP Delay from Default Lazy Loading in Next.js Image Grids]
+**Learning:** Next.js defaults to lazy loading for `<Image>` components. When an image grid appears immediately on page load (e.g., product listing pages without hero banners), this default behavior delays Largest Contentful Paint (LCP) because the browser waits for the IntersectionObserver to trigger the image fetch.
+**Action:** Always add `priority={index < N}` (where N covers the first initially visible row, typically 3 or 4) to `next/image` elements inside product grids that are at the top of the viewport to force eager loading and improve LCP.
