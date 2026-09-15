@@ -116,15 +116,15 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute -top-12 right-0 text-white/70 hover:text-white transition-colors"
+          className="absolute -top-12 right-0 text-white/70 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
           aria-label="Close search"
         >
-          <X className="w-7 h-7" />
+          <X className="w-7 h-7" aria-hidden="true" />
         </button>
 
         {/* Search input */}
         <div className="flex items-center border-b-2 border-white/40 focus-within:border-brand-orange transition-colors pb-2">
-          <Search className="w-6 h-6 text-white/50 mr-3 flex-shrink-0" />
+          <Search className="w-6 h-6 text-white/50 mr-3 flex-shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -149,7 +149,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 <Link
                   href={`/shop/${product.slug}`}
                   onClick={onClose}
-                  className="flex items-center justify-between py-3 px-2 text-white hover:bg-white/10 rounded transition-colors"
+                  className="flex items-center justify-between py-3 px-2 text-white hover:bg-white/10 rounded transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none"
                 >
                   <span className="text-base font-medium">{product.name}</span>
                   <span className="text-brand-orange text-sm ml-4 flex-shrink-0">

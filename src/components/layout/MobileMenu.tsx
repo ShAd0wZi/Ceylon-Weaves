@@ -35,11 +35,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       >
         {/* Header: Logo + Close button */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-brand-sand/30">
-          <Link href="/" className="font-serif text-2xl font-bold text-foreground" onClick={onClose}>
+          <Link href="/" className="font-serif text-2xl font-bold text-foreground focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm" onClick={onClose}>
             Ceylon <span className="text-brand-magenta">Weaves</span>
           </Link>
-          <button onClick={onClose} className="text-foreground hover:text-brand-orange transition-colors" aria-label="Close menu">
-            <X className="w-6 h-6" />
+          <button onClick={onClose} className="text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm" aria-label="Close menu">
+            <X className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
 
@@ -50,7 +50,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               key={href}
               href={href}
               onClick={onClose}
-              className="text-foreground/80 hover:text-brand-orange py-3 text-lg border-b border-brand-sand/30 transition-colors"
+              className="text-foreground/80 hover:text-brand-orange py-3 text-lg border-b border-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
             >
               {label}
             </Link>
