@@ -24,3 +24,7 @@
 ## 2024-05-18 - Redundant Array Reductions from Zustand Getters in Render Loops
 **Learning:** Zustand getter functions that derive state by iterating over arrays (like `.reduce` for totals) execute their O(N) calculations on every invocation. When these functions are called multiple times directly within a component's JSX render block, it creates redundant processing bottlenecks, multiplying the cost of the iteration by the number of calls.
 **Action:** When a component needs to render a derived state value multiple times, calculate it once at the top of the component and cache it in a local variable instead of invoking the getter repeatedly within the JSX structure.
+
+## 2024-06-25 - Preload next/dynamic imports on hover
+**Learning:** Next.js `next/dynamic` components are evaluated automatically and render immediately unless conditionally mounted (like `{isOpen && <Modal />}`). However, if we conditionally mount them to save bundle size, the JS is only fetched *after* the user interaction (e.g., a click to set `isOpen`), resulting in a noticeable delay.
+**Action:** Always implement a "fetch-on-hover" or "fetch-on-focus" pattern for heavily dynamic components hidden behind buttons (like Modals or Mobile Menus) by manually calling the import factory `import(...)` on `onMouseEnter` and `onFocus` of the trigger element.
