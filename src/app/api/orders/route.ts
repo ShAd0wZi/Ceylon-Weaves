@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { createClient } from '@supabase/supabase-js';
 
 export async function GET(req: Request) {
   // 🛡️ Sentinel: Secure Session Management
@@ -21,7 +22,23 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { data: orders, error } = await supabase
+  // 🛡️ Sentinel: Enforce Row Level Security (RLS)
+  // Create a scoped Supabase client with the user's JWT to ensure RLS policies
+  // are properly evaluated at the database level. Using the global anon client
+  // without the JWT header would evaluate auth.uid() as null.
+  const supabaseAuthClient = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+    {
+      global: {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    }
+  );
+
+  const { data: orders, error } = await supabaseAuthClient
     .from('orders')
     .select('*')
     .eq('user_id', user.id)

@@ -2,3 +2,7 @@
 **Vulnerability:** Missing important security headers like `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, etc.
 **Learning:** Next.js applications do not include security headers by default, making them susceptible to basic attacks like clickjacking, MIME-type sniffing, and XSS.
 **Prevention:** Always add a `headers` function to `next.config.ts` returning standard security headers to establish baseline security across the entire application.
+## 2025-02-27 - [Enforce Row Level Security]
+**Vulnerability:** API routes utilizing the global `supabase` client for queries lack the request-specific session token. Consequently, PostgreSQL RLS policies evaluate `auth.uid()` as `null`, either failing to return data (causing logic bugs) or potentially bypassing intended access controls if RLS policies are misconfigured.
+**Learning:** Using the global Supabase singleton on the server-side with Next.js does not automatically attach the user's JWT to subsequent database queries, even if `supabase.auth.getUser(token)` is called, because the global client is stateless.
+**Prevention:** Always instantiate a request-scoped Supabase client (e.g., passing `global: { headers: { Authorization: \`Bearer \${token}\` } }` in `createClient`) to ensure that database queries correctly evaluate RLS policies against the authenticated user's session.
