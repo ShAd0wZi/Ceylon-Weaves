@@ -21,3 +21,6 @@
 ## 2024-05-18 - [LCP Delay from Default Lazy Loading in Next.js Image Grids]
 **Learning:** Next.js defaults to lazy loading for `<Image>` components. When an image grid appears immediately on page load (e.g., product listing pages without hero banners), this default behavior delays Largest Contentful Paint (LCP) because the browser waits for the IntersectionObserver to trigger the image fetch.
 **Action:** Always add `priority={index < N}` (where N covers the first initially visible row, typically 3 or 4) to `next/image` elements inside product grids that are at the top of the viewport to force eager loading and improve LCP.
+## 2024-05-18 - Redundant Array Reductions from Zustand Getters in Render Loops
+**Learning:** Zustand getter functions that derive state by iterating over arrays (like `.reduce` for totals) execute their O(N) calculations on every invocation. When these functions are called multiple times directly within a component's JSX render block, it creates redundant processing bottlenecks, multiplying the cost of the iteration by the number of calls.
+**Action:** When a component needs to render a derived state value multiple times, calculate it once at the top of the component and cache it in a local variable instead of invoking the getter repeatedly within the JSX structure.
