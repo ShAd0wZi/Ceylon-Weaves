@@ -6,8 +6,11 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { CartIcon } from './CartIcon';
 
-const MobileMenu = dynamic(() => import('./MobileMenu').then(mod => mod.MobileMenu));
-const SearchOverlay = dynamic(() => import('./SearchOverlay').then(mod => mod.SearchOverlay));
+const preloadMobileMenu = () => import('./MobileMenu').then(mod => mod.MobileMenu);
+const preloadSearchOverlay = () => import('./SearchOverlay').then(mod => mod.SearchOverlay);
+
+const MobileMenu = dynamic(preloadMobileMenu);
+const SearchOverlay = dynamic(preloadSearchOverlay);
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -29,6 +32,8 @@ export function Navbar() {
                   setMobileOpen(true);
                   setHasMountedMobile(true);
                 }}
+                onMouseEnter={preloadMobileMenu}
+                onFocus={preloadMobileMenu}
                 className="md:hidden text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
@@ -58,6 +63,8 @@ export function Navbar() {
                   setSearchOpen(true);
                   setHasMountedSearch(true);
                 }}
+                onMouseEnter={preloadSearchOverlay}
+                onFocus={preloadSearchOverlay}
                 aria-label="Search"
                 aria-expanded={searchOpen}
                 aria-controls="search-overlay"
