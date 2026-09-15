@@ -6,3 +6,7 @@
 **Vulnerability:** API routes utilizing the global `supabase` client for queries lack the request-specific session token. Consequently, PostgreSQL RLS policies evaluate `auth.uid()` as `null`, either failing to return data (causing logic bugs) or potentially bypassing intended access controls if RLS policies are misconfigured.
 **Learning:** Using the global Supabase singleton on the server-side with Next.js does not automatically attach the user's JWT to subsequent database queries, even if `supabase.auth.getUser(token)` is called, because the global client is stateless.
 **Prevention:** Always instantiate a request-scoped Supabase client (e.g., passing `global: { headers: { Authorization: \`Bearer \${token}\` } }` in `createClient`) to ensure that database queries correctly evaluate RLS policies against the authenticated user's session.
+## 2025-02-27 - [Add Content-Security-Policy (CSP) Header]
+**Vulnerability:** Missing `Content-Security-Policy` header in the Next.js application configuration.
+**Learning:** Even with other security headers present, the lack of a CSP leaves the application vulnerable to Cross-Site Scripting (XSS) and malicious data injection, as browsers will execute any script or load any resource provided by the server or injected into the DOM.
+**Prevention:** Always define a robust `Content-Security-Policy` header in `next.config.ts` to strictly whitelist allowed origins for scripts, styles, images, and other resources.
