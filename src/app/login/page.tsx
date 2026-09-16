@@ -29,8 +29,10 @@ export default function LoginPage() {
       
       router.push('/account');
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : "Failed to log in";
-      setError(errorMessage);
+      console.error("Login error:", err); // Log the actual error for debugging
+      // 🛡️ Sentinel: Fix User Enumeration Risk
+      // Always use a generic error message to prevent leaking whether an account exists.
+      setError("Invalid email or password.");
     } finally {
       setLoading(false);
     }

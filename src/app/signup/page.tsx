@@ -34,8 +34,10 @@ export default function SignupPage() {
       
       router.push('/account');
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : "Failed to sign up";
-      setError(errorMessage);
+      console.error("Signup error:", err); // Log the actual error for debugging
+      // 🛡️ Sentinel: Fix User Enumeration Risk
+      // Always use a generic error message to prevent leaking whether an account exists.
+      setError("Failed to create account. Please try again or sign in if you already have an account.");
     } finally {
       setLoading(false);
     }
