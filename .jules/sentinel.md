@@ -10,3 +10,7 @@
 **Vulnerability:** Missing `Content-Security-Policy` header in the Next.js application configuration.
 **Learning:** Even with other security headers present, the lack of a CSP leaves the application vulnerable to Cross-Site Scripting (XSS) and malicious data injection, as browsers will execute any script or load any resource provided by the server or injected into the DOM.
 **Prevention:** Always define a robust `Content-Security-Policy` header in `next.config.ts` to strictly whitelist allowed origins for scripts, styles, images, and other resources.
+## 2025-02-27 - [Fix User Enumeration in Auth Endpoints]
+**Vulnerability:** Leaking specific error messages from Supabase auth (e.g. "User already registered") directly into the UI state in login/signup flows allows malicious actors to enumerate existing email addresses.
+**Learning:** Displaying `error.message` from authentication APIs directly to users creates a user enumeration vulnerability.
+**Prevention:** Always catch authentication errors, log the actual error for server-side debugging, and return a generic error message (e.g., "Invalid email or password") to the client.
