@@ -21,7 +21,7 @@ export default function CartPage() {
   // Cache the total price calculation to avoid executing the array reduction
   // 4 separate times during the component's render cycle.
   // Impact: Reduces O(N) calculations in the render loop by 75%.
-  const cartTotal = totalPrice();
+  const cartTotal = totalPrice;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

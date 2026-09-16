@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 export function CartIcon() {
   const [mounted, setMounted] = useState(false);
-  const totalItems = useCartStore((state) => state.totalItems());
+  const totalItems = useCartStore((state) => state.totalItems);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

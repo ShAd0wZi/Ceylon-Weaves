@@ -28,3 +28,7 @@
 ## 2024-06-25 - Preload next/dynamic imports on hover
 **Learning:** Next.js `next/dynamic` components are evaluated automatically and render immediately unless conditionally mounted (like `{isOpen && <Modal />}`). However, if we conditionally mount them to save bundle size, the JS is only fetched *after* the user interaction (e.g., a click to set `isOpen`), resulting in a noticeable delay.
 **Action:** Always implement a "fetch-on-hover" or "fetch-on-focus" pattern for heavily dynamic components hidden behind buttons (like Modals or Mobile Menus) by manually calling the import factory `import(...)` on `onMouseEnter` and `onFocus` of the trigger element.
+
+## 2024-05-18 - Zustand Persist Middleware Migration Strategy for State Optimizations
+**Learning:** When migrating a Zustand store property from a derived getter function to a static primitive state value (to avoid O(N) calculations per render), the `persist` middleware can fail for returning users. The old, persisted state in localStorage will not contain the new primitive properties, causing regressions (like `$0` checkout) if the state isn't migrated.
+**Action:** When modifying the state structure of a Zustand store using `persist`, always increment the store's `version` and implement a `migrate` function to initialize the new properties for returning users.

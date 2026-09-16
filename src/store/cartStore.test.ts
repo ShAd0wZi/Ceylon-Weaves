@@ -172,21 +172,21 @@ describe('cartStore', () => {
 
   describe('computed values (totalItems, totalPrice)', () => {
     it('should correctly calculate totalItems', () => {
-      expect(useCartStore.getState().totalItems()).toBe(0);
+      expect(useCartStore.getState().totalItems).toBe(0);
 
       useCartStore.getState().addItem(mockProduct1, 2);
       useCartStore.getState().addItem(mockProduct2, 3);
 
-      expect(useCartStore.getState().totalItems()).toBe(5);
+      expect(useCartStore.getState().totalItems).toBe(5);
     });
 
     it('should correctly calculate totalPrice', () => {
-      expect(useCartStore.getState().totalPrice()).toBe(0);
+      expect(useCartStore.getState().totalPrice).toBe(0);
 
       useCartStore.getState().addItem(mockProduct1, 2); // 2 * 100 = 200
       useCartStore.getState().addItem(mockProduct2, 3); // 3 * 200 = 600
 
-      expect(useCartStore.getState().totalPrice()).toBe(800);
+      expect(useCartStore.getState().totalPrice).toBe(800);
     });
   });
 });
