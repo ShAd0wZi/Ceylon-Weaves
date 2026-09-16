@@ -35,12 +35,17 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
 
       {/* Thumbnail strip */}
       {images.length > 1 && (
-        <div className="flex flex-row gap-2 flex-wrap">
+        <div
+          className="flex flex-row gap-2 flex-wrap"
+          role="group"
+          aria-label="Product image thumbnails"
+        >
           {images.map((src, index) => (
             <button
               key={index}
               onClick={() => setSelectedIndex(index)}
-              className={`relative w-16 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 cursor-pointer transition-colors ${
+              aria-pressed={index === selectedIndex}
+              className={`relative w-16 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 ${
                 index === selectedIndex
                   ? 'border-brand-orange'
                   : 'border-transparent'
