@@ -85,12 +85,13 @@ export const useCartStore = create<CartState>()(
     {
       name: 'ceylon-weaves-cart',
       version: 1, // bump version to trigger migration
-      migrate: (persistedState: any, version: number) => {
+      migrate: (persistedState: unknown, version: number) => {
         if (version === 0) {
           // Calculate initial totals for returning users whose cart lacked them
-          const items = persistedState.items || [];
+          const state = persistedState as { items?: CartItem[] };
+          const items = state.items || [];
           return {
-            ...persistedState,
+            ...state,
             ...calculateTotals(items)
           };
         }
