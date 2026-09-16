@@ -23,7 +23,7 @@ export default function CheckoutPage() {
     return null;
   }
 
-  const subtotal = totalPrice();
+  const subtotal = totalPrice;
   const shipping = subtotal > 50 ? 0 : 4.99;
   const total = subtotal + shipping;
 
