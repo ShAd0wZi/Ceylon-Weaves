@@ -14,3 +14,7 @@
 **Vulnerability:** Leaking specific error messages from Supabase auth (e.g. "User already registered") directly into the UI state in login/signup flows allows malicious actors to enumerate existing email addresses.
 **Learning:** Displaying `error.message` from authentication APIs directly to users creates a user enumeration vulnerability.
 **Prevention:** Always catch authentication errors, log the actual error for server-side debugging, and return a generic error message (e.g., "Invalid email or password") to the client.
+## 2025-02-28 - [Prevent Email Enumeration in Newsletter API]
+**Vulnerability:** A PostgreSQL unique-violation error (code 23505) in `src/app/api/newsletter/route.ts` caused the server to return "Already subscribed!", leaking information about which emails are subscribed.
+**Learning:** Returning specific error messages for unique constraints can lead to user enumeration vulnerabilities, where an attacker can determine if an email is registered or subscribed.
+**Prevention:** Always use a generic success message (e.g. "Subscribed successfully!") to prevent leaking whether a user or email is already registered or subscribed.

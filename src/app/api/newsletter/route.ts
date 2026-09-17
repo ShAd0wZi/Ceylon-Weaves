@@ -53,7 +53,9 @@ export async function POST(req: Request) {
     if (error) {
       // Postgres unique-violation error code
       if (error.code === '23505') {
-        return NextResponse.json({ message: 'Already subscribed!' }, { status: 200 });
+        // 🛡️ Sentinel: Fix User Enumeration Risk
+        // Always use a generic success message to prevent leaking whether an email is already subscribed.
+        return NextResponse.json({ message: 'Subscribed successfully!' }, { status: 200 });
       }
       console.error('Newsletter insert error:', error);
       return NextResponse.json({ error: 'Something went wrong' }, { status: 500 });
