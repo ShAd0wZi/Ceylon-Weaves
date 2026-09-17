@@ -25,6 +25,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const searchCacheRef = useRef<Map<string, Product[]>>(new Map());
 
   // Focus input when overlay opens
   useEffect(() => {
@@ -51,8 +52,20 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       abortControllerRef.current.abort();
     }
 
-    if (value.trim().length < 2) {
+    const trimmedValue = value.trim();
+
+    if (trimmedValue.length < 2) {
       setResults([]);
+      return;
+    }
+
+    // ⚡ Bolt: Performance Optimization
+    // Cache search results locally to eliminate redundant network and database
+    // queries when the user backspaces or re-types a previous query.
+    // Impact: Reduces API calls and provides instant feedback for cached queries.
+    if (searchCacheRef.current.has(trimmedValue)) {
+      setResults(searchCacheRef.current.get(trimmedValue)!);
+      setLoading(false);
       return;
     }
 
@@ -67,7 +80,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         const { data, error } = await supabase
           .from('products')
           .select('id,name,slug,images,price')
-          .ilike('name', `%${value.trim()}%`)
+          .ilike('name', `%${trimmedValue}%`)
           .limit(6)
           .abortSignal(currentSignal);
 
@@ -81,7 +94,9 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
           console.error('Search error:', error);
         }
 
-        setResults((data as Product[]) ?? []);
+        const fetchedResults = (data as Product[]) ?? [];
+        searchCacheRef.current.set(trimmedValue, fetchedResults);
+        setResults(fetchedResults);
       } catch (err) {
         if (abortControllerRef.current?.signal.aborted) {
           return;
