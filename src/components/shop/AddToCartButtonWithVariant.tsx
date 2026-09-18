@@ -30,6 +30,7 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
   const [selectedSize, setSelectedSize] = useState<string>(availableSizes.length > 0 ? availableSizes[0] : '');
   
   const [added, setAdded] = useState(false);
+  const [error, setError] = useState<string>('');
 
   const selectedVariant = useMemo(() => {
     if (variants.length === 0) return null;
@@ -43,7 +44,7 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
   const handleAdd = () => {
     if (variants.length > 0) {
       if (availableSizes.length > 0 && !selectedSize) {
-        alert("Please select a size.");
+        setError("Please select a size.");
         return;
       }
     }
@@ -87,7 +88,10 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
               {availableSizes.map((size) => (
                 <button
                   key={size}
-                  onClick={() => setSelectedSize(size)}
+                  onClick={() => {
+                    setSelectedSize(size);
+                    setError('');
+                  }}
                   aria-pressed={selectedSize === size}
                   className={`px-4 py-2 rounded border text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none ${
                     selectedSize === size
@@ -99,6 +103,11 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
                 </button>
               ))}
             </div>
+            {error && (
+              <p className="text-red-500 text-sm mt-2" role="alert" aria-live="polite">
+                {error}
+              </p>
+            )}
           </div>
         )}
 
