@@ -18,3 +18,7 @@
 **Vulnerability:** A PostgreSQL unique-violation error (code 23505) in `src/app/api/newsletter/route.ts` caused the server to return "Already subscribed!", leaking information about which emails are subscribed.
 **Learning:** Returning specific error messages for unique constraints can lead to user enumeration vulnerabilities, where an attacker can determine if an email is registered or subscribed.
 **Prevention:** Always use a generic success message (e.g. "Subscribed successfully!") to prevent leaking whether a user or email is already registered or subscribed.
+## 2025-02-28 - [Prevent RLS/CAPTCHA Bypass on Insert]
+**Vulnerability:** Even though the frontend API routes implemented Cloudflare Turnstile to prevent automated abuse (e.g., mass newsletter signups or spam contacts), the underlying Supabase tables (`contact_enquiries`, `newsletter_subscribers`) had Row Level Security (RLS) policies allowing `INSERT` for any unauthenticated user (i.e., using the public anon key). Attackers could bypass the API routes and submit data directly to the database.
+**Learning:** Adding CAPTCHA or validation to a server-side proxy route is useless if the underlying database layer allows direct inserts from unauthorized external clients using the public API key.
+**Prevention:** Always lock down Row Level Security (RLS) `INSERT` policies. If validation/CAPTCHA is required, deny public inserts via RLS and force all operations through a secure server-side API route that uses the `service_role` key to bypass RLS after successful validation.
