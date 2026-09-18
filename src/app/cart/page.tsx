@@ -42,15 +42,19 @@ export default function CartPage() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
           <div className="lg:col-span-2 space-y-8">
-            {items.map((item) => (
+            {items.map((item, index) => (
               <div key={`${item.product.id}-${item.variant}`} className="flex gap-6 items-center border-b border-brand-sand pb-8">
                 <div className="relative w-24 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-brand-sand/20">
+                  {/* ⚡ Bolt: Performance Optimization
+                      Eagerly load the first few images in the cart list to improve Largest Contentful Paint (LCP)
+                      as these items are immediately visible to the user upon navigating to the cart. */}
                   <Image 
                     src={item.product.image}
                     alt={item.product.name}
                     fill
                     sizes="96px"
                     className="object-cover"
+                    priority={index < 3}
                   />
                 </div>
                 

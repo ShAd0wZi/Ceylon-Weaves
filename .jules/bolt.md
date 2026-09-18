@@ -32,3 +32,7 @@
 ## 2024-05-18 - Zustand Persist Middleware Migration Strategy for State Optimizations
 **Learning:** When migrating a Zustand store property from a derived getter function to a static primitive state value (to avoid O(N) calculations per render), the `persist` middleware can fail for returning users. The old, persisted state in localStorage will not contain the new primitive properties, causing regressions (like `$0` checkout) if the state isn't migrated.
 **Action:** When modifying the state structure of a Zustand store using `persist`, always increment the store's `version` and implement a `migrate` function to initialize the new properties for returning users.
+
+## 2024-05-18 - LCP Delay from Default Lazy Loading in Next.js Cart Lists
+**Learning:** Next.js `<Image>` components default to lazy loading. Like product grids, cart and checkout pages render a list of product images that are immediately visible on load. Relying on default lazy loading for these lists delays Largest Contentful Paint (LCP) because the browser waits for hydration and IntersectionObserver to trigger the fetch.
+**Action:** Always add `priority={index < 3}` (or a similar small threshold) to `next/image` elements inside cart and checkout item lists to force eager loading of the initially visible items and improve LCP on these critical conversion pages.
