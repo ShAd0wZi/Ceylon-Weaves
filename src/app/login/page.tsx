@@ -27,7 +27,14 @@ export default function LoginPage() {
 
       if (error) throw error;
       
-      router.push('/account');
+      // Check if user is an admin and redirect accordingly
+      const { data: { user } } = await supabase.auth.getUser();
+      const isAdmin = user?.user_metadata?.is_admin === true || user?.user_metadata?.is_admin === "true";
+      if (isAdmin) {
+        router.push('/admin');
+      } else {
+        router.push('/account');
+      }
     } catch (err: unknown) {
       console.error("Login error:", err); // Log the actual error for debugging
       // 🛡️ Sentinel: Fix User Enumeration Risk
