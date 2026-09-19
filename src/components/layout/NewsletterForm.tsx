@@ -81,10 +81,10 @@ export default function NewsletterForm() {
       )}
 
       {status === 'success' && message && (
-        <p className="text-green-600 font-medium text-sm text-center">{message}</p>
+        <p className="text-green-600 font-medium text-sm text-center" role="status" aria-live="polite">{message}</p>
       )}
       {status === 'error' && message && (
-        <p className="text-red-600 font-medium text-sm text-center">{message}</p>
+        <p className="text-red-600 font-medium text-sm text-center" role="alert" aria-live="polite">{message}</p>
       )}
     </div>
   );
