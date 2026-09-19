@@ -36,3 +36,6 @@
 ## 2024-05-18 - LCP Delay from Default Lazy Loading in Next.js Cart Lists
 **Learning:** Next.js `<Image>` components default to lazy loading. Like product grids, cart and checkout pages render a list of product images that are immediately visible on load. Relying on default lazy loading for these lists delays Largest Contentful Paint (LCP) because the browser waits for hydration and IntersectionObserver to trigger the fetch.
 **Action:** Always add `priority={index < 3}` (or a similar small threshold) to `next/image` elements inside cart and checkout item lists to force eager loading of the initially visible items and improve LCP on these critical conversion pages.
+## 2024-06-25 - [Prevent Over-fetching in Database Queries]
+**Learning:** Using `.select('*')` with Supabase pulls down all columns from a table. For list views (like the shop page), this often includes heavy text fields (descriptions, variants, HTML content) that are only needed on detail pages, leading to inflated payloads, increased latency, and higher memory usage.
+**Action:** Always specify the exact required fields in Supabase queries (e.g., `.select('id, name, price')`) to minimize the data payload and improve overall application performance.
