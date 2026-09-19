@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth-server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
 export async function GET() {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
     // Total Revenue (Sum of all completed orders)
     const { data: revenueData, error: revError } = await supabaseAdmin

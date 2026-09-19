@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Suspense } from "react";
+import { Metadata } from "next";
 import { ImageGallery } from "@/components/shop/ImageGallery";
 import { AddToCartButtonWithVariant } from "@/components/shop/AddToCartButtonWithVariant";
 import RelatedProducts from "@/components/shop/RelatedProducts";
@@ -19,6 +20,27 @@ function RelatedProductsFallback() {
       </div>
     </section>
   );
+}
+
+export async function generateMetadata(
+  props: { params: Promise<{ slug: string }> }
+): Promise<Metadata> {
+  const params = await props.params;
+  const { data: product } = await supabase
+    .from("products")
+    .select("name, description, images")
+    .eq("slug", params.slug)
+    .single();
+
+  if (!product) return {};
+
+  return {
+    title: `${product.name} | Ceylon Weaves`,
+    description: product.description?.substring(0, 160),
+    openGraph: {
+      images: product.images && product.images.length > 0 ? [product.images[0]] : [],
+    },
+  };
 }
 
 export default async function ProductPage(props: {

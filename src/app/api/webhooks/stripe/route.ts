@@ -48,19 +48,10 @@ export async function POST(req: Request) {
       console.error("Error parsing cart metadata:", e);
     }
 
-    // Attempt to look up user_id via Stripe customer email
+    // Use userId from metadata if available, instead of querying by email
     let userId: string | null = null;
-    try {
-      if (session.customer_details?.email) {
-        const { data: profile } = await supabaseAdmin
-          .from('users') // adjust table name if using profiles table
-          .select('id')
-          .eq('email', session.customer_details.email)
-          .single();
-        if (profile) userId = profile.id;
-      }
-    } catch {
-      // user_id is optional — orders placed by guests will have null user_id
+    if (session.metadata?.userId) {
+      userId = session.metadata.userId;
     }
 
     try {
@@ -71,7 +62,8 @@ export async function POST(req: Request) {
           user_id: userId,
           stripe_session_id: session.id,
           status: 'paid',
-          total_amount: session.amount_total ? session.amount_total / 100 : 0,
+          // Store amount in pence, exactly as Stripe returns it, without dividing by 100
+          total_amount: session.amount_total || 0,
           currency: session.currency || 'gbp',
           items: cartItems,              // stored as JSONB
           shipping_address: session.collected_information?.shipping_details?.address || null,

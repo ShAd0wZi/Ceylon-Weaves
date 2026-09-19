@@ -4,6 +4,9 @@ import { useCartStore } from "@/store/cartStore";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { createClient } from "@/lib/supabase-browser";
+
+const supabase = createClient();
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -16,12 +19,13 @@ export default function CheckoutPage() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  useEffect(() => {
+    if (mounted && items.length === 0) {
+      router.push('/cart');
+    }
+  }, [mounted, items.length, router]);
 
-  if (items.length === 0) {
-    router.push('/cart');
-    return null;
-  }
+  if (!mounted || items.length === 0) return null;
 
   const subtotal = totalPrice;
   const shipping = subtotal > 50 ? 0 : 4.99;
@@ -32,9 +36,15 @@ export default function CheckoutPage() {
     setIsProcessing(true);
     
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
       const response = await fetch('/api/checkout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           items,
         }),

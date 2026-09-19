@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
@@ -20,6 +20,7 @@ export default function SignupPage() {
     setError(null);
     
     try {
+      const supabase = createClient();
       const { error } = await supabase.auth.signUp({
         email,
         password,
@@ -32,7 +33,8 @@ export default function SignupPage() {
 
       if (error) throw error;
       
-      router.push('/account');
+      // Changed to redirect to login so they can verify email/login properly
+      router.push('/login?message=Check your email to confirm your account.');
     } catch (err: unknown) {
       console.error("Signup error:", err); // Log the actual error for debugging
       // 🛡️ Sentinel: Fix User Enumeration Risk
