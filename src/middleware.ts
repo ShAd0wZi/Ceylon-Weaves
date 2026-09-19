@@ -42,7 +42,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    const isAdmin = user.user_metadata?.is_admin === true;
+    const isAdmin = user.user_metadata?.is_admin === true || user.user_metadata?.is_admin === "true";
     
     if (!isAdmin) {
       // Logged in but not an admin, redirect to home or account
