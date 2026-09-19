@@ -9,9 +9,9 @@ import {
   Users, 
   Mail, 
   MessageSquare,
-  LogOut
+  LogOut 
 } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 
 const navigation = [
@@ -28,6 +28,7 @@ export function AdminSidebar() {
   const router = useRouter();
 
   const handleSignOut = async () => {
+    const supabase = createClient();
     await supabase.auth.signOut();
     router.push("/login");
   };

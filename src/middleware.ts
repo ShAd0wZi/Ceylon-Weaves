@@ -34,20 +34,24 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const isAdminRoute = request.nextUrl.pathname.startsWith('/admin');
+  const isAccountRoute = request.nextUrl.pathname.startsWith('/account');
 
-  if (isAdminRoute) {
+  if (isAdminRoute || isAccountRoute) {
     if (!user) {
       // Not logged in, redirect to login
       const loginUrl = new URL('/login', request.url);
       return NextResponse.redirect(loginUrl);
     }
 
-    const isAdmin = user.user_metadata?.is_admin === true || user.user_metadata?.is_admin === "true";
-    
-    if (!isAdmin) {
-      // Logged in but not an admin, redirect to home or account
-      const homeUrl = new URL('/', request.url);
-      return NextResponse.redirect(homeUrl);
+    if (isAdminRoute) {
+      // Basic check for admin role on the user metadata (ensure true boolean or string)
+      const isAdmin = user.user_metadata?.is_admin === true || user.user_metadata?.is_admin === "true";
+      
+      if (!isAdmin) {
+        // Logged in but not an admin, redirect to home
+        const homeUrl = new URL('/', request.url);
+        return NextResponse.redirect(homeUrl);
+      }
     }
   }
 
@@ -56,13 +60,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * Feel free to modify this pattern to include more paths.
-     */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/webhooks|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

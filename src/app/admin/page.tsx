@@ -14,6 +14,7 @@ export default function AdminDashboard() {
   type Stats = { totalRevenue: number; totalOrders: number; totalCustomers: number; activeSubscribers: number; recentOrders: { id: string; user_id?: string; created_at: string; total_amount: number; status: string; }[]; };
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     async function fetchStats() {
@@ -22,9 +23,12 @@ export default function AdminDashboard() {
         if (res.ok) {
           const data = await res.json();
           setStats(data);
+        } else {
+          setError(true);
         }
-      } catch (error) {
-        console.error("Failed to load stats", error);
+      } catch (err) {
+        console.error("Failed to load stats", err);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -34,6 +38,15 @@ export default function AdminDashboard() {
 
   if (loading) {
     return <div className="text-gray-500">Loading dashboard...</div>;
+  }
+  
+  if (error) {
+    return (
+      <div className="bg-red-50 text-red-600 p-6 rounded-lg text-sm" role="alert">
+        <h3 className="font-semibold text-lg mb-2">Failed to load dashboard data</h3>
+        <p>There was a problem communicating with the database. Please try refreshing the page.</p>
+      </div>
+    );
   }
 
   return (

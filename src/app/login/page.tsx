@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
@@ -20,6 +20,7 @@ export default function LoginPage() {
     
     // Simulate login for this demo or use real if configured
     try {
+      const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StatusBadge } from "@/components/admin/StatusBadge";
 
 export default function NewsletterPage() {
   type Subscriber = { id: string; email: string; is_active: boolean; subscribed_at?: string; created_at: string; };
@@ -72,7 +71,11 @@ export default function NewsletterPage() {
                     {new Date(sub.subscribed_at || sub.created_at).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <StatusBadge status={sub.is_active ? 'active' : 'unsubscribed'} />
+                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                      sub.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                    }`}>
+                      {sub.is_active ? 'Active' : 'Unsubscribed'}
+                    </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <button

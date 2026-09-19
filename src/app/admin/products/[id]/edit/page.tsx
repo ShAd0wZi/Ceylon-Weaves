@@ -27,11 +27,10 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   useEffect(() => {
     async function fetchProduct() {
       try {
-        const res = await fetch("/api/admin/products");
+        const res = await fetch(`/api/admin/products/${id}`);
         if (res.ok) {
           const data = await res.json();
-          const p = data.products.find((p: Product) => p.id === id);
-          if (p) setProduct(p);
+          if (data.product) setProduct(data.product);
         }
       } catch (error) {
         console.error("Failed to load product", error);

@@ -39,11 +39,22 @@ export async function POST(req: Request) {
 
 
     // 🛡️ Sentinel: Fix Open Redirect / Host Header Injection
-    // Do not trust the 'Origin' header from the client as it can be spoofed in direct API requests.
-    // Always rely on the server environment configuration for sensitive redirect URLs.
-    const origin = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    // Rely on the server environment configuration for sensitive redirect URLs.
+    // If NEXT_PUBLIC_SITE_URL is not set, use the request URL origin as a safe fallback
+    const requestUrl = new URL(req.url);
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || requestUrl.origin;
     const successUrl = `${origin}/checkout/success`;
     const cancelUrl = `${origin}/cart`;
+
+    // Try to get user ID for the checkout session
+    const authHeader = req.headers.get('Authorization');
+    const token = authHeader?.replace('Bearer ', '');
+    let userId = null;
+    
+    if (token) {
+      const { data: { user } } = await supabase.auth.getUser(token);
+      if (user) userId = user.id;
+    }
 
     const productIds = items.map(item => item.product.id);
     const { data: dbProducts, error } = await supabase
@@ -124,6 +135,7 @@ export async function POST(req: Request) {
       // Pass the product IDs in metadata for fulfilling the order later
       metadata: {
         cartItems: JSON.stringify(items.map(i => ({ id: i.product.id, quantity: i.quantity }))),
+        userId: userId || '',
       },
     });
 
