@@ -1,6 +1,18 @@
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
+
+// Create a Supabase client with the service role key to bypass RLS for inserts
+const supabaseAdmin = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+  process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false
+    }
+  }
+);
 
 const newsletterSchema = z.object({
   email: z.string().email('Valid email required'),
@@ -46,7 +58,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Security check failed. Please try again.' }, { status: 400 });
     }
 
-    const { error } = await supabase
+    const { error } = await supabaseAdmin
       .from('newsletter_subscribers')
       .insert({ email, subscribed_at: new Date().toISOString() });
 

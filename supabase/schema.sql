@@ -81,4 +81,3 @@ create policy "Users can insert own order items" on order_items for insert with 
 
 -- Newsletter Signups: Anyone can insert, only admins can view
 alter table newsletter_signups enable row level security;
-create policy "Anyone can signup for newsletter" on newsletter_signups for insert with check (true);
