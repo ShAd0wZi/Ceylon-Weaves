@@ -48,7 +48,7 @@ export default function SignupPage() {
       <h1 className="font-serif text-3xl font-bold text-center mb-8">Create an Account</h1>
       
       {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-lg text-sm mb-6">
+        <div className="bg-red-50 text-red-600 p-4 rounded-lg text-sm mb-6" role="alert" aria-live="polite">
           {error}
         </div>
       )}

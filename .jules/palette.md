@@ -4,3 +4,7 @@
 ## 2024-11-20 - Dynamic ARIA Labels for State-bearing Icons
 **Learning:** Icon-only navigation links that contain status badges (like a shopping cart with an item count) often have static `aria-label`s (e.g., "Cart") which hide crucial state information from screen readers.
 **Action:** When working with notification icons, cart icons, or any state-bearing icon buttons, ensure the `aria-label` dynamically updates to include the relevant state or count (e.g., "Cart, 3 items") and handle hydration mismatches properly by falling back to the static label until the client state has mounted.
+
+## 2024-05-24 - [Improve Form Feedback Accessibility]
+**Learning:** Error and success messages appearing dynamically below or above forms (e.g., login, signup, contact, newsletter) are visually apparent but often missed by screen readers if they lack proper ARIA roles.
+**Action:** Always add `role="alert"` (for errors) or `role="status"` (for success messages) along with `aria-live="polite"` to dynamically rendered feedback banners to ensure they are immediately announced by screen readers without disrupting the user's flow.

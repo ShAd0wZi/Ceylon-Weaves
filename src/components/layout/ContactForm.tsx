@@ -64,13 +64,13 @@ export function ContactForm() {
 
       {/* Success / Error banner */}
       {status === "success" && (
-        <div className="flex items-start gap-3 bg-brand-green/10 border border-brand-green/30 text-brand-green rounded-xl p-4 mb-6">
+        <div className="flex items-start gap-3 bg-brand-green/10 border border-brand-green/30 text-brand-green rounded-xl p-4 mb-6" role="status" aria-live="polite">
           <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
           <p className="text-sm">{statusMessage}</p>
         </div>
       )}
       {status === "error" && (
-        <div className="flex items-start gap-3 bg-brand-terracotta/10 border border-brand-terracotta/30 text-brand-terracotta rounded-xl p-4 mb-6">
+        <div className="flex items-start gap-3 bg-brand-terracotta/10 border border-brand-terracotta/30 text-brand-terracotta rounded-xl p-4 mb-6" role="alert" aria-live="polite">
           <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
           <p className="text-sm">{statusMessage}</p>
         </div>
