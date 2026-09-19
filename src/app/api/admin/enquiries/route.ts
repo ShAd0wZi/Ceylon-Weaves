@@ -1,0 +1,17 @@
+import { NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/supabase-admin';
+
+export async function GET() {
+  try {
+    const { data: enquiries, error } = await supabaseAdmin
+      .from('contact_enquiries')
+      .select('*')
+      .order('submitted_at', { ascending: false });
+
+    if (error) throw error;
+    return NextResponse.json({ enquiries });
+  } catch (error) {
+    console.error('Error fetching enquiries:', error);
+    return NextResponse.json({ error: 'Failed to fetch enquiries' }, { status: 500 });
+  }
+}
