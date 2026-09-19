@@ -9,7 +9,8 @@ import {
   Users, 
   Mail, 
   MessageSquare,
-import { LogOut } from "lucide-react";
+  LogOut 
+} from "lucide-react";
 import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 

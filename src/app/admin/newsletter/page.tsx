@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StatusBadge } from "@/components/admin/StatusBadge";
 
 export default function NewsletterPage() {
   type Subscriber = { id: string; email: string; is_active: boolean; subscribed_at?: string; created_at: string; };
