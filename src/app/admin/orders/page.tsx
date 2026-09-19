@@ -4,12 +4,9 @@ import { useEffect, useState } from "react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<any[]>([]);
+  type Order = { id: string; user_id?: string; created_at: string; total_amount: number | string; status: string; };
+  const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchOrders();
-  }, []);
 
   async function fetchOrders() {
     try {
@@ -24,6 +21,10 @@ export default function OrdersPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    fetchOrders();
+  }, []);
 
   async function updateOrderStatus(id: string, newStatus: string) {
     try {

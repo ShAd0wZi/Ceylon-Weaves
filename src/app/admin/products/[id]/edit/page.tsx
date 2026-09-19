@@ -5,17 +5,32 @@ import { ProductForm } from "@/components/admin/ProductForm";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-export default function EditProductPage({ params }: { params: { id: string } }) {
-  const [product, setProduct] = useState<any>(null);
+import { use } from "react";
+
+type Product = {
+  id: string;
+  name: string;
+  description?: string;
+  price: number;
+  category: string;
+  stock_quantity?: number;
+  images?: string[];
+  is_bestseller?: boolean;
+};
+
+export default function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params);
+  const id = resolvedParams.id;
+  const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchProduct() {
       try {
-        const res = await fetch("/api/admin/products"); // We could create a single product GET route, or just filter from all
+        const res = await fetch("/api/admin/products");
         if (res.ok) {
           const data = await res.json();
-          const p = data.products.find((p: any) => p.id === params.id);
+          const p = data.products.find((p: Product) => p.id === id);
           if (p) setProduct(p);
         }
       } catch (error) {
@@ -25,7 +40,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
       }
     }
     fetchProduct();
-  }, [params.id]);
+  }, [id]);
 
   if (loading) return <div className="text-gray-500">Loading product data...</div>;
   if (!product) return <div className="text-red-500">Product not found.</div>;

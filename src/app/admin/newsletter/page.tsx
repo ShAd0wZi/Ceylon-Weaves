@@ -4,12 +4,9 @@ import { useEffect, useState } from "react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 
 export default function NewsletterPage() {
-  const [subscribers, setSubscribers] = useState<any[]>([]);
+  type Subscriber = { id: string; email: string; is_active: boolean; subscribed_at?: string; created_at: string; };
+  const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchSubscribers();
-  }, []);
 
   async function fetchSubscribers() {
     try {
@@ -24,6 +21,10 @@ export default function NewsletterPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    fetchSubscribers();
+  }, []);
 
   async function toggleStatus(id: string, currentStatus: boolean) {
     try {

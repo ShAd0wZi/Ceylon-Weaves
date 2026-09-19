@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState<any>(null);
+  type Stats = { totalRevenue: number; totalOrders: number; totalCustomers: number; activeSubscribers: number; recentOrders: { id: string; user_id?: string; created_at: string; total_amount: number; status: string; }[]; };
+  const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -81,7 +82,7 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {stats?.recentOrders?.map((order: any) => (
+              {stats?.recentOrders?.map((order) => (
                 <tr key={order.id}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-500">
                     {order.id.split('-')[0]}

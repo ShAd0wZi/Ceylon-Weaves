@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 
 interface ProductFormProps {
-  initialData?: any;
+  initialData?: Record<string, string | number | boolean | string[] | Record<string, string | number>[]>;
   isEdit?: boolean;
 }
 
@@ -54,7 +54,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
     setFormData(prev => ({ ...prev, images: prev.images.filter((_: string, i: number) => i !== index) }));
   };
 
-  const handleVariantChange = (index: number, field: string, value: any) => {
+  const handleVariantChange = (index: number, field: string, value: string | number) => {
     const newVariants = [...formData.variants];
     newVariants[index] = { ...newVariants[index], [field]: value };
     setFormData(prev => ({ ...prev, variants: newVariants }));
@@ -65,7 +65,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
   };
 
   const removeVariant = (index: number) => {
-    setFormData(prev => ({ ...prev, variants: prev.variants.filter((_: any, i: number) => i !== index) }));
+    setFormData(prev => ({ ...prev, variants: prev.variants.filter((_, i: number) => i !== index) }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -276,7 +276,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
             </div>
           ))}
           {formData.images.length === 0 && (
-            <p className="text-sm text-gray-500">No images added. Click 'Add Image URL' to add one.</p>
+            <p className="text-sm text-gray-500">No images added. Click &apos;Add Image URL&apos; to add one.</p>
           )}
         </div>
         <p className="text-xs text-gray-500">
@@ -297,7 +297,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
         </div>
         
         <div className="space-y-4">
-          {formData.variants.map((variant: any, index: number) => (
+          {formData.variants.map((variant: { size: string; price: number }, index: number) => (
             <div key={index} className="flex gap-4 items-end bg-gray-50 p-4 rounded-lg">
               <div className="flex-1 space-y-1">
                 <label className="block text-xs font-medium text-gray-500">Size / Name</label>

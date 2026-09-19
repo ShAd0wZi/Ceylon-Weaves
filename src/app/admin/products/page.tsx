@@ -5,12 +5,9 @@ import Link from "next/link";
 import { Plus, Edit, Trash2 } from "lucide-react";
 
 export default function ProductsPage() {
-  const [products, setProducts] = useState<any[]>([]);
+  type Product = { id: string; name: string; category: string; price: number; stock_quantity?: number; images?: string[]; is_bestseller?: boolean; };
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchProducts();
-  }, []);
 
   async function fetchProducts() {
     try {
@@ -25,6 +22,10 @@ export default function ProductsPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to delete this product?")) return;
