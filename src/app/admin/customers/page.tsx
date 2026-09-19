@@ -2,27 +2,36 @@
 
 import { useEffect, useState } from "react";
 
+interface Customer {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  created_at: string;
+  order_count?: number;
+}
+
 export default function CustomersPage() {
-  const [customers, setCustomers] = useState<any[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    async function fetchCustomers() {
+      try {
+        const res = await fetch("/api/admin/customers");
+        if (res.ok) {
+          const data = await res.json();
+          setCustomers(data.customers || []);
+        }
+      } catch (error) {
+        console.error("Failed to load customers", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchCustomers();
   }, []);
-
-  async function fetchCustomers() {
-    try {
-      const res = await fetch("/api/admin/customers");
-      if (res.ok) {
-        const data = await res.json();
-        setCustomers(data.customers || []);
-      }
-    } catch (error) {
-      console.error("Failed to load customers", error);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   if (loading) {
     return <div className="text-gray-500">Loading customers...</div>;

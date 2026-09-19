@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Plus, Edit, Trash2 } from "lucide-react";
 
 export default function ProductsPage() {
@@ -9,21 +10,21 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function fetchProducts() {
-    try {
-      const res = await fetch("/api/admin/products");
-      if (res.ok) {
-        const data = await res.json();
-        setProducts(data.products || []);
-      }
-    } catch (error) {
-      console.error("Failed to load products", error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const res = await fetch("/api/admin/products");
+        if (res.ok) {
+          const data = await res.json();
+          setProducts(data.products || []);
+        }
+      } catch (error) {
+        console.error("Failed to load products", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchProducts();
   }, []);
 
@@ -78,7 +79,7 @@ export default function ProductsPage() {
                     <div className="flex items-center">
                       <div className="h-10 w-10 flex-shrink-0 bg-gray-100 rounded-md overflow-hidden">
                         {product.images && product.images[0] && (
-                          <img src={product.images[0]} alt="" className="h-10 w-10 object-cover" />
+                          <Image src={product.images[0]} alt="" width={40} height={40} className="h-10 w-10 object-cover" />
                         )}
                       </div>
                       <div className="ml-4">

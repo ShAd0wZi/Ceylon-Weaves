@@ -3,27 +3,38 @@
 import { useEffect, useState } from "react";
 import { MailOpen, Mail } from "lucide-react";
 
+interface Enquiry {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  message: string;
+  is_read: boolean;
+  submitted_at?: string;
+  created_at: string;
+}
+
 export default function EnquiriesPage() {
-  const [enquiries, setEnquiries] = useState<any[]>([]);
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    async function fetchEnquiries() {
+      try {
+        const res = await fetch("/api/admin/enquiries");
+        if (res.ok) {
+          const data = await res.json();
+          setEnquiries(data.enquiries || []);
+        }
+      } catch (error) {
+        console.error("Failed to load enquiries", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchEnquiries();
   }, []);
-
-  async function fetchEnquiries() {
-    try {
-      const res = await fetch("/api/admin/enquiries");
-      if (res.ok) {
-        const data = await res.json();
-        setEnquiries(data.enquiries || []);
-      }
-    } catch (error) {
-      console.error("Failed to load enquiries", error);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function toggleReadStatus(id: string, currentStatus: boolean) {
     try {

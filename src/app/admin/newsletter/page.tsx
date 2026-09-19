@@ -8,21 +8,21 @@ export default function NewsletterPage() {
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function fetchSubscribers() {
-    try {
-      const res = await fetch("/api/admin/newsletter");
-      if (res.ok) {
-        const data = await res.json();
-        setSubscribers(data.subscribers || []);
-      }
-    } catch (error) {
-      console.error("Failed to load subscribers", error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
+    async function fetchSubscribers() {
+      try {
+        const res = await fetch("/api/admin/newsletter");
+        if (res.ok) {
+          const data = await res.json();
+          setSubscribers(data.subscribers || []);
+        }
+      } catch (error) {
+        console.error("Failed to load subscribers", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchSubscribers();
   }, []);
 

@@ -5,7 +5,21 @@ import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 
 interface ProductFormProps {
-  initialData?: Record<string, string | number | boolean | string[] | Record<string, string | number>[]>;
+  initialData?: {
+    id?: string;
+    name?: string;
+    slug?: string;
+    description?: string;
+    price?: number;
+    category?: string;
+    material?: string;
+    care_instructions?: string;
+    origin?: string;
+    stock_quantity?: number;
+    is_bestseller?: boolean;
+    images?: string[];
+    variants?: { size: string; price: number }[];
+  };
   isEdit?: boolean;
 }
 
@@ -73,7 +87,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
     setLoading(true);
 
     try {
-      const url = isEdit ? `/api/admin/products/${initialData.id}` : "/api/admin/products";
+      const url = isEdit ? `/api/admin/products/${initialData?.id}` : "/api/admin/products";
       const method = isEdit ? "PUT" : "POST";
 
       // Filter out empty images
