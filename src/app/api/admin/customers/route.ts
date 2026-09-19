@@ -1,0 +1,35 @@
+import { NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/supabase-admin';
+
+export async function GET() {
+  try {
+    const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers();
+
+    if (error) throw error;
+    
+    // To get order counts, we can fetch all orders and group them
+    const { data: allOrders } = await supabaseAdmin.from('orders').select('user_id');
+    const orderCounts: Record<string, number> = {};
+    if (allOrders) {
+      allOrders.forEach(order => {
+        if (order.user_id) {
+          orderCounts[order.user_id] = (orderCounts[order.user_id] || 0) + 1;
+        }
+      });
+    }
+
+    const customers = users.map(user => ({
+      id: user.id,
+      email: user.email,
+      full_name: user.user_metadata?.full_name || 'N/A',
+      phone: user.phone || 'N/A',
+      created_at: user.created_at,
+      order_count: orderCounts[user.id] || 0
+    }));
+
+    return NextResponse.json({ customers });
+  } catch (error) {
+    console.error('Error fetching customers:', error);
+    return NextResponse.json({ error: 'Failed to fetch customers' }, { status: 500 });
+  }
+}
