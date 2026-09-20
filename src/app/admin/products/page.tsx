@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Plus, Edit, Trash2 } from "lucide-react";
+import Loading from "@/app/admin/loading";
 
 export default function ProductsPage() {
   type Product = { id: string; name: string; category: string; price: number; stock_quantity?: number; images?: string[]; is_bestseller?: boolean; };
@@ -44,7 +45,7 @@ export default function ProductsPage() {
   }
 
   if (loading) {
-    return <div className="text-gray-500">Loading products...</div>;
+    return <Loading />;
   }
 
   return (
@@ -53,7 +54,7 @@ export default function ProductsPage() {
         <h1 className="text-2xl font-semibold text-gray-900">Products</h1>
         <Link 
           href="/admin/products/new"
-          className="inline-flex items-center px-4 py-2 bg-brand-orange text-white rounded-md hover:bg-orange-600 transition-colors"
+          className="inline-flex items-center px-4 py-2 bg-brand-orange text-white rounded-md hover:bg-brand-orange/90 transition-colors"
         >
           <Plus className="w-5 h-5 mr-2" />
           Add Product

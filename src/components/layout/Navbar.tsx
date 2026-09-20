@@ -1,6 +1,7 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Search, User, Menu } from 'lucide-react';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -17,12 +18,20 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [hasMountedMobile, setHasMountedMobile] = useState(false);
   const [hasMountedSearch, setHasMountedSearch] = useState(false);
+  const pathname = usePathname();
+
+  const navLinks = [
+    { href: '/shop', label: 'Shop' },
+    { href: '/about', label: 'Our Craft' },
+    { href: '/journal', label: 'Journal' },
+    { href: '/contact', label: 'Contact' },
+  ];
 
   return (
     <>
       <nav className="border-b border-brand-sand/30 bg-background sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center min-h-20">
 
             {/* Left side: Hamburger (mobile) + Logo */}
             <div className="flex items-center gap-4">
@@ -43,21 +52,27 @@ export function Navbar() {
               </button>
 
               {/* Logo */}
-              <Link href="/" className="font-serif text-2xl font-bold text-foreground flex-shrink-0 focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
+              <Link href="/" className="font-serif text-2xl font-bold text-foreground flex-shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
                 Ceylon <span className="text-brand-magenta">Weaves</span>
               </Link>
             </div>
 
             {/* Desktop Nav — hidden on mobile */}
             <div className="hidden md:flex space-x-8 items-center">
-              <Link href="/shop" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Shop</Link>
-              <Link href="/about" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Our Craft</Link>
-              <Link href="/journal" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Journal</Link>
-              <Link href="/contact" className="text-foreground/80 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">Contact</Link>
+              {navLinks.map((link) => (
+                <Link 
+                  key={link.href} 
+                  href={link.href}
+                  aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+                  className={`transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm ${pathname.startsWith(link.href) ? 'text-brand-orange font-medium' : 'text-foreground/80 hover:text-brand-orange'}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
 
             {/* Icons */}
-            <div className="flex items-center space-x-6">
+            <div className="flex items-center space-x-4 sm:space-x-6">
               <button
                 onClick={() => {
                   setSearchOpen(true);

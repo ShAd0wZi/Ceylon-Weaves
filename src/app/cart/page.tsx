@@ -15,7 +15,22 @@ export default function CartPage() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 animate-pulse">
+        <div className="h-10 bg-brand-sand/20 rounded w-1/4 mb-8"></div>
+        <div className="flex flex-col lg:flex-row gap-12">
+          <div className="lg:w-2/3 space-y-6">
+             <div className="h-32 bg-brand-sand/10 rounded-2xl"></div>
+             <div className="h-32 bg-brand-sand/10 rounded-2xl"></div>
+          </div>
+          <div className="lg:w-1/3">
+             <div className="h-64 bg-brand-sand/10 rounded-2xl"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // ⚡ Bolt: Performance Optimization
   // Cache the total price calculation to avoid executing the array reduction
@@ -43,7 +58,7 @@ export default function CartPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
           <div className="lg:col-span-2 space-y-8">
             {items.map((item, index) => (
-              <div key={`${item.product.id}-${item.variant}`} className="flex gap-6 items-center border-b border-brand-sand pb-8">
+              <div key={`${item.product.id}-${item.variant}`} className="flex gap-6 items-center pb-8">
                 <div className="relative w-24 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-brand-sand/20">
                   {/* ⚡ Bolt: Performance Optimization
                       Eagerly load the first few images in the cart list to improve Largest Contentful Paint (LCP)

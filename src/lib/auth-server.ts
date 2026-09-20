@@ -13,7 +13,7 @@ export async function requireAdmin() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(_cookiesToSet) {
+        setAll() {
           // Setting cookies in API routes is not typically needed just for verification
         },
       },

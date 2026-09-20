@@ -107,7 +107,7 @@ export default function PrivacyPage() {
         <h2 className="font-serif text-2xl font-semibold border-b border-brand-sand pb-3">
           Contact Details
         </h2>
-        <address className="text-foreground/70 text-sm not-italic leading-relaxed">
+        <address className="text-foreground/90 text-base not-italic leading-relaxed">
           <strong>Ceylon Weaves</strong><br />
           No 22 Chapman Close<br />
           Kempston, Bedford<br />

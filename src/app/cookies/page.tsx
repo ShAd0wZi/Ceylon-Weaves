@@ -89,7 +89,7 @@ export default function CookiesPage() {
         <p className="text-foreground/70 leading-relaxed text-sm">
           If you have any questions about our use of cookies, please contact us at:
         </p>
-        <address className="text-foreground/70 text-sm not-italic leading-relaxed">
+        <address className="text-foreground/90 text-base not-italic leading-relaxed">
           Email:{" "}
           <a href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
             hello@ceylonweaves.co.uk

@@ -13,6 +13,7 @@ export default function CheckoutPage() {
   const { items, totalPrice } = useCartStore();
   const [mounted, setMounted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -25,7 +26,23 @@ export default function CheckoutPage() {
     }
   }, [mounted, items.length, router]);
 
-  if (!mounted || items.length === 0) return null;
+  if (!mounted) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 animate-pulse">
+        <div className="h-10 bg-brand-sand/20 rounded w-1/4 mb-8"></div>
+        <div className="flex flex-col lg:flex-row gap-12">
+          <div className="lg:w-2/3">
+             <div className="h-96 bg-brand-sand/10 rounded-2xl"></div>
+          </div>
+          <div className="lg:w-1/3">
+             <div className="h-64 bg-brand-sand/10 rounded-2xl"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (items.length === 0) return null;
 
   const subtotal = totalPrice;
   const shipping = subtotal > 50 ? 0 : 4.99;
@@ -50,14 +67,19 @@ export default function CheckoutPage() {
         }),
       });
 
-      if (!response.ok) throw new Error('Network response was not ok');
+      const data = await response.json();
 
-      const { url } = await response.json();
-      if (url) {
-        window.location.href = url;
+      if (!response.ok) {
+        throw new Error(data.error || 'Checkout failed');
       }
-    } catch (error) {
-      console.error('Error during checkout:', error);
+
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch (err: unknown) {
+      console.error('Checkout error:', err);
+      const errorMessage = err instanceof Error ? err.message : 'An error occurred during checkout. Please try again.';
+      setError(errorMessage);
       setIsProcessing(false);
     }
   };
@@ -69,7 +91,7 @@ export default function CheckoutPage() {
       <div className="bg-brand-sand/10 p-8 rounded-2xl border border-brand-sand shadow-sm">
         <h2 className="font-serif text-2xl font-semibold mb-6">Order Summary</h2>
         
-        <div className="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2">
+        <div className="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2 pr-2">
           {items.map((item, index) => (
             <div key={`${item.product.id}-${item.variant}`} className="flex gap-4 items-center">
               <div className="relative w-16 h-16 rounded overflow-hidden bg-brand-sand/20">
@@ -77,7 +99,7 @@ export default function CheckoutPage() {
                     Eagerly load the first few images in the checkout list to improve Largest Contentful Paint (LCP)
                     as these items are immediately visible in the order summary upon navigating to checkout. */}
                 <Image src={item.product.image} alt={item.product.name} fill sizes="64px" className="object-cover" priority={index < 3} />
-                <span className="absolute -top-2 -right-2 bg-foreground text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">
+                <span className="absolute -top-2 -right-2 bg-brand-orange text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">
                   {item.quantity}
                 </span>
               </div>
@@ -107,22 +129,25 @@ export default function CheckoutPage() {
         </div>
 
         <form onSubmit={handleCheckout}>
+          {error && (
+            <div className="p-4 mb-4 bg-brand-terracotta/10 text-brand-terracotta rounded-lg text-sm border border-brand-terracotta/30">
+              {error}
+            </div>
+          )}
           <button 
             type="submit"
             disabled={isProcessing}
-            className={`w-full py-4 rounded-full font-medium transition-colors ${
-              isProcessing ? 'bg-brand-green/70 text-white cursor-not-allowed' : 'bg-brand-green hover:bg-brand-green/90 text-white'
-            }`}
+            className="w-full py-4 rounded-full font-medium transition-colors bg-brand-green hover:bg-brand-green/90 text-white disabled:opacity-70 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none"
           >
             {isProcessing ? 'Redirecting to Stripe...' : `Proceed to Payment (£${total.toFixed(2)})`}
           </button>
 
           <div className="flex flex-wrap justify-center gap-6 mt-6 text-xs text-foreground/60">
-            <span className="flex items-center gap-1.5">🔒 Secure payment via Stripe</span>
-            <span className="flex items-center gap-1.5">🔄 14-day easy returns</span>
-            <span className="flex items-center gap-1.5">🌱 Ethically sourced</span>
-            <span className="flex items-center gap-1.5">📦 Free UK shipping over £50</span>
-            <span className="flex items-center gap-1.5">🚚 Made to order: ~2 weeks delivery</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true">🔒</span> Secure payment via Stripe</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true">🔄</span> 14-day easy returns</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true">🌱</span> Ethically sourced</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true">📦</span> Free UK shipping over £50</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true">🚚</span> Made to order: ~2 weeks delivery</span>
           </div>
         </form>
 

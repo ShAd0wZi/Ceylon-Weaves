@@ -132,7 +132,7 @@ export default function TermsPage() {
         <p className="text-foreground/70 leading-relaxed text-sm">
           If you have any questions about these terms, please contact us:
         </p>
-        <address className="text-foreground/70 text-sm not-italic leading-relaxed">
+        <address className="text-foreground/90 text-base not-italic leading-relaxed">
           <strong>Ceylon Weaves</strong><br />
           No 22 Chapman Close<br />
           Kempston, Bedford<br />

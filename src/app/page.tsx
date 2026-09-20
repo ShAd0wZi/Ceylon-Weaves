@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div className="flex flex-col space-y-24 pb-24">
       {/* Hero Section */}
-      <section className="relative h-[80vh] w-full flex items-center justify-center">
+      <section className="relative min-h-[500px] h-[80vh] w-full flex items-center justify-center">
         <div className="absolute inset-0 z-0">
           {/* Placeholder Hero Image */}
           <Image 
@@ -30,7 +30,7 @@ export default function Home() {
           <div className="pt-4">
             <Link 
               href="/shop" 
-              className="inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange/90 text-white px-10 py-5 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              className="inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orange/90 text-white px-10 py-5 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-[transform,box-shadow] hover:scale-105"
             >
               Shop the Collection
             </Link>
@@ -41,7 +41,7 @@ export default function Home() {
       {/* Featured Collections */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <h2 className="font-serif text-3xl md:text-4xl text-center mb-12">Shop by Category</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             { name: "Sarees", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2574&auto=format&fit=crop" },
             { name: "Kurthas & Blouses", image: "https://images.unsplash.com/photo-1583391733958-d19f0b36e2f1?q=80&w=2670&auto=format&fit=crop" },
@@ -72,7 +72,7 @@ export default function Home() {
       <section className="bg-brand-sand/30 py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative h-[600px] rounded-2xl overflow-hidden">
+            <div className="relative min-h-[400px] h-[50vw] max-h-[600px] rounded-2xl overflow-hidden">
               <Image 
                 src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=2670&auto=format&fit=crop"
                 alt="Weaver at work"

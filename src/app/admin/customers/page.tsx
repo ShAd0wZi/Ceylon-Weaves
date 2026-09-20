@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Loading from "@/app/admin/loading";
 
 interface Customer {
   id: string;
@@ -34,7 +35,7 @@ export default function CustomersPage() {
   }, []);
 
   if (loading) {
-    return <div className="text-gray-500">Loading customers...</div>;
+    return <Loading />;
   }
 
   return (

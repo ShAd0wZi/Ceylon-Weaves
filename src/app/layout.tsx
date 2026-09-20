@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { CookieBanner } from "@/components/layout/CookieBanner";
+import { PublicLayoutWrapper } from "@/components/layout/PublicLayoutWrapper";
 import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({
@@ -50,17 +46,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} h-full antialiased`}
+      className={`${inter.variable} ${playfair.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col font-sans">
-        <AnnouncementBar />
-        <Navbar />
-        <main className="flex-grow">
+      <body className="min-h-full flex flex-col font-sans bg-background">
+        <PublicLayoutWrapper>
           {children}
-        </main>
-        <WhatsAppButton />
-        <Footer />
-        <CookieBanner />
+        </PublicLayoutWrapper>
         <Analytics />
       </body>
     </html>

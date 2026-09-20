@@ -50,7 +50,7 @@ export default function SignupPage() {
       <h1 className="font-serif text-3xl font-bold text-center mb-8">Create an Account</h1>
       
       {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-lg text-sm mb-6" role="alert" aria-live="polite">
+        <div className="bg-brand-terracotta/10 text-brand-terracotta border border-brand-terracotta/30 p-4 rounded-lg text-sm mb-6" role="alert" aria-live="polite">
           {error}
         </div>
       )}
@@ -63,7 +63,7 @@ export default function SignupPage() {
             type="text" 
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:ring-2 focus:ring-brand-orange outline-none" 
+            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none outline-none" 
             required 
           />
         </div>
