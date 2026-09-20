@@ -29,6 +29,11 @@ vi.mock('next/dynamic', () => ({
   },
 }));
 
+// Mock usePathname
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+}));
+
 // Mock CartIcon
 vi.mock('../CartIcon', () => ({
   CartIcon: () => <div data-testid="cart-icon">Cart Icon</div>,
