@@ -7,40 +7,42 @@ export async function GET() {
   if (authError) return authError;
 
   try {
-    // Total Revenue (Sum of all completed orders)
-    const { data: revenueData, error: revError } = await supabaseAdmin
-      .from('orders')
-      .select('total_amount')
-      .neq('status', 'cancelled');
-      
-    const totalRevenue = revenueData?.reduce((acc, order) => acc + (Number(order.total_amount) || 0), 0) || 0;
+    // ⚡ Bolt: Performance Optimization
+    // By using Promise.all to fetch the 5 independent dashboard queries concurrently,
+    // we eliminate a severe server-side data fetching waterfall.
+    // Impact: Reduces overall admin dashboard API latency significantly.
+    const [
+      revenueResponse,
+      ordersResponse,
+      customersResponse,
+      subsResponse,
+      recentOrdersResponse
+    ] = await Promise.all([
+      // Total Revenue (Sum of all completed orders)
+      supabaseAdmin.from('orders').select('total_amount').neq('status', 'cancelled'),
+      // Total Orders
+      supabaseAdmin.from('orders').select('*', { count: 'exact', head: true }),
+      // Total Customers (from auth.users)
+      supabaseAdmin.auth.admin.listUsers(),
+      // Active Subscribers
+      supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }).eq('is_active', true),
+      // Recent Orders (last 5)
+      supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false }).limit(5)
+    ]);
 
-    // Total Orders
-    const { count: totalOrders, error: ordersError } = await supabaseAdmin
-      .from('orders')
-      .select('*', { count: 'exact', head: true });
-
-    // Total Customers (from auth.users)
-    const { data: { users }, error: customersError } = await supabaseAdmin.auth.admin.listUsers();
-    const totalCustomers = users ? users.length : 0;
-
-    // Active Subscribers
-    const { count: activeSubscribers, error: subsError } = await supabaseAdmin
-      .from('newsletter_subscribers')
-      .select('*', { count: 'exact', head: true })
-      .eq('is_active', true);
-
-    // Recent Orders (last 5)
-    const { data: recentOrders, error: recentError } = await supabaseAdmin
-      .from('orders')
-      .select('*') // Can't easily join auth.users without a view, we'll map emails manually below
-      .order('created_at', { ascending: false })
-      .limit(5);
+    const { data: revenueData, error: revError } = revenueResponse;
+    const { count: totalOrders, error: ordersError } = ordersResponse;
+    const { data: { users }, error: customersError } = customersResponse;
+    const { count: activeSubscribers, error: subsError } = subsResponse;
+    const { data: recentOrders, error: recentError } = recentOrdersResponse;
 
     if (revError || ordersError || customersError || subsError || recentError) {
       console.error('Error fetching admin stats', { revError, ordersError, customersError, subsError, recentError });
       return NextResponse.json({ error: 'Failed to fetch stats' }, { status: 500 });
     }
+
+    const totalRevenue = revenueData?.reduce((acc, order) => acc + (Number(order.total_amount) || 0), 0) || 0;
+    const totalCustomers = users ? users.length : 0;
 
     return NextResponse.json({
       totalRevenue,
