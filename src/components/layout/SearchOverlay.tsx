@@ -29,14 +29,21 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
   // Focus input when overlay opens
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
+      document.body.style.overflow = 'hidden';
+      timeoutId = setTimeout(() => inputRef.current?.focus(), 50);
     } else {
+      document.body.style.overflow = '';
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery('');
 
       setResults([]);
     }
+    return () => {
+      document.body.style.overflow = '';
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, [isOpen]);
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -80,7 +87,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         const { data, error } = await supabase
           .from('products')
           .select('id,name,slug,images,price')
-          .ilike('name', `%${trimmedValue}%`)
+          .ilike('name', `%£{trimmedValue}%`)
           .limit(6)
           .abortSignal(currentSignal);
 
@@ -137,9 +144,8 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
           <X className="w-7 h-7" aria-hidden="true" />
         </button>
 
-        {/* Search input */}
-        <div className="flex items-center border-b-2 border-white/40 focus-within:border-brand-orange transition-colors pb-2">
-          <Search className="w-6 h-6 text-white/50 mr-3 flex-shrink-0" aria-hidden="true" />
+        <div className="flex items-center border-b-2 border-white/40 focus-within:border-brand-orange transition-colors pb-2" role="combobox" aria-expanded={isOpen} aria-controls="search-results" aria-haspopup="listbox">
+          <Search className="w-6 h-6 text-white/70 mr-3 flex-shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -149,16 +155,17 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             aria-label="Search products"
             className="flex-1 bg-transparent text-white text-2xl placeholder:text-white/30 outline-none"
             autoComplete="off"
+            aria-autocomplete="list"
           />
         </div>
 
         {/* Results */}
         {loading && (
-          <p className="text-white/50 mt-6 text-center">Searching...</p>
+          <p className="text-white/70 mt-6 text-center">Searching...</p>
         )}
 
         {!loading && results.length > 0 && (
-          <ul className="mt-4 divide-y divide-white/10">
+          <ul id="search-results" role="listbox" aria-label="Search Results" className="mt-4 divide-y divide-white/10">
             {results.map((product) => (
               <li key={product.id}>
                 <Link
@@ -168,7 +175,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 >
                   <span className="text-base font-medium">{product.name}</span>
                   <span className="text-brand-orange text-sm ml-4 flex-shrink-0">
-                    ${product.price.toFixed(2)}
+                    £{product.price.toFixed(2)}
                   </span>
                 </Link>
               </li>

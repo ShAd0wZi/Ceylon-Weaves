@@ -22,8 +22,8 @@ export default function AboutPage() {
         <div className="relative h-[500px] rounded-2xl overflow-hidden">
           <Image 
             src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=2670&auto=format&fit=crop"
-            alt="Artisan weaver"
-            fill
+            alt="A Sri Lankan artisan weaver working at a traditional handloom"
+            fill sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
           />
         </div>
@@ -39,7 +39,7 @@ export default function AboutPage() {
       </section>
 
       {/* Sustainability */}
-      <section className="bg-brand-sand/30 rounded-3xl p-12 text-center max-w-4xl mx-auto space-y-6">
+      <section className="bg-brand-sand/30 rounded-2xl p-12 text-center max-w-4xl mx-auto space-y-6">
         <h2 className="font-serif text-3xl font-semibold">Our Commitment to Sustainability</h2>
         <p className="text-foreground/80 leading-relaxed max-w-2xl mx-auto">
           Handloom weaving is inherently sustainable. It relies on human energy, traditional wooden looms, and natural fibers. We prioritize eco-friendly dyes and zero-waste production methods wherever possible, ensuring our footprint is as light as our fabrics.

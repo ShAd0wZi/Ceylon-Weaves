@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
+import Loading from "@/app/admin/loading";
 
 export default function OrdersPage() {
   type Order = { id: string; user_id?: string; created_at: string; total_amount: number | string; status: string; };
@@ -42,7 +43,7 @@ export default function OrdersPage() {
   }
 
   if (loading) {
-    return <div className="text-gray-500">Loading orders...</div>;
+    return <Loading />;
   }
 
   return (
@@ -71,8 +72,7 @@ export default function OrdersPage() {
                     {order.id.split('-')[0]}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">User</div>
-                    <div className="text-sm text-gray-500">{order.user_id ? order.user_id.substring(0, 8) + '...' : 'Guest'}</div>
+                    <div className="text-sm text-gray-900">{order.user_id ? order.user_id.substring(0, 8) + '...' : 'Guest'}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {new Date(order.created_at).toLocaleString()}
@@ -85,7 +85,7 @@ export default function OrdersPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <select
-                      className="text-sm border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
+                      className="text-sm px-3 py-1.5 bg-white border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
                       value={order.status}
                       onChange={(e) => updateOrderStatus(order.id, e.target.value)}
                     >

@@ -16,7 +16,7 @@ export function StatsCard({ title, value, icon, description, trend }: StatsCardP
     <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-medium text-gray-500">{title}</h3>
-        <div className="p-2 bg-gray-50 rounded-lg text-brand-orange">
+        <div className="p-2 bg-brand-orange/10 rounded-lg text-brand-orange">
           {icon}
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
@@ -10,8 +10,16 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const msg = params.get("message");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (msg) setSuccessMessage(msg);
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,12 +55,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-24">
+    <div className="max-w-md mx-auto px-4 min-h-[calc(100vh-80px)] flex flex-col justify-center py-12">
       <h1 className="font-serif text-3xl font-bold text-center mb-8">Welcome Back</h1>
       
       {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-lg text-sm mb-6" role="alert" aria-live="polite">
+        <div className="bg-brand-terracotta/10 text-brand-terracotta border border-brand-terracotta/30 p-4 rounded-lg text-sm mb-6" role="alert" aria-live="polite">
           {error}
+        </div>
+      )}
+      
+      {successMessage && (
+        <div className="bg-brand-green/10 text-brand-green border border-brand-green/30 p-4 rounded-lg text-sm mb-6" role="status" aria-live="polite">
+          {successMessage}
         </div>
       )}
 
@@ -64,7 +78,7 @@ export default function LoginPage() {
             type="email" 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus:ring-2 focus:ring-brand-orange outline-none" 
+            className="w-full px-4 py-3 rounded-lg border border-brand-sand focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none outline-none" 
             required 
           />
         </div>

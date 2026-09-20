@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { StatusBadge } from "@/components/admin/StatusBadge";
+import Loading from "@/app/admin/loading";
 
 export default function NewsletterPage() {
   type Subscriber = { id: string; email: string; is_active: boolean; subscribed_at?: string; created_at: string; };
@@ -41,7 +43,7 @@ export default function NewsletterPage() {
   }
 
   if (loading) {
-    return <div className="text-gray-500">Loading subscribers...</div>;
+    return <Loading />;
   }
 
   return (
@@ -71,11 +73,7 @@ export default function NewsletterPage() {
                     {new Date(sub.subscribed_at || sub.created_at).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                      sub.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                    }`}>
-                      {sub.is_active ? 'Active' : 'Unsubscribed'}
-                    </span>
+                    <StatusBadge status={sub.is_active ? 'active' : 'unsubscribed'} />
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <button

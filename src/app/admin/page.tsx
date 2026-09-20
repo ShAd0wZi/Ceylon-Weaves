@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { StatsCard } from "@/components/admin/StatsCard";
 import { StatusBadge } from "@/components/admin/StatusBadge";
+import Loading from "@/app/admin/loading";
 import { 
   PoundSterling, 
   ShoppingCart, 
@@ -37,7 +38,7 @@ export default function AdminDashboard() {
   }, []);
 
   if (loading) {
-    return <div className="text-gray-500">Loading dashboard...</div>;
+    return <Loading />;
   }
   
   if (error) {

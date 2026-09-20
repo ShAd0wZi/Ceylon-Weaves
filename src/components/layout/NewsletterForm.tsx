@@ -52,7 +52,7 @@ export default function NewsletterForm() {
           aria-label="Your email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="flex-grow px-6 py-4 rounded-full border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange bg-white"
+          className="flex-grow px-6 py-4 rounded-full border border-brand-sand focus:outline-none focus:ring-2 focus:ring-brand-orange bg-background"
           required
           disabled={status === 'loading' || status === 'success'}
         />
@@ -81,10 +81,10 @@ export default function NewsletterForm() {
       )}
 
       {status === 'success' && message && (
-        <p className="text-green-600 font-medium text-sm text-center" role="status" aria-live="polite">{message}</p>
+        <p className="text-brand-green font-medium text-sm text-center" role="status" aria-live="polite">{message}</p>
       )}
       {status === 'error' && message && (
-        <p className="text-red-600 font-medium text-sm text-center" role="alert" aria-live="polite">{message}</p>
+        <p className="text-brand-terracotta font-medium text-sm text-center" role="alert" aria-live="polite">{message}</p>
       )}
     </div>
   );
