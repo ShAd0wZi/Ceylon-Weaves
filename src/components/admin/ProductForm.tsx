@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Upload, Loader2 } from "lucide-react";
+import { createClient } from "@/lib/supabase-browser";
 
 interface ProductFormProps {
   initialData?: {
@@ -26,6 +27,8 @@ interface ProductFormProps {
 export function ProductForm({ initialData, isEdit }: ProductFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const supabase = createClient();
   const [formData, setFormData] = useState({
     name: initialData?.name || "",
     slug: initialData?.slug || "",
@@ -37,7 +40,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
     origin: initialData?.origin || "Woven in Sri Lanka",
     stock_quantity: initialData?.stock_quantity || 999,
     is_bestseller: initialData?.is_bestseller || false,
-    images: initialData?.images || [""],
+    images: initialData?.images || [],
     variants: initialData?.variants || [],
   });
 
@@ -54,18 +57,45 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
     setFormData(prev => ({ ...prev, slug }));
   };
 
-  const handleImageChange = (index: number, value: string) => {
-    const newImages = [...formData.images];
-    newImages[index] = value;
-    setFormData(prev => ({ ...prev, images: newImages }));
-  };
-
-  const addImage = () => {
-    setFormData(prev => ({ ...prev, images: [...prev.images, ""] }));
-  };
-
   const removeImage = (index: number) => {
-    setFormData(prev => ({ ...prev, images: prev.images.filter((_: string, i: number) => i !== index) }));
+    setFormData(prev => {
+      const activeImages = prev.images.filter((img: string) => img.trim() !== "");
+      return { ...prev, images: activeImages.filter((_: string, i: number) => i !== index) };
+    });
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploadingImage(true);
+    try {
+      const file = files[0];
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from('products')
+        .upload(fileName, file);
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      const { data } = supabase.storage
+        .from('products')
+        .getPublicUrl(fileName);
+
+      setFormData(prev => ({
+        ...prev,
+        images: [...prev.images.filter((url: string) => url.trim() !== ""), data.publicUrl]
+      }));
+    } catch (error: any) {
+      console.error("Error uploading image:", error);
+      alert(`Error uploading image: ${error.message || "Unknown error"}. Make sure the 'products' storage bucket exists and is public.`);
+    } finally {
+      setUploadingImage(false);
+    }
   };
 
   const handleVariantChange = (index: number, field: string, value: string | number) => {
@@ -260,41 +290,81 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
 
       <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm space-y-6">
         <div className="flex justify-between items-center border-b border-brand-sand/30 pb-4">
-          <h2 className="text-xl font-serif text-gray-900">Images (URLs)</h2>
-          <button 
-            type="button" 
-            onClick={addImage}
-            className="text-sm text-brand-orange hover:text-brand-orange/90 flex items-center"
-          >
-            <Plus className="w-4 h-4 mr-1" /> Add Image URL
-          </button>
+          <h2 className="text-xl font-serif text-gray-900">Images</h2>
         </div>
         
-        <div className="space-y-3">
-          {formData.images.map((img: string, index: number) => (
-            <div key={index} className="flex gap-2">
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-4">
+            {formData.images.filter((img: string) => img.trim() !== "").map((img: string, index: number) => (
+              <div key={index} className="relative group w-32 h-32 rounded-lg border border-gray-200 overflow-hidden bg-gray-50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
+                <button 
+                  type="button" 
+                  onClick={() => removeImage(index)}
+                  className="absolute top-1 right-1 p-1.5 bg-white/90 text-red-500 hover:text-red-700 rounded-md shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+            
+            <label className="w-32 h-32 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-300 rounded-lg hover:border-brand-orange hover:bg-orange-50/50 cursor-pointer transition-colors bg-gray-50">
+              {uploadingImage ? (
+                <Loader2 className="w-6 h-6 text-brand-orange animate-spin" />
+              ) : (
+                <>
+                  <Upload className="w-6 h-6 text-gray-400" />
+                  <span className="text-xs text-gray-500 font-medium text-center px-2">Upload Image</span>
+                </>
+              )}
+              <input 
+                type="file" 
+                accept="image/*" 
+                onChange={handleFileUpload} 
+                disabled={uploadingImage}
+                className="hidden" 
+              />
+            </label>
+          </div>
+
+          <div className="pt-4 border-t border-gray-100 mt-6">
+            <p className="text-sm font-medium text-gray-700 mb-2">Or paste image URL directly:</p>
+            <div className="flex gap-2">
               <input
                 type="text"
-                value={img}
-                onChange={(e) => handleImageChange(index, e.target.value)}
+                id="manual-url"
                 placeholder="https://example.com/image.jpg"
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
+                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange text-sm"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const input = e.currentTarget;
+                    if (input.value.trim()) {
+                      setFormData(prev => ({ ...prev, images: [...prev.images, input.value.trim()] }));
+                      input.value = '';
+                    }
+                  }
+                }}
               />
               <button 
                 type="button" 
-                onClick={() => removeImage(index)}
-                className="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md"
+                onClick={() => {
+                  const input = document.getElementById('manual-url') as HTMLInputElement;
+                  if (input.value.trim()) {
+                    setFormData(prev => ({ ...prev, images: [...prev.images.filter((i: string) => i.trim() !== ''), input.value.trim()] }));
+                    input.value = '';
+                  }
+                }}
+                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md text-sm font-medium"
               >
-                <Trash2 className="w-5 h-5" />
+                Add URL
               </button>
             </div>
-          ))}
-          {formData.images.length === 0 && (
-            <p className="text-sm text-gray-500">No images added. Click &apos;Add Image URL&apos; to add one.</p>
-          )}
+          </div>
         </div>
-        <p className="text-xs text-gray-500">
-          Note: Currently supporting image URLs. You can upload images to Supabase Storage manually and paste the links here.
+        <p className="text-xs text-gray-500 mt-2">
+          Upload directly to Supabase storage, or paste external URLs. Note: Ensure you have a Supabase storage bucket named &apos;products&apos; and it is set to public.
         </p>
       </div>
 
