@@ -47,10 +47,10 @@ export function Footer() {
               <p>Kempston, Bedford</p>
               <p>MK42 8RU, UK</p>
               <p className="pt-2">
-                <a href="tel:+447951324601" className="hover:text-brand-orange">+44 7951 324601</a>
+                <a href="tel:+447951324601" className="hover:text-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">+44 7951 324601</a>
               </p>
               <p>
-                <a href="mailto:hello@ceylonweaves.co.uk" className="hover:text-brand-orange">hello@ceylonweaves.co.uk</a>
+                <a href="mailto:hello@ceylonweaves.co.uk" className="hover:text-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">hello@ceylonweaves.co.uk</a>
               </p>
             </address>
           </div>
@@ -62,21 +62,21 @@ export function Footer() {
           <div className="flex space-x-4 mt-4 md:mt-0">
             <a
               href={instagram}
-              className="hover:text-brand-orange"
+              className="hover:text-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
               {...(instagram !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               Instagram
             </a>
             <a
               href={facebook}
-              className="hover:text-brand-orange"
+              className="hover:text-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
               {...(facebook !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               Facebook
             </a>
             <a
               href={pinterest}
-              className="hover:text-brand-orange"
+              className="hover:text-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
               {...(pinterest !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               Pinterest
