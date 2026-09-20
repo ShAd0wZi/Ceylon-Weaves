@@ -26,7 +26,9 @@ export async function requireAdmin() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const isAdmin = user.user_metadata?.is_admin === true || user.user_metadata?.is_admin === 'true';
+  // 🛡️ Sentinel: Secure Authorization Check
+  // Use app_metadata (not user-modifiable) instead of user_metadata for role checks
+  const isAdmin = user.app_metadata?.is_admin === true || user.app_metadata?.is_admin === 'true';
   
   if (!isAdmin) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });

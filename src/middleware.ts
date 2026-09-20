@@ -44,8 +44,9 @@ export async function middleware(request: NextRequest) {
     }
 
     if (isAdminRoute) {
-      // Basic check for admin role on the user metadata (ensure true boolean or string)
-      const isAdmin = user.user_metadata?.is_admin === true || user.user_metadata?.is_admin === "true";
+      // 🛡️ Sentinel: Secure Authorization Check
+      // Use app_metadata (not user-modifiable) instead of user_metadata for role checks
+      const isAdmin = user.app_metadata?.is_admin === true || user.app_metadata?.is_admin === "true";
       
       if (!isAdmin) {
         // Logged in but not an admin, redirect to home

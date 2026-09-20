@@ -30,7 +30,10 @@ export default function LoginPage() {
       
       // Check if user is an admin and redirect accordingly
       const { data: { user } } = await supabase.auth.getUser();
-      const isAdmin = user?.user_metadata?.is_admin === true || user?.user_metadata?.is_admin === "true";
+
+      // 🛡️ Sentinel: Secure Authorization Check
+      // Use app_metadata (not user-modifiable) instead of user_metadata for role checks
+      const isAdmin = user?.app_metadata?.is_admin === true || user?.app_metadata?.is_admin === "true";
       if (isAdmin) {
         router.push('/admin');
       } else {
