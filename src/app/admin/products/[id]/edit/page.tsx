@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import { use } from "react";
+import Loading from "@/app/admin/loading";
 
 type Product = {
   id: string;
@@ -41,8 +42,8 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
     fetchProduct();
   }, [id]);
 
-  if (loading) return <div className="text-gray-500">Loading product data...</div>;
-  if (!product) return <div className="text-red-500">Product not found.</div>;
+  if (loading) return <Loading />;
+  if (!product) return <div className="bg-red-50 text-red-600 p-6 rounded-lg text-sm">Error loading data.</div>;
 
   return (
     <div className="space-y-6">

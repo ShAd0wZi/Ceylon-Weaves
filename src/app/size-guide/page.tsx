@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Size Guide | Ceylon Weaves",
@@ -37,21 +38,22 @@ export default function SizeGuidePage() {
         <h2 className="font-serif text-2xl font-semibold">Women&apos;s Sizing</h2>
         <div className="overflow-x-auto rounded-2xl border border-brand-sand">
           <table className="min-w-full text-sm text-left">
+            <caption className="sr-only">Women&apos;s Garment Size Chart (inches and centimetres)</caption>
             <thead className="bg-brand-sand/30">
               <tr>
-                <th className="px-5 py-4 font-semibold text-foreground">Size</th>
-                <th className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Chest / Bust</th>
-                <th className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Waist</th>
-                <th className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Hips</th>
+                <th scope="col" className="px-5 py-4 font-semibold text-foreground">Size</th>
+                <th scope="colgroup" className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Chest / Bust</th>
+                <th scope="colgroup" className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Waist</th>
+                <th scope="colgroup" className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Hips</th>
               </tr>
               <tr className="bg-brand-sand/10 text-foreground/60 text-xs">
-                <th className="px-5 py-2"></th>
-                <th className="px-4 py-2 text-center">in</th>
-                <th className="px-4 py-2 text-center">cm</th>
-                <th className="px-4 py-2 text-center">in</th>
-                <th className="px-4 py-2 text-center">cm</th>
-                <th className="px-4 py-2 text-center">in</th>
-                <th className="px-4 py-2 text-center">cm</th>
+                <th scope="col" className="px-5 py-2"></th>
+                <th scope="col" className="px-4 py-2 text-center">in</th>
+                <th scope="col" className="px-4 py-2 text-center">cm</th>
+                <th scope="col" className="px-4 py-2 text-center">in</th>
+                <th scope="col" className="px-4 py-2 text-center">cm</th>
+                <th scope="col" className="px-4 py-2 text-center">in</th>
+                <th scope="col" className="px-4 py-2 text-center">cm</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-sand">
@@ -63,7 +65,7 @@ export default function SizeGuidePage() {
                 { size: "XL",  chest: ["40–42", "102–107"], waist: ["33–35", "84–89"], hips: ["42–44", "107–112"]},
                 { size: "XXL", chest: ["43–45", "109–114"], waist: ["36–38", "91–97"], hips: ["45–47", "114–119"]},
               ].map((row, i) => (
-                <tr key={row.size} className={i % 2 === 0 ? "bg-white" : "bg-brand-sand/5"}>
+                <tr key={row.size} className={i % 2 === 0 ? "bg-brand-sand/5" : "bg-brand-sand/5"}>
                   <td className="px-5 py-4 font-semibold text-foreground">{row.size}</td>
                   <td className="px-4 py-4 text-center text-foreground/70">{row.chest[0]}</td>
                   <td className="px-4 py-4 text-center text-foreground/70">{row.chest[1]}</td>
@@ -83,21 +85,22 @@ export default function SizeGuidePage() {
         <h2 className="font-serif text-2xl font-semibold">Men&apos;s Sizing</h2>
         <div className="overflow-x-auto rounded-2xl border border-brand-sand">
           <table className="min-w-full text-sm text-left">
+            <caption className="sr-only">Men&apos;s Garment Size Chart (inches and centimetres)</caption>
             <thead className="bg-brand-sand/30">
               <tr>
-                <th className="px-5 py-4 font-semibold text-foreground">Size</th>
-                <th className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Chest</th>
-                <th className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Waist</th>
-                <th className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Hips</th>
+                <th scope="col" className="px-5 py-4 font-semibold text-foreground">Size</th>
+                <th scope="colgroup" className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Chest</th>
+                <th scope="colgroup" className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Waist</th>
+                <th scope="colgroup" className="px-5 py-4 font-semibold text-foreground text-center" colSpan={2}>Hips</th>
               </tr>
               <tr className="bg-brand-sand/10 text-foreground/60 text-xs">
-                <th className="px-5 py-2"></th>
-                <th className="px-4 py-2 text-center">in</th>
-                <th className="px-4 py-2 text-center">cm</th>
-                <th className="px-4 py-2 text-center">in</th>
-                <th className="px-4 py-2 text-center">cm</th>
-                <th className="px-4 py-2 text-center">in</th>
-                <th className="px-4 py-2 text-center">cm</th>
+                <th scope="col" className="px-5 py-2"></th>
+                <th scope="col" className="px-4 py-2 text-center">in</th>
+                <th scope="col" className="px-4 py-2 text-center">cm</th>
+                <th scope="col" className="px-4 py-2 text-center">in</th>
+                <th scope="col" className="px-4 py-2 text-center">cm</th>
+                <th scope="col" className="px-4 py-2 text-center">in</th>
+                <th scope="col" className="px-4 py-2 text-center">cm</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-sand">
@@ -149,12 +152,12 @@ export default function SizeGuidePage() {
         <p className="text-foreground/70 text-sm">
           Not sure about your size? Our team is happy to advise.
         </p>
-        <a
+        <Link
           href="/contact"
-          className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white px-6 py-3 rounded-full font-medium transition-colors text-sm"
+          className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white px-6 py-3 rounded-full font-medium transition-colors text-sm focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none"
         >
           Ask for Help
-        </a>
+        </Link>
       </section>
     </div>
   );

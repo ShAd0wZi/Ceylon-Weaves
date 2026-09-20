@@ -72,12 +72,15 @@ export default function FAQsPage() {
         </p>
       </div>
 
-      <div className="divide-y divide-brand-sand">
+      <div className="divide-y divide-brand-sand/30 bg-background rounded-2xl shadow-sm border border-brand-sand/30 overflow-hidden">
         {faqs.map((faq, index) => (
-          <div key={index} className="py-6">
-            <p className="font-semibold text-lg text-foreground mb-3">{faq.question}</p>
-            <p className="text-foreground/70 text-sm leading-relaxed pb-0">{faq.answer}</p>
-          </div>
+          <details key={index} className="group p-6">
+            <summary className="font-semibold text-lg text-foreground cursor-pointer list-none flex justify-between items-center focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
+              <h3>{faq.question}</h3>
+              <span className="transition-transform group-open:rotate-180 text-brand-orange ml-4">▼</span>
+            </summary>
+            <p className="text-foreground/70 text-sm leading-relaxed mt-4">{faq.answer}</p>
+          </details>
         ))}
       </div>
     </div>

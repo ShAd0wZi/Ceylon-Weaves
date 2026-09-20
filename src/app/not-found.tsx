@@ -20,7 +20,7 @@ export default function NotFound() {
       <div className="pt-6">
         <Link 
           href="/" 
-          className="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green/90 text-white px-8 py-4 rounded-full font-medium transition-transform hover:scale-105 shadow-sm"
+          className="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green/90 text-white px-8 py-4 rounded-full font-medium transition-all hover:scale-105 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none shadow-sm"
         >
           Return to Homepage
           <ArrowRight className="w-5 h-5" />

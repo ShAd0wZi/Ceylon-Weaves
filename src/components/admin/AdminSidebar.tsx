@@ -34,10 +34,10 @@ export function AdminSidebar() {
   };
 
   return (
-    <div className="flex flex-col w-64 bg-white border-r h-screen fixed top-0 left-0">
-      <div className="h-16 flex items-center px-6 border-b">
+    <div className="flex flex-col w-64 bg-white border-r border-brand-sand/30 h-screen fixed top-0 left-0">
+      <div className="h-16 flex items-center px-6 border-b border-brand-sand/30">
         <Link href="/admin" className="font-serif text-xl font-bold text-gray-900">
-          Ceylon Weaves
+          Ceylon <span className="text-brand-magenta">Weaves</span>
         </Link>
       </div>
 
@@ -56,8 +56,8 @@ export function AdminSidebar() {
                 className={`
                   group flex items-center px-3 py-2 text-sm font-medium rounded-md
                   ${isActive 
-                    ? "bg-brand-sand/20 text-gray-900" 
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"}
+                    ? "bg-brand-sand/40 text-brand-orange border-l-4 border-brand-orange" 
+                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900 border-l-4 border-transparent"}
                 `}
               >
                 <item.icon
@@ -74,7 +74,7 @@ export function AdminSidebar() {
         </nav>
       </div>
 
-      <div className="p-4 border-t">
+      <div className="p-4 border-t border-brand-sand/30">
         <button
           onClick={handleSignOut}
           className="flex w-full items-center px-3 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-gray-900"

@@ -77,7 +77,7 @@ export default async function ProductPage(props: {
         <Link href="/" className="hover:text-brand-orange">
           Home
         </Link>
-        <ChevronRight className="w-4 h-4" />
+        <ChevronRight aria-hidden="true" className="w-4 h-4" />
         <Link href="/shop" className="hover:text-brand-orange">
           Shop
         </Link>
@@ -110,24 +110,24 @@ export default async function ProductPage(props: {
             variants={data.variants || []} 
             description={data.description} 
           />
-          <div className="space-y-4 pt-8 text-sm text-foreground/70">
+          <dl className="space-y-4 pt-8 text-sm text-foreground/70">
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
-              <span className="font-medium">Material</span>
-              <span>{data.material || "100% Handloom Cotton"}</span>
+              <dt className="font-medium">Material</dt>
+              <dd className="text-right">{data.material || "100% Handloom Cotton"}</dd>
             </div>
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
-              <span className="font-medium">Care</span>
-              <span>{data.care_instructions || "Hand wash cold, dry in shade"}</span>
+              <dt className="font-medium">Care</dt>
+              <dd className="text-right">{data.care_instructions || "Hand wash cold, dry in shade"}</dd>
             </div>
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
-              <span className="font-medium">Origin</span>
-              <span>{data.origin || "Woven in Sri Lanka"}</span>
+              <dt className="font-medium">Origin</dt>
+              <dd className="text-right">{data.origin || "Woven in Sri Lanka"}</dd>
             </div>
             <div className="flex justify-between border-b border-brand-sand/50 pb-2">
-              <span className="font-medium">Delivery</span>
-              <span>Made to order, please allow around 2 weeks for delivery</span>
+              <dt className="font-medium">Delivery</dt>
+              <dd className="text-right max-w-[60%]">Made to order, please allow around 2 weeks for delivery</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
 

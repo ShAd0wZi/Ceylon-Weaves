@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MailOpen, Mail } from "lucide-react";
+import Loading from "@/app/admin/loading";
 
 interface Enquiry {
   id: string;
@@ -52,7 +53,7 @@ export default function EnquiriesPage() {
   }
 
   if (loading) {
-    return <div className="text-gray-500">Loading enquiries...</div>;
+    return <Loading />;
   }
 
   return (
@@ -66,7 +67,7 @@ export default function EnquiriesPage() {
           <div 
             key={enquiry.id} 
             className={`bg-white p-6 rounded-xl border shadow-sm transition-colors ${
-              enquiry.is_read ? 'border-gray-100' : 'border-brand-orange/50 bg-orange-50/10'
+              enquiry.is_read ? 'border-gray-100' : 'border-brand-orange/50 bg-orange-50'
             }`}
           >
             <div className="flex justify-between items-start mb-4">

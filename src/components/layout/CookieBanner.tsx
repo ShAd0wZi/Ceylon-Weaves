@@ -27,9 +27,9 @@ export function CookieBanner() {
   if (!showConsent) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 pb-4 sm:pb-6 z-50 px-4">
+    <div role="dialog" aria-modal="true" aria-label="Cookie consent" className="fixed bottom-0 inset-x-0 pb-4 sm:pb-6 z-50 px-4">
       <div className="max-w-5xl mx-auto">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-brand-sand flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-background shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-brand-sand flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-foreground/80 text-center sm:text-left flex-1">
             We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking &quot;Accept&quot;, you consent to our use of cookies. Read our{" "}
             <Link href="/cookies" className="font-semibold underline hover:text-brand-orange">
@@ -40,7 +40,7 @@ export function CookieBanner() {
           <div className="flex gap-3 flex-shrink-0 w-full sm:w-auto justify-center sm:justify-end">
             <button
               onClick={declineCookie}
-              className="px-5 py-2.5 text-sm font-medium text-foreground/70 hover:bg-brand-sand/30 rounded-lg transition-colors"
+              className="px-5 py-2.5 text-sm font-medium text-foreground/70 hover:bg-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-lg transition-colors"
             >
               Decline
             </button>

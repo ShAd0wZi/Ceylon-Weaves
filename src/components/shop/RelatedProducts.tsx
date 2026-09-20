@@ -25,7 +25,7 @@ export default async function RelatedProducts({ currentProductId, category }: Re
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
         {data.map((product) => (
           <Link key={product.id} href={`/shop/${product.slug}`} className="group">
-            <div className="relative aspect-[3/4] rounded-xl overflow-hidden mb-3 bg-brand-sand/20">
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 bg-brand-sand/20">
               <Image
                 src={
                   product.images && product.images.length > 0

@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { X, User, ShoppingBag } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -16,6 +17,23 @@ const navLinks = [
 ];
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') onClose();
+      };
+      document.addEventListener('keydown', handleKeyDown);
+      panelRef.current?.focus();
+      return () => {
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [isOpen, onClose]);
+
   return (
     <>
       {/* Backdrop */}
@@ -28,7 +46,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       {/* Slide-in Panel */}
       <div
         id="mobile-menu"
-        className={`fixed left-0 top-0 h-full w-72 bg-background z-50 flex flex-col transition-transform duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        ref={panelRef}
+        tabIndex={-1}
+        className={`fixed left-0 top-0 h-full w-[min(72%,18rem)] bg-background z-50 flex flex-col transition-transform duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation menu"
@@ -55,6 +75,20 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {label}
             </Link>
           ))}
+          <Link
+            href="/account"
+            onClick={onClose}
+            className="flex items-center text-foreground/80 hover:text-brand-orange py-3 text-lg border-b border-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
+          >
+            <User className="w-5 h-5 mr-3" /> Account
+          </Link>
+          <Link
+            href="/cart"
+            onClick={onClose}
+            className="flex items-center text-foreground/80 hover:text-brand-orange py-3 text-lg border-b border-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm last:border-b-0"
+          >
+            <ShoppingBag className="w-5 h-5 mr-3" /> Cart
+          </Link>
         </nav>
       </div>
     </>

@@ -120,7 +120,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl">
       <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm space-y-6">
-        <h2 className="text-xl font-semibold text-gray-900 border-b pb-4">Basic Details</h2>
+        <h2 className="text-xl font-serif text-gray-900 border-b border-brand-sand/30 pb-4">Basic Details</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
@@ -222,7 +222,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
       </div>
 
       <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm space-y-6">
-        <h2 className="text-xl font-semibold text-gray-900 border-b pb-4">Product Attributes</h2>
+        <h2 className="text-xl font-serif text-gray-900 border-b border-brand-sand/30 pb-4">Product Attributes</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2">
@@ -232,7 +232,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
               name="material"
               value={formData.material}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
             />
           </div>
           <div className="space-y-2">
@@ -242,7 +242,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
               name="origin"
               value={formData.origin}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
             />
           </div>
           <div className="space-y-2">
@@ -252,19 +252,19 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
               name="care_instructions"
               value={formData.care_instructions}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
             />
           </div>
         </div>
       </div>
 
       <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm space-y-6">
-        <div className="flex justify-between items-center border-b pb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Images (URLs)</h2>
+        <div className="flex justify-between items-center border-b border-brand-sand/30 pb-4">
+          <h2 className="text-xl font-serif text-gray-900">Images (URLs)</h2>
           <button 
             type="button" 
             onClick={addImage}
-            className="text-sm text-brand-orange hover:text-orange-700 flex items-center"
+            className="text-sm text-brand-orange hover:text-brand-orange/90 flex items-center"
           >
             <Plus className="w-4 h-4 mr-1" /> Add Image URL
           </button>
@@ -278,7 +278,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
                 value={img}
                 onChange={(e) => handleImageChange(index, e.target.value)}
                 placeholder="https://example.com/image.jpg"
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-md"
+                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
               />
               <button 
                 type="button" 
@@ -299,12 +299,12 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
       </div>
 
       <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm space-y-6">
-        <div className="flex justify-between items-center border-b pb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Variants (e.g. Sizes)</h2>
+        <div className="flex justify-between items-center border-b border-brand-sand/30 pb-4">
+          <h2 className="text-xl font-serif text-gray-900">Variants (e.g. Sizes)</h2>
           <button 
             type="button" 
             onClick={addVariant}
-            className="text-sm text-brand-orange hover:text-orange-700 flex items-center"
+            className="text-sm text-brand-orange hover:text-brand-orange/90 flex items-center"
           >
             <Plus className="w-4 h-4 mr-1" /> Add Variant
           </button>
@@ -320,7 +320,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
                   value={variant.size}
                   onChange={(e) => handleVariantChange(index, 'size', e.target.value)}
                   placeholder="e.g. Small"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
                 />
               </div>
               <div className="flex-1 space-y-1">
@@ -330,7 +330,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
                   step="0.01"
                   value={variant.price}
                   onChange={(e) => handleVariantChange(index, 'price', parseFloat(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
                 />
               </div>
               <button 
@@ -359,7 +359,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2 bg-brand-orange text-white rounded-md hover:bg-orange-600 font-medium disabled:opacity-50"
+          className="px-6 py-2 bg-brand-orange text-white rounded-md hover:bg-brand-orange/90 font-medium disabled:opacity-50"
         >
           {loading ? "Saving..." : isEdit ? "Update Product" : "Create Product"}
         </button>

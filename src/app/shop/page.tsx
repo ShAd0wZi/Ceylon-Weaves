@@ -63,66 +63,85 @@ export default async function ShopPage(props: {
     return `/shop${qs ? `?${qs}` : ""}`;
   };
 
+  const renderFilters = () => (
+    <>
+      <h3 className="font-serif text-2xl font-semibold mb-6 hidden md:block">Categories</h3>
+      <ul className="space-y-3 mb-10">
+        <li>
+          <Link
+            href={buildHref({ category: null })}
+            className={`${
+              !categoryFilter
+                ? "text-brand-orange font-medium"
+                : "text-foreground/70 hover:text-brand-orange"
+            } transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm px-1 -mx-1`}
+          >
+            All Products
+          </Link>
+        </li>
+        {categories.map((cat) => (
+          <li key={cat}>
+            <Link
+              href={buildHref({ category: cat })}
+              className={`${
+                categoryFilter === cat
+                  ? "text-brand-orange font-medium"
+                  : "text-foreground/70 hover:text-brand-orange"
+              } transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm px-1 -mx-1`}
+            >
+              {cat}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="font-serif text-xl font-semibold mb-4 hidden md:block">Sort By</h3>
+      <ul className="space-y-3">
+        {SORT_OPTIONS.map((opt) => {
+          const isActive =
+            opt.value === "newest"
+              ? !sortParam || sortParam === "newest"
+              : sortParam === opt.value;
+          return (
+            <li key={opt.value}>
+              <Link
+                href={buildHref({ sort: opt.value })}
+                className={`${
+                  isActive
+                    ? "text-brand-orange font-medium"
+                    : "text-foreground/70 hover:text-brand-orange"
+                } transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm px-1 -mx-1`}
+              >
+                {opt.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="flex flex-col md:flex-row gap-12">
         {/* Sidebar */}
         <aside className="w-full md:w-64 flex-shrink-0">
-          {/* Categories */}
-          <h2 className="font-serif text-2xl font-semibold mb-6">Categories</h2>
-          <ul className="space-y-3 mb-10">
-            <li>
-              <Link
-                href={buildHref({ category: null })}
-                className={`${
-                  !categoryFilter
-                    ? "text-brand-orange font-medium"
-                    : "text-foreground/70 hover:text-brand-orange"
-                } transition-colors`}
-              >
-                All Products
-              </Link>
-            </li>
-            {categories.map((cat) => (
-              <li key={cat}>
-                <Link
-                  href={buildHref({ category: cat })}
-                  className={`${
-                    categoryFilter === cat
-                      ? "text-brand-orange font-medium"
-                      : "text-foreground/70 hover:text-brand-orange"
-                  } transition-colors`}
-                >
-                  {cat}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <details className="group md:hidden mb-8 bg-brand-sand/10 rounded-xl">
+            <summary className="font-serif text-xl font-semibold p-4 cursor-pointer list-none flex justify-between items-center focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-xl">
+              Filters & Categories
+              <span className="transition-transform group-open:rotate-180">▼</span>
+            </summary>
+            <div className="p-4 pt-2 border-t border-brand-sand/20">
+              <h3 className="font-serif text-lg font-semibold mb-4">Categories</h3>
+              {renderFilters().props.children[1]}
+              <h3 className="font-serif text-lg font-semibold mb-4 mt-8">Sort By</h3>
+              {renderFilters().props.children[3]}
+            </div>
+          </details>
 
-          {/* Sort By */}
-          <h2 className="font-serif text-xl font-semibold mb-4">Sort By</h2>
-          <ul className="space-y-3">
-            {SORT_OPTIONS.map((opt) => {
-              const isActive =
-                opt.value === "newest"
-                  ? !sortParam || sortParam === "newest"
-                  : sortParam === opt.value;
-              return (
-                <li key={opt.value}>
-                  <Link
-                    href={buildHref({ sort: opt.value })}
-                    className={`${
-                      isActive
-                        ? "text-brand-orange font-medium"
-                        : "text-foreground/70 hover:text-brand-orange"
-                    } transition-colors`}
-                  >
-                    {opt.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="hidden md:block">
+            {renderFilters()}
+          </div>
         </aside>
 
         {/* Product grid */}
@@ -153,7 +172,7 @@ export default async function ShopPage(props: {
 
           {/* Error state */}
           {error && (
-            <div className="py-4 px-6 mb-8 rounded-xl bg-red-50 text-red-600 font-medium">
+            <div className="py-4 px-6 mb-8 rounded-xl bg-brand-terracotta/10 text-brand-terracotta font-medium">
               Failed to load products. Please try again.
             </div>
           )}

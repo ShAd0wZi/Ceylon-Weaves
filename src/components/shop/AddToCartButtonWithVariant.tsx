@@ -96,7 +96,7 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
                   className={`px-4 py-2 rounded border text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none ${
                     selectedSize === size
                       ? 'bg-brand-orange text-white border-brand-orange'
-                      : 'bg-white text-foreground border-brand-sand hover:border-brand-orange'
+                      : 'bg-background text-foreground border-brand-sand hover:border-brand-orange'
                   }`}
                 >
                   {size}
@@ -104,7 +104,7 @@ export function AddToCartButtonWithVariant({ product, variants = [], description
               ))}
             </div>
             {error && (
-              <p className="text-red-500 text-sm mt-2" role="alert" aria-live="polite">
+              <p className="text-brand-terracotta text-sm mt-2" role="alert" aria-live="polite">
                 {error}
               </p>
             )}
