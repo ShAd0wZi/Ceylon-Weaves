@@ -90,9 +90,10 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
         ...prev,
         images: [...prev.images.filter((url: string) => url.trim() !== ""), data.publicUrl]
       }));
-    } catch (error: any) {
+    } catch (error) {
       console.error("Error uploading image:", error);
-      alert(`Error uploading image: ${error.message || "Unknown error"}. Make sure the 'products' storage bucket exists and is public.`);
+      const errorMessage = error instanceof Error ? error.message : "Unknown error";
+      alert(`Error uploading image: ${errorMessage}. Make sure the 'products' storage bucket exists and is public.`);
     } finally {
       setUploadingImage(false);
     }
