@@ -10,6 +10,10 @@ vi.mock('next/link', () => ({
   },
 }));
 
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+}));
+
 // Mock dynamic imports
 vi.mock('next/dynamic', () => ({
   default: () => {
