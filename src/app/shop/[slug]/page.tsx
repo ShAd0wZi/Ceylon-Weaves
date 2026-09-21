@@ -73,23 +73,35 @@ export default async function ProductPage(props: {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Breadcrumbs */}
-      <nav className="flex text-sm text-foreground/60 mb-8 items-center space-x-2">
-        <Link href="/" className="hover:text-brand-orange">
-          Home
-        </Link>
-        <ChevronRight aria-hidden="true" className="w-4 h-4" />
-        <Link href="/shop" className="hover:text-brand-orange">
-          Shop
-        </Link>
-        <ChevronRight className="w-4 h-4" />
-        <Link
-          href={`/shop?category=${encodeURIComponent(data.category)}`}
-          className="hover:text-brand-orange"
-        >
-          {data.category}
-        </Link>
-        <ChevronRight className="w-4 h-4" />
-        <span className="text-foreground">{data.name}</span>
+      <nav aria-label="Breadcrumb" className="mb-8">
+        <ol className="flex flex-wrap text-sm text-foreground/60 items-center gap-2">
+          <li className="flex items-center gap-2">
+            <Link href="/" className="hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
+              Home
+            </Link>
+            <ChevronRight aria-hidden="true" className="w-4 h-4" />
+          </li>
+          <li className="flex items-center gap-2">
+            <Link href="/shop" className="hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
+              Shop
+            </Link>
+            <ChevronRight aria-hidden="true" className="w-4 h-4" />
+          </li>
+          <li className="flex items-center gap-2">
+            <Link
+              href={`/shop?category=${encodeURIComponent(data.category)}`}
+              className="hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
+            >
+              {data.category}
+            </Link>
+            <ChevronRight aria-hidden="true" className="w-4 h-4" />
+          </li>
+          <li>
+            <span aria-current="page" className="text-foreground font-medium">
+              {data.name}
+            </span>
+          </li>
+        </ol>
       </nav>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
