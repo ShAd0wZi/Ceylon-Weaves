@@ -7,12 +7,19 @@ export async function GET() {
   if (authError) return authError;
 
   try {
-    const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers();
+    // ⚡ Bolt: Performance Optimization
+    // By using Promise.all to fetch the independent users and orders queries concurrently,
+    // we eliminate a server-side data fetching waterfall.
+    // Impact: Reduces overall admin customers API latency.
+    const [usersResponse, ordersResponse] = await Promise.all([
+      supabaseAdmin.auth.admin.listUsers(),
+      supabaseAdmin.from('orders').select('user_id')
+    ]);
 
-    if (error) throw error;
+    const { data: { users }, error: usersError } = usersResponse;
+    if (usersError) throw usersError;
     
-    // To get order counts, we can fetch all orders and group them
-    const { data: allOrders } = await supabaseAdmin.from('orders').select('user_id');
+    const { data: allOrders } = ordersResponse;
     const orderCounts: Record<string, number> = {};
     if (allOrders) {
       allOrders.forEach(order => {
