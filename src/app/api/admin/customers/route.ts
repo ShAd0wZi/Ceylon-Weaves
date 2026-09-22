@@ -25,7 +25,7 @@ export async function GET() {
     const customers = users.map(user => ({
       id: user.id,
       email: user.email,
-      full_name: user.user_metadata?.full_name || 'N/A',
+      full_name: user.app_metadata?.full_name || user.user_metadata?.full_name || 'N/A',
       phone: user.phone || 'N/A',
       created_at: user.created_at,
       order_count: orderCounts[user.id] || 0

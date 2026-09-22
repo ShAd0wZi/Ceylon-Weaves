@@ -22,3 +22,8 @@
 **Vulnerability:** Even though the frontend API routes implemented Cloudflare Turnstile to prevent automated abuse (e.g., mass newsletter signups or spam contacts), the underlying Supabase tables (`contact_enquiries`, `newsletter_subscribers`) had Row Level Security (RLS) policies allowing `INSERT` for any unauthenticated user (i.e., using the public anon key). Attackers could bypass the API routes and submit data directly to the database.
 **Learning:** Adding CAPTCHA or validation to a server-side proxy route is useless if the underlying database layer allows direct inserts from unauthorized external clients using the public API key.
 **Prevention:** Always lock down Row Level Security (RLS) `INSERT` policies. If validation/CAPTCHA is required, deny public inserts via RLS and force all operations through a secure server-side API route that uses the `service_role` key to bypass RLS after successful validation.
+
+## 2025-02-28 - [Privilege Escalation via user_metadata]
+**Vulnerability:** Checked `user_metadata` for `is_admin` instead of `app_metadata` to handle role-based authorization.
+**Learning:** `user_metadata` in Supabase is inherently user-modifiable via the client API (`supabase.auth.updateUser()`). This allows any authenticated user to potentially escalate their privileges to admin by setting `is_admin: true` in their metadata.
+**Prevention:** Always use `app_metadata` (e.g., `user.app_metadata.is_admin`) for authorization roles. `app_metadata` is read-only for users and can only be modified securely via service role keys or database triggers.

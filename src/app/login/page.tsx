@@ -38,7 +38,7 @@ export default function LoginPage() {
       
       // Check if user is an admin and redirect accordingly
       const { data: { user } } = await supabase.auth.getUser();
-      const isAdmin = user?.user_metadata?.is_admin === true || user?.user_metadata?.is_admin === "true";
+      const isAdmin = user?.app_metadata?.is_admin === true || user?.app_metadata?.is_admin === "true";
       if (isAdmin) {
         router.push('/admin');
       } else {

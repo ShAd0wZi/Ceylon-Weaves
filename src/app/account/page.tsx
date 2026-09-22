@@ -102,7 +102,7 @@ export default function AccountPage() {
         <div className="md:col-span-1 space-y-6">
           <div className="bg-brand-sand/10 p-6 rounded-2xl border border-brand-sand">
             <h2 className="font-serif text-2xl font-semibold mb-4">Profile</h2>
-            <p className="text-foreground/80 mb-1">{user.user_metadata?.full_name || "Valued Customer"}</p>
+            <p className="text-foreground/80 mb-1">{user.app_metadata?.full_name || user.user_metadata?.full_name || "Valued Customer"}</p>
             <p className="text-foreground/60 text-sm mb-4">{user.email}</p>
           </div>
         </div>
