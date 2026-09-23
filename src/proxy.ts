@@ -44,8 +44,10 @@ export async function proxy(request: NextRequest) {
     }
 
     if (isAdminRoute) {
-      // Basic check for admin role on the user metadata (ensure true boolean or string)
-      const isAdmin = user.user_metadata?.is_admin === true || user.user_metadata?.is_admin === "true";
+      // 🛡️ Sentinel: Fix Privilege Escalation
+      // Use app_metadata instead of user_metadata for role checks, as user_metadata
+      // can be modified by the user via the client API.
+      const isAdmin = user.app_metadata?.is_admin === true || user.app_metadata?.is_admin === "true";
       
       if (!isAdmin) {
         // Logged in but not an admin, redirect to home
