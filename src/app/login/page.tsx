@@ -37,6 +37,9 @@ export default function LoginPage() {
       if (error) throw error;
       
       // Check if user is an admin and redirect accordingly
+      // 🛡️ Sentinel: Fix Privilege Escalation
+      // Use app_metadata instead of user_metadata for role checks, as user_metadata
+      // can be modified by the user via the client API.
       const { data: { user } } = await supabase.auth.getUser();
       const isAdmin = user?.app_metadata?.is_admin === true || user?.app_metadata?.is_admin === "true";
       if (isAdmin) {

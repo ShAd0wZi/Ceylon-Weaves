@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { 
   LayoutDashboard, 
   Package, 
@@ -9,7 +10,9 @@ import {
   Users, 
   Mail, 
   MessageSquare,
-  LogOut 
+  LogOut,
+  Menu,
+  X
 } from "lucide-react";
 import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
@@ -26,6 +29,7 @@ const navigation = [
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -33,12 +37,20 @@ export function AdminSidebar() {
     router.push("/login");
   };
 
-  return (
-    <div className="flex flex-col w-64 bg-white border-r border-brand-sand/30 h-screen fixed top-0 left-0">
-      <div className="h-16 flex items-center px-6 border-b border-brand-sand/30">
-        <Link href="/admin" className="font-serif text-xl font-bold text-gray-900">
+  const renderSidebarContent = () => (
+    <>
+      <div className="h-16 flex items-center justify-between px-6 border-b border-brand-sand/30 shrink-0">
+        <Link href="/admin" className="font-serif text-xl font-bold text-gray-900" onClick={() => setIsOpen(false)}>
           Ceylon <span className="text-brand-magenta">Weaves</span>
         </Link>
+        {/* Close button for mobile inside sidebar */}
+        <button
+          className="md:hidden text-gray-500 hover:text-gray-900"
+          onClick={() => setIsOpen(false)}
+          aria-label="Close menu"
+        >
+          <X className="h-6 w-6" />
+        </button>
       </div>
 
       <div className="flex-1 overflow-y-auto py-4">
@@ -53,6 +65,7 @@ export function AdminSidebar() {
               <Link
                 key={item.name}
                 href={item.href}
+                onClick={() => setIsOpen(false)}
                 className={`
                   group flex items-center px-3 py-2 text-sm font-medium rounded-md
                   ${isActive 
@@ -74,7 +87,7 @@ export function AdminSidebar() {
         </nav>
       </div>
 
-      <div className="p-4 border-t border-brand-sand/30">
+      <div className="p-4 border-t border-brand-sand/30 shrink-0">
         <button
           onClick={handleSignOut}
           className="flex w-full items-center px-3 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-gray-900"
@@ -83,6 +96,43 @@ export function AdminSidebar() {
           Sign Out
         </button>
       </div>
-    </div>
+    </>
+  );
+
+  return (
+    <>
+      {/* Mobile Top Navigation Bar */}
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-brand-sand/30 flex items-center justify-between px-4 z-40">
+        <Link href="/admin" className="font-serif text-xl font-bold text-gray-900">
+          Ceylon <span className="text-brand-magenta">Weaves</span>
+        </Link>
+        <button
+          onClick={() => setIsOpen(true)}
+          className="text-gray-500 hover:text-gray-900 focus:outline-none"
+          aria-label="Open menu"
+        >
+          <Menu className="h-6 w-6" />
+        </button>
+      </div>
+
+      {/* Overlay for mobile */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Sidebar Desktop & Mobile Overlay */}
+      <div className={`
+        fixed top-0 left-0 z-50 h-screen w-64 bg-white border-r border-brand-sand/30 flex flex-col
+        transition-transform duration-300 ease-in-out
+        ${isOpen ? "translate-x-0" : "-translate-x-full"}
+        md:translate-x-0 md:flex
+      `}>
+        {renderSidebarContent()}
+      </div>
+    </>
   );
 }
