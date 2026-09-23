@@ -3,6 +3,11 @@ import { Navbar } from '../Navbar';
 import { describe, it, expect, vi } from 'vitest';
 import { ReactNode } from 'react';
 
+// Mock Next.js navigation
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+}));
+
 // Mock Next.js router/link
 vi.mock('next/link', () => ({
   default: ({ children, href, ...props }: { children: ReactNode; href: string; [key: string]: unknown }) => {
@@ -10,6 +15,7 @@ vi.mock('next/link', () => ({
   },
 }));
 
+// Mock Next.js navigation
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
 }));
@@ -33,9 +39,19 @@ vi.mock('next/dynamic', () => ({
   },
 }));
 
+// Mock usePathname
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+}));
+
 // Mock CartIcon
 vi.mock('../CartIcon', () => ({
   CartIcon: () => <div data-testid="cart-icon">Cart Icon</div>,
+}));
+
+// Mock next/navigation
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
 }));
 
 describe('Navbar Component', () => {
