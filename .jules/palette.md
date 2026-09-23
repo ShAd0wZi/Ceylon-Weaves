@@ -8,7 +8,6 @@
 ## 2024-05-24 - [Improve Form Feedback Accessibility]
 **Learning:** Error and success messages appearing dynamically below or above forms (e.g., login, signup, contact, newsletter) are visually apparent but often missed by screen readers if they lack proper ARIA roles.
 **Action:** Always add `role="alert"` (for errors) or `role="status"` (for success messages) along with `aria-live="polite"` to dynamically rendered feedback banners to ensure they are immediately announced by screen readers without disrupting the user's flow.
-
-## 2024-05-18 - [Add skip-to-content link]
-**Learning:** Adding a "skip-to-content" link at the very top of the DOM structure (like in `PublicLayoutWrapper`) is a critical accessibility standard for keyboard-only and screen-reader users, allowing them to bypass repetitive navigation blocks.
-**Action:** Always include a `sr-only focus:not-sr-only` skip link anchoring to `#main-content` at the root layout of applications to ensure navigation isn't tedious.
+## 2024-10-24 - Accessible Breadcrumb Patterns
+**Learning:** Breadcrumbs must use `<nav aria-label="Breadcrumb">` along with an ordered list `<ol>` containing `<li>` elements to be correctly interpreted as a navigational trail by screen readers. Pure `flex` containers with `<span>` separators don't convey the structure properly. Also, `aria-hidden="true"` should be placed on separator icons to reduce screen reader noise, and `flex-wrap` is vital for preventing the path from overflowing on mobile when dealing with long product names.
+**Action:** Always wrap breadcrumb links in an `<ol>` inside a `<nav aria-label="Breadcrumb">` container. Mark the final item with `aria-current="page"`.
