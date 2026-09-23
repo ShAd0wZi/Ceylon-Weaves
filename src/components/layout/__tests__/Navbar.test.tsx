@@ -10,6 +10,7 @@ vi.mock('next/link', () => ({
   },
 }));
 
+// Mock Next.js navigation
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
 }));
@@ -31,6 +32,11 @@ vi.mock('next/dynamic', () => ({
       );
     };
   },
+}));
+
+// Mock usePathname
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
 }));
 
 // Mock CartIcon

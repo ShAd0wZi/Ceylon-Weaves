@@ -8,3 +8,6 @@
 ## 2024-05-24 - [Improve Form Feedback Accessibility]
 **Learning:** Error and success messages appearing dynamically below or above forms (e.g., login, signup, contact, newsletter) are visually apparent but often missed by screen readers if they lack proper ARIA roles.
 **Action:** Always add `role="alert"` (for errors) or `role="status"` (for success messages) along with `aria-live="polite"` to dynamically rendered feedback banners to ensure they are immediately announced by screen readers without disrupting the user's flow.
+## 2024-10-24 - Accessible Breadcrumb Patterns
+**Learning:** Breadcrumbs must use `<nav aria-label="Breadcrumb">` along with an ordered list `<ol>` containing `<li>` elements to be correctly interpreted as a navigational trail by screen readers. Pure `flex` containers with `<span>` separators don't convey the structure properly. Also, `aria-hidden="true"` should be placed on separator icons to reduce screen reader noise, and `flex-wrap` is vital for preventing the path from overflowing on mobile when dealing with long product names.
+**Action:** Always wrap breadcrumb links in an `<ol>` inside a `<nav aria-label="Breadcrumb">` container. Mark the final item with `aria-current="page"`.
