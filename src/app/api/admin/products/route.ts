@@ -7,9 +7,13 @@ export async function GET() {
   if (authError) return authError;
 
   try {
+    // ⚡ Bolt: Performance Optimization
+    // Replaced `.select('*')` with explicitly requested fields for the admin products list.
+    // This prevents over-fetching heavy text fields (like descriptions and HTML content)
+    // reducing payload size, memory usage, and database query latency.
     const { data: products, error } = await supabaseAdmin
       .from('products')
-      .select('*')
+      .select('id, name, category, price, stock_quantity, images, is_bestseller')
       .order('created_at', { ascending: false });
 
     if (error) throw error;
