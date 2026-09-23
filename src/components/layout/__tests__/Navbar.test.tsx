@@ -44,6 +44,11 @@ vi.mock('../CartIcon', () => ({
   CartIcon: () => <div data-testid="cart-icon">Cart Icon</div>,
 }));
 
+// Mock next/navigation
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+}));
+
 describe('Navbar Component', () => {
   it('renders logo', () => {
     render(<Navbar />);
