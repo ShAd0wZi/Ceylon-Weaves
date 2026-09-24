@@ -104,11 +104,19 @@ export default function ProductsPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <div className="flex justify-end gap-3">
-                      <Link href={`/admin/products/${product.id}/edit`} className="text-brand-orange hover:text-orange-700">
-                        <Edit className="w-5 h-5" />
+                      <Link
+                        href={`/admin/products/${product.id}/edit`}
+                        className="text-brand-orange hover:text-orange-700 focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
+                        aria-label={`Edit ${product.name}`}
+                      >
+                        <Edit className="w-5 h-5" aria-hidden="true" />
                       </Link>
-                      <button onClick={() => handleDelete(product.id)} className="text-red-500 hover:text-red-700">
-                        <Trash2 className="w-5 h-5" />
+                      <button
+                        onClick={() => handleDelete(product.id)}
+                        className="text-red-500 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none rounded-sm"
+                        aria-label={`Delete ${product.name}`}
+                      >
+                        <Trash2 className="w-5 h-5" aria-hidden="true" />
                       </button>
                     </div>
                   </td>
