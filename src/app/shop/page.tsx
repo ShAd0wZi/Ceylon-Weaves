@@ -15,7 +15,9 @@ export default async function ShopPage(props: {
   const categoryFilter = searchParams?.category;
   const sortParam = searchParams?.sort;
 
-  let query = supabase.from("products").select("*");
+  // ⚡ Bolt: Performance Optimization
+  // Explicitly selecting fields to prevent over-fetching and reduce unnecessary network overhead
+  let query = supabase.from("products").select("id, slug, name, price, images, category, created_at");
   if (categoryFilter) {
     query = query.eq("category", categoryFilter);
   }
