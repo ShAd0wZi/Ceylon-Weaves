@@ -42,3 +42,6 @@
 ## 2024-05-18 - Admin Dashboard Data Fetching Waterfall
 **Learning:** Found a severe server-side data fetching waterfall in `src/app/api/admin/stats/route.ts` where 5 independent database queries to Supabase were being awaited sequentially.
 **Action:** When multiple independent queries are needed on the backend (e.g., for aggregate dashboards), always bundle them into `Promise.all` to fetch concurrently and significantly reduce overall API latency.
+## 2024-08-16 - [Prevent Over-fetching in Order Queries]
+**Learning:** Using `.select('*')` for orders, especially in admin endpoints and user order history, fetches unnecessary columns (e.g., `updated_at`, `payment_status`, `items` if any) that are not needed to display lists, inflating payloads and database memory usage.
+**Action:** Always specify the exact required fields in Supabase queries (e.g., `.select('id, user_id, created_at, total_amount, status')`) to minimize the data payload and improve overall application performance, while ensuring that the fields selected match the client-side expectations.
