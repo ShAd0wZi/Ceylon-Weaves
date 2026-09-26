@@ -1,3 +1,4 @@
+import Image from "next/image";
 "use client";
 
 import { useState } from "react";
@@ -298,8 +299,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
           <div className="flex flex-wrap gap-4">
             {formData.images.filter((img: string) => img.trim() !== "").map((img: string, index: number) => (
               <div key={index} className="relative group w-32 h-32 rounded-lg border border-gray-200 overflow-hidden bg-gray-50">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
+                <Image src={img} width={128} height={128} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
                 <button 
                   type="button" 
                   onClick={() => removeImage(index)}

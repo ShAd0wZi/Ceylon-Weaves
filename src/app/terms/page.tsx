@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -67,9 +68,9 @@ export default function TermsPage() {
         </h2>
         <p className="text-foreground/70 leading-relaxed text-sm">
           We aim to dispatch orders within 1–2 business days. Delivery times are estimates and not guaranteed. Risk in the goods passes to you upon delivery. For full details of our delivery options, costs, and international shipping, please see our{" "}
-          <a href="/shipping-returns" className="text-brand-orange hover:underline">
+          <Link href="/shipping-returns" className="text-brand-orange hover:underline">
             Shipping &amp; Returns
-          </a>{" "}
+          </Link>{" "}
           page.
         </p>
       </section>
@@ -81,9 +82,9 @@ export default function TermsPage() {
         </h2>
         <p className="text-foreground/70 leading-relaxed text-sm">
           Under the <strong>UK Consumer Rights Act 2015</strong> and the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, you have the right to cancel your order within <strong>14 days</strong> of receiving your goods (the &quot;cooling-off period&quot;) without giving any reason. To exercise this right, you must notify us within this period by emailing{" "}
-          <a href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
+          <Link href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
             hello@ceylonweaves.co.uk
-          </a>
+          </Link>
           .
         </p>
         <p className="text-foreground/70 leading-relaxed text-sm">
@@ -139,9 +140,9 @@ export default function TermsPage() {
           MK42 8RU<br />
           United Kingdom<br />
           Email:{" "}
-          <a href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
+          <Link href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
             hello@ceylonweaves.co.uk
-          </a>
+          </Link>
         </address>
       </section>
     </div>

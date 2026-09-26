@@ -22,6 +22,15 @@ function RelatedProductsFallback() {
   );
 }
 
+export const revalidate = 3600; // revalidate at most every hour
+
+export async function generateStaticParams() {
+  const { data: products } = await supabase.from('products').select('slug');
+  return products?.map((product) => ({
+    slug: product.slug,
+  })) || [];
+}
+
 export async function generateMetadata(
   props: { params: Promise<{ slug: string }> }
 ): Promise<Metadata> {

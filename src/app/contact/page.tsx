@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/layout/ContactForm";
 import { Metadata } from "next";
@@ -41,7 +42,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-medium text-lg">Phone</h3>
               <p className="text-foreground/70 mt-1">
-                <a href="tel:+447951324601" className="hover:text-brand-orange transition-colors">+44 7951 324601</a>
+                <Link href="tel:+447951324601" className="hover:text-brand-orange transition-colors">+44 7951 324601</Link>
               </p>
               <p className="text-sm text-foreground/50 mt-1">Mon-Fri, 9am - 5pm GMT</p>
             </div>
@@ -52,7 +53,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-medium text-lg">Email</h3>
               <p className="text-foreground/70 mt-1">
-                <a href="mailto:hello@ceylonweaves.co.uk" className="hover:text-brand-orange transition-colors">hello@ceylonweaves.co.uk</a>
+                <Link href="mailto:hello@ceylonweaves.co.uk" className="hover:text-brand-orange transition-colors">hello@ceylonweaves.co.uk</Link>
               </p>
             </div>
           </div>

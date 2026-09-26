@@ -85,6 +85,7 @@ export default function OrdersPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <select
+                      aria-label="Update order status"
                       className="text-sm px-3 py-1.5 bg-white border border-gray-300 rounded-md focus:ring-brand-orange focus:border-brand-orange"
                       value={order.status}
                       onChange={(e) => updateOrderStatus(order.id, e.target.value)}

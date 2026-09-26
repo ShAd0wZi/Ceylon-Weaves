@@ -6,10 +6,27 @@ import Image from "next/image";
 import { Plus, Edit, Trash2 } from "lucide-react";
 import Loading from "@/app/admin/loading";
 
+function ConfirmModal({ isOpen, onClose, onConfirm, title, message }: { isOpen: boolean, onClose: () => void, onConfirm: () => void, title: string, message: string }) {
+  if (!isOpen) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+      <div className="bg-white rounded-lg p-6 max-w-sm w-full space-y-4">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <p className="text-gray-600">{message}</p>
+        <div className="flex justify-end gap-3 pt-2">
+          <button onClick={onClose} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md">Cancel</button>
+          <button onClick={() => { onConfirm(); onClose(); }} className="px-4 py-2 bg-red-500 text-white hover:bg-red-600 rounded-md">Delete</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ProductsPage() {
   type Product = { id: string; name: string; category: string; price: number; stock_quantity?: number; images?: string[]; is_bestseller?: boolean; };
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchProducts() {
@@ -29,15 +46,15 @@ export default function ProductsPage() {
     fetchProducts();
   }, []);
 
-  async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to delete this product?")) return;
+  async function handleDeleteConfirm() {
+    if (!deleteId) return;
     
     try {
-      const res = await fetch(`/api/admin/products/${id}`, {
+      const res = await fetch(`/api/admin/products/${deleteId}`, {
         method: "DELETE",
       });
       if (res.ok) {
-        setProducts(products.filter((p) => p.id !== id));
+        setProducts(products.filter((p) => p.id !== deleteId));
       }
     } catch (error) {
       console.error("Failed to delete product", error);
@@ -50,6 +67,13 @@ export default function ProductsPage() {
 
   return (
     <div className="space-y-6">
+      <ConfirmModal 
+        isOpen={!!deleteId} 
+        onClose={() => setDeleteId(null)} 
+        onConfirm={handleDeleteConfirm}
+        title="Delete Product"
+        message="Are you sure you want to delete this product? This action cannot be undone."
+      />
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-semibold text-gray-900">Products</h1>
         <Link 
@@ -112,7 +136,7 @@ export default function ProductsPage() {
                         <Edit className="w-5 h-5" aria-hidden="true" />
                       </Link>
                       <button
-                        onClick={() => handleDelete(product.id)}
+                        onClick={() => setDeleteId(product.id)}
                         className="text-red-500 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none rounded-sm"
                         aria-label={`Delete ${product.name}`}
                       >

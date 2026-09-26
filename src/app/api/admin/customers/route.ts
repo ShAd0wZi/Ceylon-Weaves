@@ -12,7 +12,7 @@ export async function GET() {
     // we eliminate a server-side data fetching waterfall.
     // Impact: Reduces overall admin customers API latency.
     const [usersResponse, ordersResponse] = await Promise.all([
-      supabaseAdmin.auth.admin.listUsers(),
+      supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
       supabaseAdmin.from('orders').select('user_id')
     ]);
 

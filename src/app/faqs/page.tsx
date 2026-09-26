@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -65,9 +66,9 @@ export default function FAQsPage() {
         <h1 className="font-serif text-4xl md:text-5xl font-bold">Frequently Asked Questions</h1>
         <p className="text-foreground/70 max-w-xl mx-auto">
           Everything you need to know about Ceylon Weaves, our products, and how we work. Can&apos;t find an answer?{" "}
-          <a href="/contact" className="text-brand-orange hover:underline">
+          <Link href="/contact" className="text-brand-orange hover:underline">
             Get in touch
-          </a>
+          </Link>
           .
         </p>
       </div>
@@ -76,7 +77,7 @@ export default function FAQsPage() {
         {faqs.map((faq, index) => (
           <details key={index} className="group p-6">
             <summary className="font-semibold text-lg text-foreground cursor-pointer list-none flex justify-between items-center focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
-              <h3>{faq.question}</h3>
+              <h2>{faq.question}</h2>
               <span className="transition-transform group-open:rotate-180 text-brand-orange ml-4">▼</span>
             </summary>
             <p className="text-foreground/70 text-sm leading-relaxed mt-4">{faq.answer}</p>

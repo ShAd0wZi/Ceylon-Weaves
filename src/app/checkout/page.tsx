@@ -91,7 +91,7 @@ export default function CheckoutPage() {
       <div className="bg-brand-sand/10 p-8 rounded-2xl border border-brand-sand shadow-sm">
         <h2 className="font-serif text-2xl font-semibold mb-6">Order Summary</h2>
         
-        <div className="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2 pr-2">
+        <div className="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2">
           {items.map((item, index) => (
             <div key={`${item.product.id}-${item.variant}`} className="flex gap-4 items-center">
               <div className="relative w-16 h-16 rounded overflow-hidden bg-brand-sand/20">
