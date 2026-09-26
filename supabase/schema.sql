@@ -47,11 +47,12 @@ create table order_items (
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
--- Newsletter Signups
-create table newsletter_signups (
+-- Newsletter Subscribers
+create table newsletter_subscribers (
   id uuid default uuid_generate_v4() primary key,
   email text unique not null,
-  created_at timestamp with time zone default timezone('utc'::text, now()) not null
+  subscribed_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  is_active boolean default true
 );
 
 -- Row Level Security (RLS) Policies
@@ -79,5 +80,6 @@ create policy "Users can insert own order items" on order_items for insert with 
   exists (select 1 from orders where orders.id = order_items.order_id and orders.customer_id = auth.uid())
 );
 
--- Newsletter Signups: Anyone can insert, only admins can view
-alter table newsletter_signups enable row level security;
+-- Newsletter Subscribers: Anyone can insert, only admins can view
+alter table newsletter_subscribers enable row level security;
+create policy "Allow public insert to newsletter_subscribers" on newsletter_subscribers for insert with check (true);

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -77,7 +78,7 @@ export default function CookiesPage() {
           Most web browsers automatically accept cookies, but you can usually modify your browser setting to decline cookies if you prefer. However, this may prevent you from taking full advantage of the website.
         </p>
         <p className="text-foreground/70 leading-relaxed text-sm mt-4">
-          To find out more about cookies, including how to see what cookies have been set and how to manage and delete them, visit <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer" className="text-brand-orange hover:underline">allaboutcookies.org</a>.
+          To find out more about cookies, including how to see what cookies have been set and how to manage and delete them, visit <Link href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer" className="text-brand-orange hover:underline">allaboutcookies.org</Link>.
         </p>
       </section>
 
@@ -91,9 +92,9 @@ export default function CookiesPage() {
         </p>
         <address className="text-foreground/90 text-base not-italic leading-relaxed">
           Email:{" "}
-          <a href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
+          <Link href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
             hello@ceylonweaves.co.uk
-          </a>
+          </Link>
         </address>
       </section>
     </div>

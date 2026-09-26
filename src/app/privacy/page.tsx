@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -114,9 +115,9 @@ export default function PrivacyPage() {
           MK42 8RU<br />
           United Kingdom<br />
           Email:{" "}
-          <a href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
+          <Link href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
             hello@ceylonweaves.co.uk
-          </a>
+          </Link>
         </address>
       </section>
     </div>

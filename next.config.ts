@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // Mitigates XSS attacks and restricts resources to trusted origins.
 const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://challenges.cloudflare.com;
+    script-src 'self' https://challenges.cloudflare.com;
     style-src 'self' 'unsafe-inline';
     img-src 'self' blob: data: https://images.unsplash.com https://*.supabase.co;
     font-src 'self';

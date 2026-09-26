@@ -15,7 +15,7 @@ const checkoutSchema = z.object({
         image: z.string().optional(),
         price: z.number().optional(),
       }),
-      quantity: z.number().int().positive(),
+      quantity: z.number().int().positive().max(10, "Maximum 10 per item"),
       variant: z.string().optional(),
     })
   ).min(1, "Cart is empty").max(100, "Too many items in cart"),
@@ -134,7 +134,15 @@ export async function POST(req: Request) {
       ],
       // Pass the product IDs in metadata for fulfilling the order later
       metadata: {
-        cartItems: JSON.stringify(items.map(i => ({ id: i.product.id, quantity: i.quantity }))),
+        cartItems: JSON.stringify(items.map(i => {
+          const dbProduct = dbProductMap.get(i.product.id);
+          return {
+            id: i.product.id,
+            quantity: i.quantity,
+            price: dbProduct ? dbProduct.price : i.product.price,
+            name: dbProduct ? dbProduct.name : i.product.name
+          };
+        })),
         userId: userId || '',
       },
     });

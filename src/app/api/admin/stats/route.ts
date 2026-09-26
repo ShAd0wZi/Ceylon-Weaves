@@ -23,7 +23,7 @@ export async function GET() {
       // Total Orders
       supabaseAdmin.from('orders').select('*', { count: 'exact', head: true }),
       // Total Customers (from auth.users)
-      supabaseAdmin.auth.admin.listUsers(),
+      supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
       // Active Subscribers
       supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }).eq('is_active', true),
       // Recent Orders (last 5)
@@ -41,7 +41,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Failed to fetch stats' }, { status: 500 });
     }
 
-    const totalRevenue = revenueData?.reduce((acc, order) => acc + (Number(order.total_amount) || 0), 0) || 0;
+    const totalRevenue = (revenueData?.reduce((acc, order) => acc + (Number(order.total_amount) || 0), 0) || 0) / 100;
     const totalCustomers = users ? users.length : 0;
 
     return NextResponse.json({

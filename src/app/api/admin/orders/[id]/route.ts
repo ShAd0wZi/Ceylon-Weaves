@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/auth-server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { z } from 'zod';
+
+const orderPatchSchema = z.object({
+  status: z.enum(['pending', 'paid', 'shipped', 'cancelled']),
+});
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const authError = await requireAdmin();
@@ -8,12 +13,15 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   try {
     const id = (await params).id;
-    const body = await req.json();
-    const { status } = body;
+    const rawBody = await req.json().catch(() => ({}));
+    const parsed = orderPatchSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Invalid input', details: parsed.error.issues }, { status: 400 });
+    }
 
     const { data: order, error } = await supabaseAdmin
       .from('orders')
-      .update({ status })
+      .update({ status: parsed.data.status })
       .eq('id', id)
       .select()
       .single();

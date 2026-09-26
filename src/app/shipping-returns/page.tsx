@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -84,9 +85,9 @@ export default function ShippingReturnsPage() {
         <ol className="list-decimal list-inside text-foreground/70 space-y-3 text-sm leading-relaxed">
           <li>
             Email us at{" "}
-            <a href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
+            <Link href="mailto:hello@ceylonweaves.co.uk" className="text-brand-orange hover:underline">
               hello@ceylonweaves.co.uk
-            </a>{" "}
+            </Link>{" "}
             with your order number and reason for return.
           </li>
           <li>Our team will respond within 2 business days with a Return Authorisation (RA) number and return address.</li>
@@ -104,9 +105,9 @@ export default function ShippingReturnsPage() {
         </p>
         <p className="text-foreground/70 text-sm leading-relaxed">
           We do not accept returns solely on the basis of natural variation. If you have any questions about a specific product before purchasing, please don&apos;t hesitate to{" "}
-          <a href="/contact" className="text-brand-orange hover:underline">
+          <Link href="/contact" className="text-brand-orange hover:underline">
             contact us
-          </a>
+          </Link>
           .
         </p>
       </section>
@@ -116,12 +117,12 @@ export default function ShippingReturnsPage() {
         <p className="text-foreground/70 text-sm">
           Questions about your order? We&apos;re here to help.
         </p>
-        <a
+        <Link
           href="mailto:hello@ceylonweaves.co.uk"
           className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white px-6 py-3 rounded-full font-medium transition-colors text-sm"
         >
           Contact Us
-        </a>
+        </Link>
       </section>
     </div>
   );
