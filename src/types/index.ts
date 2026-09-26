@@ -6,7 +6,7 @@ export type Product = {
   price: number;
   category: string;
   images?: string[];
-  variants?: any;
+  variants?: Record<string, unknown>;
   is_bestseller?: boolean;
   material?: string;
   care_instructions?: string;
@@ -21,8 +21,8 @@ export type Order = {
   status: 'pending' | 'paid' | 'shipped' | 'cancelled';
   total_amount: number;
   currency: string;
-  items: any;
-  shipping_address?: any;
+  items: Record<string, unknown>[];
+  shipping_address?: Record<string, unknown>;
   stripe_session_id?: string;
   created_at: string;
 };
