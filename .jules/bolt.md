@@ -42,3 +42,6 @@
 ## 2024-05-18 - Admin Dashboard Data Fetching Waterfall
 **Learning:** Found a severe server-side data fetching waterfall in `src/app/api/admin/stats/route.ts` where 5 independent database queries to Supabase were being awaited sequentially.
 **Action:** When multiple independent queries are needed on the backend (e.g., for aggregate dashboards), always bundle them into `Promise.all` to fetch concurrently and significantly reduce overall API latency.
+## 2024-05-18 - Avoid Zero-Shot API Response Truncation
+**Learning:** Replacing `.select('*')` with explicitly selected fields to prevent over-fetching is a solid performance optimization, but doing it zero-shot without verifying the frontend's actual usage can lead to critical UI regressions. The frontend components might rely on fields that are omitted in the optimized query, causing them to break or display undefined data.
+**Action:** Always map exactly which fields are consumed by the frontend codebase (e.g., using `grep -r "\.<fieldname>" src/`) before replacing `*` in `.select('*')` to ensure no required fields are omitted.

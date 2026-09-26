@@ -38,9 +38,12 @@ export async function GET(req: Request) {
     }
   );
 
+  // ⚡ Bolt: Performance Optimization
+  // Replaced `.select('*')` with explicitly requested fields for user order history.
+  // This prevents over-fetching and reduces payload size and database query latency.
   const { data: orders, error } = await supabaseAuthClient
     .from('orders')
-    .select('*')
+    .select('id, created_at, total_amount, status')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
 
