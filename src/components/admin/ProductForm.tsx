@@ -302,6 +302,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
                 <Image src={img} width={128} height={128} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
                 <button 
                   type="button" 
+                  aria-label="Remove image"
                   onClick={() => removeImage(index)}
                   className="absolute top-1 right-1 p-1.5 bg-white/90 text-red-500 hover:text-red-700 rounded-md shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
                 >
@@ -406,6 +407,7 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
               </div>
               <button 
                 type="button" 
+                aria-label="Remove variant"
                 onClick={() => removeVariant(index)}
                 className="p-2 mb-0.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md"
               >
