@@ -6,6 +6,18 @@ import { createClient } from "@/lib/supabase-browser";
 import { Loader2 } from "lucide-react";
 import { isUserAdmin } from "@/lib/auth-utils";
 
+// 🛡️ Sentinel: Safe Redirect Helper
+// Prevents Open Redirect vulnerabilities by ensuring redirect URLs
+// are relative paths and not absolute URLs or protocol-relative URLs.
+function getSafeRedirectUrl(url: string | null, fallback: string): string {
+  if (!url) return fallback;
+  // Ensure it's a relative URL starting with / and not //
+  if (url.startsWith('/') && !url.startsWith('//')) {
+    return url;
+  }
+  return fallback;
+}
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,9 +39,10 @@ export default function LoginPage() {
         if (user) {
           const redirectParam = params.get("redirect");
           if (isUserAdmin(user)) {
-            window.location.href = redirectParam || "/admin";
+            window.location.href = getSafeRedirectUrl(redirectParam, "/admin");
           } else {
-            window.location.href = (redirectParam && !redirectParam.startsWith('/admin')) ? redirectParam : "/account";
+            const safeUrl = getSafeRedirectUrl(redirectParam, "/account");
+            window.location.href = safeUrl.startsWith('/admin') ? "/account" : safeUrl;
           }
         }
       } catch (e) {
@@ -59,9 +72,10 @@ export default function LoginPage() {
       const redirectParam = params.get("redirect");
 
       if (isUserAdmin(user)) {
-        window.location.href = redirectParam || "/admin";
+        window.location.href = getSafeRedirectUrl(redirectParam, "/admin");
       } else {
-        window.location.href = (redirectParam && !redirectParam.startsWith('/admin')) ? redirectParam : "/account";
+        const safeUrl = getSafeRedirectUrl(redirectParam, "/account");
+        window.location.href = safeUrl.startsWith('/admin') ? "/account" : safeUrl;
       }
     } catch (err: unknown) {
       console.error("Login error:", err); // Log the actual error for debugging
