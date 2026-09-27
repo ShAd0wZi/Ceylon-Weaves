@@ -7,9 +7,13 @@ export async function GET() {
   if (authError) return authError;
 
   try {
+    // ⚡ Bolt: Performance Optimization
+    // Replaced `.select('*')` with explicitly requested fields.
+    // This prevents over-fetching the potentially large `items` JSON column
+    // reducing payload size, memory usage, and database query latency.
     const { data: orders, error } = await supabaseAdmin
       .from('orders')
-      .select('*')
+      .select('id, user_id, created_at, total_amount, status')
       .order('created_at', { ascending: false });
 
     if (error) throw error;
