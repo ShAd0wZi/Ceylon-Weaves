@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase-browser";
-import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { isUserAdmin } from "@/lib/auth-utils";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -12,13 +12,32 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const msg = params.get("message");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (msg) setSuccessMessage(msg);
+
+    // If user is already logged in, redirect them immediately
+    const checkUser = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const redirectParam = params.get("redirect");
+          if (isUserAdmin(user)) {
+            window.location.href = redirectParam || "/admin";
+          } else {
+            window.location.href = (redirectParam && !redirectParam.startsWith('/admin')) ? redirectParam : "/account";
+          }
+        }
+      } catch (e) {
+        console.error("Auth check error:", e);
+      }
+    };
+
+    checkUser();
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -26,7 +45,6 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
     
-    // Simulate login for this demo or use real if configured
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({
@@ -36,16 +54,14 @@ export default function LoginPage() {
 
       if (error) throw error;
       
-      // Check if user is an admin and redirect accordingly
-      // 🛡️ Sentinel: Fix Privilege Escalation
-      // Use app_metadata instead of user_metadata for role checks, as user_metadata
-      // can be modified by the user via the client API.
       const { data: { user } } = await supabase.auth.getUser();
-      const isAdmin = user?.app_metadata?.is_admin === true || user?.app_metadata?.is_admin === "true";
-      if (isAdmin) {
-        router.push('/admin');
+      const params = new URLSearchParams(window.location.search);
+      const redirectParam = params.get("redirect");
+
+      if (isUserAdmin(user)) {
+        window.location.href = redirectParam || "/admin";
       } else {
-        router.push('/account');
+        window.location.href = (redirectParam && !redirectParam.startsWith('/admin')) ? redirectParam : "/account";
       }
     } catch (err: unknown) {
       console.error("Login error:", err); // Log the actual error for debugging

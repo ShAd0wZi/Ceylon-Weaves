@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { X, User, ShoppingBag } from 'lucide-react';
+import { X, User, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  isAdmin?: boolean;
 }
 
 const navLinks = [
@@ -16,7 +17,7 @@ const navLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+export function MobileMenu({ isOpen, onClose, isAdmin }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,6 +76,15 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {label}
             </Link>
           ))}
+          {isAdmin && (
+            <Link
+              href="/admin"
+              onClick={onClose}
+              className="flex items-center text-brand-orange font-semibold py-3 text-lg border-b border-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
+            >
+              <ShieldCheck className="w-5 h-5 mr-3 text-brand-orange" /> Admin Dashboard
+            </Link>
+          )}
           <Link
             href="/account"
             onClick={onClose}

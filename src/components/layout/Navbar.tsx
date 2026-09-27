@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, User, Menu } from 'lucide-react';
-import { useState } from 'react';
+import { Search, User, Menu, ShieldCheck } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { CartIcon } from './CartIcon';
+import { createClient } from '@/lib/supabase-browser';
+import { isUserAdmin } from '@/lib/auth-utils';
 
 const preloadMobileMenu = () => import('./MobileMenu').then(mod => mod.MobileMenu);
 const preloadSearchOverlay = () => import('./SearchOverlay').then(mod => mod.SearchOverlay);
@@ -18,7 +20,29 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [hasMountedMobile, setHasMountedMobile] = useState(false);
   const [hasMountedSearch, setHasMountedSearch] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    try {
+      const supabase = createClient();
+      supabase.auth.getUser().then(({ data: { user } }) => {
+        setIsAdmin(isUserAdmin(user));
+      });
+
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((_event, session) => {
+        setIsAdmin(isUserAdmin(session?.user));
+      });
+
+      return () => {
+        subscription.unsubscribe();
+      };
+    } catch {
+      // Gracefully handle any Supabase client initialization failures (e.g. in test env)
+    }
+  }, []);
 
   const navLinks = [
     { href: '/shop', label: 'Shop' },
@@ -72,7 +96,18 @@ export function Navbar() {
             </div>
 
             {/* Icons */}
-            <div className="flex items-center space-x-4 sm:space-x-6">
+            <div className="flex items-center space-x-3 sm:space-x-5">
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-brand-orange text-white hover:bg-brand-orange/90 transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none"
+                  aria-label="Admin Dashboard"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">Admin Dashboard</span>
+                  <span className="sm:hidden">Admin</span>
+                </Link>
+              )}
               <button
                 onClick={() => {
                   setSearchOpen(true);
@@ -102,7 +137,7 @@ export function Navbar() {
           This prevents Next.js from immediately fetching their chunks on page load,
           saving significant initial bundle size. */}
       {hasMountedMobile && (
-        <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+        <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} isAdmin={isAdmin} />
       )}
       {hasMountedSearch && (
         <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { User } from "@supabase/supabase-js";
+import { ShieldCheck, LayoutDashboard, ArrowRight } from "lucide-react";
+import { isUserAdmin } from "@/lib/auth-utils";
 
 interface Order {
   id: string;
@@ -86,9 +89,11 @@ export default function AccountPage() {
     return null; // Will redirect
   }
 
+  const isAdmin = isUserAdmin(user);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="flex justify-between items-center mb-12 border-b border-brand-sand pb-6">
+      <div className="flex justify-between items-center mb-8 border-b border-brand-sand pb-6">
         <h1 className="font-serif text-4xl font-bold">My Account</h1>
         <button 
           onClick={handleSignOut}
@@ -98,12 +103,64 @@ export default function AccountPage() {
         </button>
       </div>
 
+      {isAdmin && (
+        <div className="mb-10 p-6 rounded-2xl bg-gradient-to-r from-brand-sand/40 via-amber-500/10 to-brand-orange/15 border border-brand-orange/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-brand-orange text-white flex items-center justify-center shrink-0 shadow-sm">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h2 className="font-serif text-xl font-bold text-foreground">Administrator Privileges</h2>
+                <span className="text-[11px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-brand-orange text-white">
+                  Admin
+                </span>
+              </div>
+              <p className="text-sm text-foreground/75">
+                You are authenticated as an administrator. You can manage products, view orders, customers, and store metrics.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/admin"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange/90 text-white font-medium rounded-full transition-all shrink-0 shadow-sm hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span>Go to Admin Dashboard</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
         <div className="md:col-span-1 space-y-6">
-          <div className="bg-brand-sand/10 p-6 rounded-2xl border border-brand-sand">
-            <h2 className="font-serif text-2xl font-semibold mb-4">Profile</h2>
-            <p className="text-foreground/80 mb-1">{user.app_metadata?.full_name || user.user_metadata?.full_name || "Valued Customer"}</p>
-            <p className="text-foreground/60 text-sm mb-4">{user.email}</p>
+          <div className="bg-brand-sand/10 p-6 rounded-2xl border border-brand-sand space-y-4">
+            <div>
+              <h2 className="font-serif text-2xl font-semibold mb-3">Profile</h2>
+              <div className="flex items-center gap-2 mb-1">
+                <p className="text-foreground/80 font-medium">
+                  {user.app_metadata?.full_name || user.user_metadata?.full_name || "Valued Customer"}
+                </p>
+                {isAdmin && (
+                  <span className="text-xs px-2 py-0.5 font-semibold bg-brand-orange/15 text-brand-orange border border-brand-orange/30 rounded-full">
+                    Admin
+                  </span>
+                )}
+              </div>
+              <p className="text-foreground/60 text-sm">{user.email}</p>
+            </div>
+
+            {isAdmin && (
+              <div className="pt-3 border-t border-brand-sand/40">
+                <Link
+                  href="/admin"
+                  className="w-full inline-flex items-center justify-center gap-2 text-sm font-medium py-2.5 px-4 rounded-xl bg-brand-orange/10 text-brand-orange hover:bg-brand-orange hover:text-white border border-brand-orange/30 transition-colors"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  Admin Dashboard
+                </Link>
+              </div>
+            )}
           </div>
         </div>
 
