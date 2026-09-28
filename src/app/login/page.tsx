@@ -26,10 +26,16 @@ export default function LoginPage() {
         const { data: { user } } = await supabase.auth.getUser();
         if (user) {
           const redirectParam = params.get("redirect");
+          // 🛡️ Sentinel: Prevent Open Redirect Vulnerability
+          // Only allow relative paths (starts with single '/' and not '//')
+          let safeRedirect = null;
+          if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
+            safeRedirect = redirectParam;
+          }
           if (isUserAdmin(user)) {
-            window.location.href = redirectParam || "/admin";
+            window.location.href = safeRedirect || "/admin";
           } else {
-            window.location.href = (redirectParam && !redirectParam.startsWith('/admin')) ? redirectParam : "/account";
+            window.location.href = (safeRedirect && !safeRedirect.startsWith('/admin')) ? safeRedirect : "/account";
           }
         }
       } catch (e) {
@@ -58,10 +64,17 @@ export default function LoginPage() {
       const params = new URLSearchParams(window.location.search);
       const redirectParam = params.get("redirect");
 
+      // 🛡️ Sentinel: Prevent Open Redirect Vulnerability
+      // Only allow relative paths (starts with single '/' and not '//')
+      let safeRedirect = null;
+      if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
+        safeRedirect = redirectParam;
+      }
+
       if (isUserAdmin(user)) {
-        window.location.href = redirectParam || "/admin";
+        window.location.href = safeRedirect || "/admin";
       } else {
-        window.location.href = (redirectParam && !redirectParam.startsWith('/admin')) ? redirectParam : "/account";
+        window.location.href = (safeRedirect && !safeRedirect.startsWith('/admin')) ? safeRedirect : "/account";
       }
     } catch (err: unknown) {
       console.error("Login error:", err); // Log the actual error for debugging
