@@ -14,3 +14,6 @@
 ## 2024-05-18 - Icon-only buttons lacking ARIA labels
 **Learning:** In internal admin interfaces, utility actions like Edit and Delete are often implemented as icon-only buttons (`lucide-react` icons) without text or `aria-label`s, rendering them inaccessible to screen readers. They also sometimes lack visible focus styles for keyboard users.
 **Action:** When working on lists, data grids, or admin panels, proactively verify that all icon-only action buttons have descriptive `aria-label`s (e.g., `aria-label="Edit [item name]"`), apply `aria-hidden="true"` to the internal icons to prevent redundant or confusing screen reader announcements, and ensure adequate keyboard navigation styling using `focus-visible`.
+## 2024-11-25 - Keyboard Shortcut Hints
+**Learning:** Adding keyboard shortcuts (like `Cmd+K` for search) improves power-user experience, but without visual hints, users won't discover them. Furthermore, adding `<kbd>` hints directly into existing icon buttons requires careful styling so it doesn't break alignment or look out of place on mobile devices.
+**Action:** Use the `<kbd>` tag styled with `text-[10px] font-medium font-sans border border-current rounded px-1.5 py-0.5 opacity-60` to display shortcut hints next to icons, and wrap the parent in `flex items-center gap-1.5`. Always hide these on mobile using `hidden sm:inline-flex`.
