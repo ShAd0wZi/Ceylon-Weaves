@@ -42,14 +42,18 @@ export default function JournalPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {JOURNAL_POSTS.map((post) => (
+        {JOURNAL_POSTS.map((post, index) => (
           <article key={post.id} className="group cursor-pointer">
             <div className="relative h-64 mb-6 overflow-hidden rounded-2xl">
+              {/* ⚡ Bolt: Performance Optimization
+                  Eagerly load the first row of journal images to improve Largest Contentful Paint (LCP)
+                  since these items are visible at the top of the viewport when the page loads. */}
               <Image 
                 src={post.image}
                 alt={post.title}
                 fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
+                priority={index < 3}
               />
             </div>
             <div className="space-y-3">

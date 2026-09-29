@@ -42,3 +42,6 @@
 ## 2024-05-18 - Admin Dashboard Data Fetching Waterfall
 **Learning:** Found a severe server-side data fetching waterfall in `src/app/api/admin/stats/route.ts` where 5 independent database queries to Supabase were being awaited sequentially.
 **Action:** When multiple independent queries are needed on the backend (e.g., for aggregate dashboards), always bundle them into `Promise.all` to fetch concurrently and significantly reduce overall API latency.
+## 2024-05-18 - Eager Loading Images in Next.js
+**Learning:** Next.js `Image` components are lazy-loaded by default, which can hurt the Largest Contentful Paint (LCP) if the images are "above the fold" (visible in the initial viewport).
+**Action:** When working on lists/grids (e.g. `JOURNAL_POSTS.map`), determine how many items are initially visible (based on `lg:grid-cols-X`) and conditionally add the `priority={index < X}` prop to the first row of images to eager load them.
