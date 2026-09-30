@@ -51,8 +51,14 @@ export async function proxy(request: NextRequest) {
     if (!user) {
       // Not logged in, redirect to login with redirect param
       const loginUrl = new URL('/login', request.url);
+
+      // 🛡️ Sentinel: Secure Redirect Query Parameters
+      // While pathname from nextUrl is safe (it's the internal app path), ensure we are explicitly
+      // only appending safe relative paths to the redirect query parameter.
+      const redirectPath = pathname.startsWith('/') && !pathname.startsWith('//') ? pathname : '/';
+
       if (isAdminRoute) {
-        loginUrl.searchParams.set('redirect', pathname);
+        loginUrl.searchParams.set('redirect', redirectPath);
       }
       return NextResponse.redirect(loginUrl);
     }
