@@ -38,9 +38,13 @@ export async function GET(req: Request) {
     }
   );
 
+  // ⚡ Bolt: Performance Optimization
+  // Replaced `.select('*')` with explicitly requested fields for the customer's orders list.
+  // This prevents over-fetching heavy JSONB columns (`items`, `shipping_address`) that aren't needed on the list view,
+  // reducing payload size, memory usage, and database query latency.
   const { data: orders, error } = await supabaseAuthClient
     .from('orders')
-    .select('*')
+    .select('id, created_at, total_amount, status')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
 
