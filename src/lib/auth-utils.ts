@@ -5,8 +5,6 @@ import { User } from '@supabase/supabase-js';
  * Supports checking:
  * 1. app_metadata.is_admin (standard Supabase RBAC claim)
  * 2. app_metadata.role === 'admin'
- * 3. user_metadata.is_admin (fallback for accounts with metadata stored in user_metadata)
- * 4. user_metadata.role === 'admin'
  */
 export function isUserAdmin(
   user:
@@ -21,14 +19,15 @@ export function isUserAdmin(
   if (!user) return false;
 
   const appMeta = user.app_metadata;
-  const userMeta = user.user_metadata;
 
+  // 🛡️ Sentinel: Fix Privilege Escalation Vulnerability
+  // Removed checks for `user_metadata.is_admin` and `user_metadata.role`.
+  // `user_metadata` is modifiable by users via the client API (`supabase.auth.updateUser()`),
+  // which would allow any user to escalate their privileges to admin.
+  // We must strictly rely on `app_metadata` which can only be modified by the service_role key.
   return (
     appMeta?.is_admin === true ||
     appMeta?.is_admin === 'true' ||
-    appMeta?.role === 'admin' ||
-    userMeta?.is_admin === true ||
-    userMeta?.is_admin === 'true' ||
-    userMeta?.role === 'admin'
+    appMeta?.role === 'admin'
   );
 }
