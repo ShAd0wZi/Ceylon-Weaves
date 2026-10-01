@@ -21,13 +21,15 @@ export async function GET() {
       // Total Revenue (Sum of all completed orders)
       supabaseAdmin.from('orders').select('total_amount').neq('status', 'cancelled'),
       // Total Orders
-      supabaseAdmin.from('orders').select('*', { count: 'exact', head: true }),
+      // ⚡ Bolt: Use .select('id', ...) instead of .select('*', ...) for count queries to avoid over-fetching
+      supabaseAdmin.from('orders').select('id', { count: 'exact', head: true }),
       // Total Customers (from auth.users)
       supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
       // Active Subscribers
       supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }).eq('is_active', true),
       // Recent Orders (last 5)
-      supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false }).limit(5)
+      // ⚡ Bolt: explicitly request fields instead of '*' to avoid over-fetching large JSONB columns
+      supabaseAdmin.from('orders').select('id, user_id, created_at, total_amount, status').order('created_at', { ascending: false }).limit(5)
     ]);
 
     const { data: revenueData, error: revError } = revenueResponse;
