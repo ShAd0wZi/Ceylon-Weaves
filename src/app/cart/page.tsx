@@ -91,7 +91,7 @@ export default function CartPage() {
                         onClick={() => updateQuantity(item.product.id, item.quantity - 1, item.variant)}
                         className="p-2 text-foreground/70 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={item.quantity <= 1}
-                        aria-label="Decrease quantity"
+                        aria-label={`Decrease quantity of ${item.product.name}`}
                       >
                         <Minus className="w-4 h-4" />
                       </button>
@@ -102,7 +102,7 @@ export default function CartPage() {
                       <button 
                         onClick={() => updateQuantity(item.product.id, item.quantity + 1, item.variant)}
                         className="p-2 text-foreground/70 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-full"
-                        aria-label="Increase quantity"
+                        aria-label={`Increase quantity of ${item.product.name}`}
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -111,7 +111,7 @@ export default function CartPage() {
                     <button 
                       onClick={() => removeItem(item.product.id, item.variant)}
                       className="text-foreground/50 hover:text-brand-terracotta transition-colors p-2 focus-visible:ring-2 focus-visible:ring-brand-terracotta focus-visible:outline-none rounded-full"
-                      aria-label="Remove item"
+                      aria-label={`Remove ${item.product.name} from cart`}
                     >
                       <Trash2 className="w-5 h-5" />
                     </button>
