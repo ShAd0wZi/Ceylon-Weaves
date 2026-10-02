@@ -14,3 +14,7 @@
 ## 2024-05-18 - Icon-only buttons lacking ARIA labels
 **Learning:** In internal admin interfaces, utility actions like Edit and Delete are often implemented as icon-only buttons (`lucide-react` icons) without text or `aria-label`s, rendering them inaccessible to screen readers. They also sometimes lack visible focus styles for keyboard users.
 **Action:** When working on lists, data grids, or admin panels, proactively verify that all icon-only action buttons have descriptive `aria-label`s (e.g., `aria-label="Edit [item name]"`), apply `aria-hidden="true"` to the internal icons to prevent redundant or confusing screen reader announcements, and ensure adequate keyboard navigation styling using `focus-visible`.
+
+## 2024-05-18 - [Add context-specific aria-labels to lists of items]
+**Learning:** When using icon-only actions (e.g. edit, delete, adjust quantity) in a repeating list of items, generic aria-labels like "Delete item" lack sufficient context for screen reader users who may navigate sequentially.
+**Action:** Always include the item's specific identifier (e.g., name or title) in the `aria-label` attribute (e.g., ``aria-label={`Remove ${item.name} from cart`}``) for icon-only buttons within lists.
