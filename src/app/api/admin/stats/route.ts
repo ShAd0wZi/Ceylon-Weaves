@@ -21,13 +21,19 @@ export async function GET() {
       // Total Revenue (Sum of all completed orders)
       supabaseAdmin.from('orders').select('total_amount').neq('status', 'cancelled'),
       // Total Orders
-      supabaseAdmin.from('orders').select('*', { count: 'exact', head: true }),
+      // ⚡ Bolt: Performance Optimization
+      // Select minimal fields for database counts to prevent unnecessary payload parsing and over-fetching
+      supabaseAdmin.from('orders').select('id', { count: 'exact', head: true }),
       // Total Customers (from auth.users)
       supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 }),
       // Active Subscribers
-      supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }).eq('is_active', true),
+      // ⚡ Bolt: Performance Optimization
+      // Select minimal fields for database counts
+      supabaseAdmin.from('newsletter_subscribers').select('id', { count: 'exact', head: true }).eq('is_active', true),
       // Recent Orders (last 5)
-      supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false }).limit(5)
+      // ⚡ Bolt: Performance Optimization
+      // Explicitly specify required fields instead of using .select('*') to prevent overfetching
+      supabaseAdmin.from('orders').select('id, user_id, created_at, total_amount, status').order('created_at', { ascending: false }).limit(5)
     ]);
 
     const { data: revenueData, error: revError } = revenueResponse;

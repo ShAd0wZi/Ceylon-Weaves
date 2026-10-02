@@ -42,3 +42,6 @@
 ## 2024-05-18 - Admin Dashboard Data Fetching Waterfall
 **Learning:** Found a severe server-side data fetching waterfall in `src/app/api/admin/stats/route.ts` where 5 independent database queries to Supabase were being awaited sequentially.
 **Action:** When multiple independent queries are needed on the backend (e.g., for aggregate dashboards), always bundle them into `Promise.all` to fetch concurrently and significantly reduce overall API latency.
+## 2024-10-24 - [Optimize Count Queries in Supabase]
+**Learning:** Using `.select('*', { count: 'exact', head: true })` for database count queries forces the backend to parse all columns in the response payload before discarding them, leading to unnecessary processing overhead.
+**Action:** Always explicitly select a minimal single column, like `.select('id', { count: 'exact', head: true })`, for exact count queries in Supabase to reduce parsing load and prevent overfetching.
