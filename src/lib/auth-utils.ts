@@ -5,8 +5,10 @@ import { User } from '@supabase/supabase-js';
  * Supports checking:
  * 1. app_metadata.is_admin (standard Supabase RBAC claim)
  * 2. app_metadata.role === 'admin'
- * 3. user_metadata.is_admin (fallback for accounts with metadata stored in user_metadata)
- * 4. user_metadata.role === 'admin'
+ *
+ * 🛡️ Sentinel: Removed fallback checks for user_metadata.
+ * user_metadata is intrinsically user-modifiable via supabase.auth.updateUser(),
+ * allowing arbitrary users to grant themselves admin access (Privilege Escalation).
  */
 export function isUserAdmin(
   user:
@@ -21,14 +23,10 @@ export function isUserAdmin(
   if (!user) return false;
 
   const appMeta = user.app_metadata;
-  const userMeta = user.user_metadata;
 
   return (
     appMeta?.is_admin === true ||
     appMeta?.is_admin === 'true' ||
-    appMeta?.role === 'admin' ||
-    userMeta?.is_admin === true ||
-    userMeta?.is_admin === 'true' ||
-    userMeta?.role === 'admin'
+    appMeta?.role === 'admin'
   );
 }
