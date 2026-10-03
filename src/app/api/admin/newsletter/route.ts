@@ -7,9 +7,12 @@ export async function GET() {
   if (authError) return authError;
 
   try {
+    // ⚡ Bolt: Performance Optimization
+    // Replaced `.select('*')` with explicitly requested fields for the admin newsletter subscribers list.
+    // This prevents over-fetching and reduces payload size and database query latency.
     const { data: subscribers, error } = await supabaseAdmin
       .from('newsletter_subscribers')
-      .select('*')
+      .select('id, email, is_active, subscribed_at, created_at')
       .order('subscribed_at', { ascending: false });
 
     if (error) throw error;
