@@ -26,3 +26,7 @@
 **Vulnerability:** The application used `user.user_metadata?.is_admin` to check for administrative privileges in API routes, Next.js middleware (proxy), and login flow.
 **Learning:** Supabase allows authenticated users to freely update their own `user_metadata` via the client API (`supabase.auth.updateUser({ data: { is_admin: true } })`). Using this for role-based authorization creates a critical privilege escalation vulnerability where any user can grant themselves admin access.
 **Prevention:** Always use `app_metadata` (e.g., `user.app_metadata.is_admin`) for authorization checks and roles. `app_metadata` can only be modified by the server using a `service_role` key and is secure against client-side tampering.
+## 2025-02-28 - [Prevent Open Redirect Vulnerabilities]
+**Vulnerability:** The application blindly used a user-provided `redirect` query parameter to set `window.location.href`, allowing attackers to construct malicious links (e.g., `?redirect=https://evil.com`) that would redirect users to arbitrary external sites after login.
+**Learning:** Never trust user input for redirects. Open redirects can be used in phishing attacks to steal credentials or distribute malware.
+**Prevention:** Always validate that redirect parameters are safe relative paths before using them. Ensure the path starts with a single slash (`/`) and does not start with a double slash (`//`), which could be interpreted as a protocol-relative absolute URL.
