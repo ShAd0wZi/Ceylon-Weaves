@@ -44,6 +44,20 @@ export function Navbar() {
     }
   }, []);
 
+  // Keyboard shortcut for search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
+        setHasMountedSearch(true);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const navLinks = [
     { href: '/shop', label: 'Shop' },
     { href: '/about', label: 'Our Craft' },
@@ -118,9 +132,11 @@ export function Navbar() {
                 aria-label="Search"
                 aria-expanded={searchOpen}
                 aria-controls="search-overlay"
-                className="text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
+                aria-keyshortcuts="Meta+K"
+                className="flex items-center gap-1.5 text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
               >
-                <Search className="w-5 h-5" />
+                <Search className="w-5 h-5" aria-hidden="true" />
+                <kbd className="hidden sm:inline-flex text-[10px] font-medium font-sans border border-current rounded px-1.5 py-0.5 opacity-60">⌘K</kbd>
               </button>
               <Link href="/account" aria-label="Account" className="text-foreground hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
                 <User className="w-5 h-5" />
