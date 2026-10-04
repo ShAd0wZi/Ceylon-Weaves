@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const { data: enquiries, error } = await supabaseAdmin
       .from('contact_enquiries')
-      .select('*')
+      .select('id, first_name, last_name, email, message, is_read, submitted_at, created_at')
       .order('submitted_at', { ascending: false });
 
     if (error) throw error;
