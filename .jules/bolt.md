@@ -45,3 +45,9 @@
 ## 2024-06-25 - [Prevent Over-fetching in Database Queries]
 **Learning:** Using `.select('*')` with Supabase pulls down all columns from a table. For list views (like the orders page), this often includes fields (like JSON line items, metadata, addresses) that are only needed on detail pages, leading to inflated payloads, increased latency, and higher memory usage.
 **Action:** Always specify the exact required fields in Supabase queries (e.g., `.select('id, user_id, created_at, total_amount, status')`) to minimize the data payload and improve overall application performance.
+## 2024-10-04 - [Prevent Over-fetching in Database Queries]
+**Learning:** Using `.select('*')` with Supabase pulls down all columns from a table. For list views (like the admin enquiries and newsletter pages), this often includes fields that are only needed on detail pages, leading to inflated payloads, increased latency, and higher memory usage.
+**Action:** Always specify the exact required fields in Supabase queries (e.g., `.select('id, first_name, last_name, email, message, is_read, submitted_at, created_at')`) to minimize the data payload and improve overall application performance.
+## 2024-10-04 - [Prevent Over-fetching in Count Queries]
+**Learning:** Using `.select('*', { count: 'exact', head: true })` with Supabase might fetch unnecessary row data along with the count, depending on the client library version and server configuration.
+**Action:** When performing count-only queries, explicitly select a single minimal column like `.select('id', { count: 'exact', head: true })` to prevent potential over-fetching and improve query performance.
