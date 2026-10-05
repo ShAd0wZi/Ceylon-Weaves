@@ -57,9 +57,12 @@ export default async function ProductPage(props: {
 }) {
   const params = await props.params;
 
+  // ⚡ Bolt: Performance Optimization
+  // Replaced `.select("*")` with explicit fields to prevent over-fetching unused database columns.
+  // Impact: Reduces payload size and latency for product pages.
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select("id, slug, name, price, images, category, variants, description, material, care_instructions, origin")
     .eq("slug", params.slug)
     .single();
 
