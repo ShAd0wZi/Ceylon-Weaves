@@ -17,3 +17,6 @@
 ## 2024-11-25 - Keyboard Shortcut Hints
 **Learning:** Adding keyboard shortcuts (like `Cmd+K` for search) improves power-user experience, but without visual hints, users won't discover them. Furthermore, adding `<kbd>` hints directly into existing icon buttons requires careful styling so it doesn't break alignment or look out of place on mobile devices.
 **Action:** Use the `<kbd>` tag styled with `text-[10px] font-medium font-sans border border-current rounded px-1.5 py-0.5 opacity-60` to display shortcut hints next to icons, and wrap the parent in `flex items-center gap-1.5`. Always hide these on mobile using `hidden sm:inline-flex`.
+## 2026-10-06 - Consistent Keyboard Navigation Focus Styles
+**Learning:** Secondary buttons and interactive elements without explicit focus styles (like the Sign Out button) become invisible to keyboard users navigating via Tab, causing confusion about their location on the page.
+**Action:** Always verify that every interactive element (buttons, links, form fields) has clear visible focus styles. Ensure standard utility classes like `focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm` are consistently applied across all focusable elements, not just main navigation.
