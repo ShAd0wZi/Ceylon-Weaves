@@ -97,7 +97,7 @@ export default function AccountPage() {
         <h1 className="font-serif text-4xl font-bold">My Account</h1>
         <button 
           onClick={handleSignOut}
-          className="text-foreground/70 hover:text-brand-orange transition-colors"
+          className="text-foreground/70 hover:text-brand-orange transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm"
         >
           Sign Out
         </button>
