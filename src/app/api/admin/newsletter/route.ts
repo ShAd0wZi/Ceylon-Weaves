@@ -7,9 +7,10 @@ export async function GET() {
   if (authError) return authError;
 
   try {
+    // ⚡ Bolt: Prevent over-fetching by explicitly selecting only the fields required for the newsletter subscribers list.
     const { data: subscribers, error } = await supabaseAdmin
       .from('newsletter_subscribers')
-      .select('*')
+      .select('id, email, is_active, subscribed_at, created_at')
       .order('subscribed_at', { ascending: false });
 
     if (error) throw error;
