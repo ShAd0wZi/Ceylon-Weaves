@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase-browser";
+import { Loader2 } from "lucide-react";
 
 const supabase = createClient();
 
@@ -137,9 +138,16 @@ export default function CheckoutPage() {
           <button 
             type="submit"
             disabled={isProcessing}
-            className="w-full py-4 rounded-full font-medium transition-colors bg-brand-green hover:bg-brand-green/90 text-white disabled:opacity-70 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none"
+            className="w-full py-4 flex justify-center items-center gap-2 rounded-full font-medium transition-colors bg-brand-green hover:bg-brand-green/90 text-white disabled:opacity-70 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none"
           >
-            {isProcessing ? 'Redirecting to Stripe...' : `Proceed to Payment (£${total.toFixed(2)})`}
+            {isProcessing ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                Redirecting to Stripe...
+              </>
+            ) : (
+              `Proceed to Payment (£${total.toFixed(2)})`
+            )}
           </button>
 
           <div className="flex flex-wrap justify-center gap-6 mt-6 text-xs text-foreground/60">
