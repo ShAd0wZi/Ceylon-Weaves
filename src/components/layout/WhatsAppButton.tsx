@@ -1,12 +1,18 @@
 export function WhatsAppButton() {
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-6 right-6 z-50 flex items-center group">
+      <div
+        role="tooltip"
+        className="absolute right-[calc(100%+0.75rem)] px-3 py-1.5 bg-foreground text-background text-sm font-medium rounded-lg opacity-0 translate-x-2 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 whitespace-nowrap shadow-md"
+      >
+        Chat with us
+      </div>
       <a
         href="https://wa.me/447951324601?text=Hello%20Ceylon%20Weaves%2C%20I%20have%20a%20question%20about%20your%20products."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contact us on WhatsApp"
-        className="bg-[#25D366] hover:bg-[#1da851] w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors"
+        className="bg-[#25D366] hover:bg-[#1da851] w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
