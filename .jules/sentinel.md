@@ -30,3 +30,7 @@
 **Vulnerability:** The application blindly used a user-provided `redirect` query parameter to set `window.location.href`, allowing attackers to construct malicious links (e.g., `?redirect=https://evil.com`) that would redirect users to arbitrary external sites after login.
 **Learning:** Never trust user input for redirects. Open redirects can be used in phishing attacks to steal credentials or distribute malware.
 **Prevention:** Always validate that redirect parameters are safe relative paths before using them. Ensure the path starts with a single slash (`/`) and does not start with a double slash (`//`), which could be interpreted as a protocol-relative absolute URL.
+## 2024-10-08 - [Privilege Escalation via user_metadata]
+**Vulnerability:** Authorization logic used `user_metadata` as a fallback to determine admin privileges.
+**Learning:** `user_metadata` is inherently user-modifiable via the Supabase client API (`supabase.auth.updateUser()`). This allows any authenticated user to elevate their own privileges by setting `is_admin: true` in their metadata. The vulnerability was compounded by logic that auto-synced `user_metadata` into the secure `app_metadata`.
+**Prevention:** Always use `app_metadata` for authorization roles. Never trust or fall back to `user_metadata` for anything related to permissions or access control.
