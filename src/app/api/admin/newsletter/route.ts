@@ -9,7 +9,8 @@ export async function GET() {
   try {
     const { data: subscribers, error } = await supabaseAdmin
       .from('newsletter_subscribers')
-      .select('*')
+      // ⚡ Bolt: Explicitly select only fields consumed by newsletter UI to prevent overfetching.
+      .select('id, email, is_active, subscribed_at, created_at')
       .order('subscribed_at', { ascending: false });
 
     if (error) throw error;
