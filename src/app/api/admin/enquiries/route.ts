@@ -9,7 +9,10 @@ export async function GET() {
   try {
     const { data: enquiries, error } = await supabaseAdmin
       .from('contact_enquiries')
-      .select('*')
+      // ⚡ Bolt: Performance Optimization
+      // Replaced `.select('*')` with explicitly requested fields for the admin contact enquiries list.
+      // This prevents over-fetching unused data and reduces the database query payload size.
+      .select('id, first_name, last_name, email, message, is_read, submitted_at, created_at')
       .order('submitted_at', { ascending: false });
 
     if (error) throw error;
