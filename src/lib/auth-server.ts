@@ -2,7 +2,6 @@ import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { isUserAdmin } from '@/lib/auth-utils';
-import { supabaseAdmin } from '@/lib/supabase-admin';
 
 export async function requireAdmin() {
   const cookieStore = await cookies();
@@ -40,17 +39,6 @@ export async function requireAdmin() {
   
   if (!isAdmin) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-  }
-
-  // Ensure app_metadata is synchronized if admin status was only in user_metadata
-  if (user.user_metadata?.is_admin === true && !user.app_metadata?.is_admin) {
-    try {
-      await supabaseAdmin.auth.admin.updateUserById(user.id, {
-        app_metadata: { ...user.app_metadata, is_admin: true },
-      });
-    } catch (e) {
-      console.error('Failed to sync app_metadata for admin user:', e);
-    }
   }
 
   return null; // Return null if authorized
