@@ -303,7 +303,9 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
                 <button 
                   type="button" 
                   onClick={() => removeImage(index)}
-                  className="absolute top-1 right-1 p-1.5 bg-white/90 text-red-500 hover:text-red-700 rounded-md shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                  aria-label={`Remove image ${index + 1}`}
+                  title={`Remove image ${index + 1}`}
+                  className="absolute top-1 right-1 p-1.5 bg-white/90 text-red-500 hover:text-red-700 rounded-md shadow-sm opacity-0 group-hover:opacity-100 transition-opacity focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none focus-visible:opacity-100"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -407,7 +409,9 @@ export function ProductForm({ initialData, isEdit }: ProductFormProps) {
               <button 
                 type="button" 
                 onClick={() => removeVariant(index)}
-                className="p-2 mb-0.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md"
+                aria-label={variant.size ? `Remove variant ${variant.size}` : "Remove variant"}
+                title={variant.size ? `Remove variant ${variant.size}` : "Remove variant"}
+                className="p-2 mb-0.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none"
               >
                 <Trash2 className="w-5 h-5" />
               </button>
