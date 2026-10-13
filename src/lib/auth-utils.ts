@@ -5,8 +5,9 @@ import { User } from '@supabase/supabase-js';
  * Supports checking:
  * 1. app_metadata.is_admin (standard Supabase RBAC claim)
  * 2. app_metadata.role === 'admin'
- * 3. user_metadata.is_admin (fallback for accounts with metadata stored in user_metadata)
- * 4. user_metadata.role === 'admin'
+ *
+ * Security Note: We NEVER check user_metadata for authorization,
+ * as users can modify their own user_metadata via the client API.
  */
 export function isUserAdmin(
   user:
@@ -21,14 +22,10 @@ export function isUserAdmin(
   if (!user) return false;
 
   const appMeta = user.app_metadata;
-  const userMeta = user.user_metadata;
 
   return (
     appMeta?.is_admin === true ||
     appMeta?.is_admin === 'true' ||
-    appMeta?.role === 'admin' ||
-    userMeta?.is_admin === true ||
-    userMeta?.is_admin === 'true' ||
-    userMeta?.role === 'admin'
+    appMeta?.role === 'admin'
   );
 }
