@@ -59,7 +59,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className="bg-brand-green hover:bg-brand-green/90 disabled:opacity-60 disabled:cursor-not-allowed text-white px-8 py-4 rounded-full font-medium transition-colors flex items-center justify-center gap-2"
+          className="bg-brand-green hover:bg-brand-green/90 disabled:opacity-60 disabled:cursor-not-allowed text-white px-8 py-4 rounded-full font-medium transition-colors flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {status === 'loading' ? (
             <>

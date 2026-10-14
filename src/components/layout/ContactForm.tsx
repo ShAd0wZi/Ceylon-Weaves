@@ -151,7 +151,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading" || status === "success"}
-          className="w-full flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green/90 text-white font-medium py-4 rounded-lg transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green/90 text-white font-medium py-4 rounded-lg transition-colors disabled:opacity-70 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {status === "loading" ? (
             <>

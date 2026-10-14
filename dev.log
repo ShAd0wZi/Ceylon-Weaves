@@ -1,0 +1,29 @@
+
+> ceylon_weaves@0.1.0 dev /app
+> next dev
+
+▲ Next.js 16.3.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 625ms
+✓ Running next.config.ts took 58ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+○ Compiling / ...
+Image with src "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2574&auto=format&fit=crop" is using quality "85" which is not configured in images.qualities [75]. Please update your config to [75, 85].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+ GET / 200 in 6.0s (next.js: 4.8s, proxy.ts: 403ms, application-code: 855ms)
+⨯ upstream image response failed for https://images.unsplash.com/photo-1596455607563-ad6193f76b19?q=80&w=2670&auto=format&fit=crop 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1583391733958-d19f0b36e2f1?q=80&w=2670&auto=format&fit=crop 404
+[browser] Image with src "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2574&auto=format&fit=crop" is using quality "85" which is not configured in images.qualities [75]. Please update your config to [75, 85].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+ GET / 200 in 103ms (next.js: 6ms, proxy.ts: 10ms, application-code: 87ms)
+⨯ upstream image response failed for https://images.unsplash.com/photo-1583391733958-d19f0b36e2f1?q=80&w=2670&auto=format&fit=crop 404
+⨯ upstream image response failed for https://images.unsplash.com/photo-1596455607563-ad6193f76b19?q=80&w=2670&auto=format&fit=crop 404
+[browser] Image with src "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2574&auto=format&fit=crop" is using quality "85" which is not configured in images.qualities [75]. Please update your config to [75, 85].
+Read more: https://nextjs.org/docs/messages/next-image-unconfigured-qualities
+ GET /contact 200 in 822ms (next.js: 718ms, proxy.ts: 9ms, application-code: 96ms)
