@@ -17,3 +17,7 @@
 ## 2024-11-25 - Keyboard Shortcut Hints
 **Learning:** Adding keyboard shortcuts (like `Cmd+K` for search) improves power-user experience, but without visual hints, users won't discover them. Furthermore, adding `<kbd>` hints directly into existing icon buttons requires careful styling so it doesn't break alignment or look out of place on mobile devices.
 **Action:** Use the `<kbd>` tag styled with `text-[10px] font-medium font-sans border border-current rounded px-1.5 py-0.5 opacity-60` to display shortcut hints next to icons, and wrap the parent in `flex items-center gap-1.5`. Always hide these on mobile using `hidden sm:inline-flex`.
+
+## 2024-10-14 - Explicit Focus Styles on Custom Buttons
+**Learning:** Primary action buttons and text links that use custom backgrounds or overrides (like `bg-brand-green` or `underline`) often obscure the browser's default focus ring, reducing accessibility for keyboard navigators.
+**Action:** Always ensure explicitly defined `focus-visible` classes (e.g., `focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:outline-none`) are applied to interactive elements with custom styling.

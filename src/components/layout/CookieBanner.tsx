@@ -32,7 +32,7 @@ export function CookieBanner() {
         <div className="p-4 sm:p-5 rounded-2xl bg-background shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-brand-sand flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-foreground/80 text-center sm:text-left flex-1">
             We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking &quot;Accept&quot;, you consent to our use of cookies. Read our{" "}
-            <Link href="/cookies" className="font-semibold underline hover:text-brand-orange">
+            <Link href="/cookies" className="font-semibold underline hover:text-brand-orange focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-sm">
               Cookie Policy
             </Link>
             .
@@ -40,13 +40,13 @@ export function CookieBanner() {
           <div className="flex gap-3 flex-shrink-0 w-full sm:w-auto justify-center sm:justify-end">
             <button
               onClick={declineCookie}
-              className="px-5 py-2.5 text-sm font-medium text-foreground/70 hover:bg-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-lg transition-colors"
+              className="px-5 py-2.5 text-sm font-medium text-foreground/70 hover:bg-brand-sand/30 transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:outline-none rounded-lg"
             >
               Decline
             </button>
             <button
               onClick={acceptCookie}
-              className="px-6 py-2.5 text-sm font-medium bg-brand-green text-white hover:bg-brand-green/90 rounded-lg transition-colors"
+              className="px-6 py-2.5 text-sm font-medium bg-brand-green text-white hover:bg-brand-green/90 rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Accept
             </button>
