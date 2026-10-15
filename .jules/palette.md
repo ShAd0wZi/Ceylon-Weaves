@@ -17,3 +17,7 @@
 ## 2024-11-25 - Keyboard Shortcut Hints
 **Learning:** Adding keyboard shortcuts (like `Cmd+K` for search) improves power-user experience, but without visual hints, users won't discover them. Furthermore, adding `<kbd>` hints directly into existing icon buttons requires careful styling so it doesn't break alignment or look out of place on mobile devices.
 **Action:** Use the `<kbd>` tag styled with `text-[10px] font-medium font-sans border border-current rounded px-1.5 py-0.5 opacity-60` to display shortcut hints next to icons, and wrap the parent in `flex items-center gap-1.5`. Always hide these on mobile using `hidden sm:inline-flex`.
+
+## 2025-01-22 - Dynamic ARIA Labels for List Items
+**Learning:** Icon-only action buttons within repeating lists (like cart items or table rows) are often given generic `aria-label`s (e.g., "Remove item"). This makes it difficult for screen reader users to know which specific item the action applies to without reading the surrounding context.
+**Action:** When working on repeating lists, ensure that icon-only action buttons have context-specific `aria-label` attributes that include the item's unique identifier or name (e.g., `aria-label={"Remove " + item.name + " from cart"}`).
