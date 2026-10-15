@@ -27,7 +27,10 @@ export async function GET() {
       // Active Subscribers
       supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }).eq('is_active', true),
       // Recent Orders (last 5)
-      supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false }).limit(5)
+      // ⚡ Bolt: Performance Optimization
+      // Replaced `.select('*')` with explicitly requested fields for the recent orders query.
+      // This prevents over-fetching heavy unused fields (like shipping details) reducing payload size.
+      supabaseAdmin.from('orders').select('id, user_id, created_at, total_amount, status').order('created_at', { ascending: false }).limit(5)
     ]);
 
     const { data: revenueData, error: revError } = revenueResponse;
