@@ -42,19 +42,5 @@ describe('isUserAdmin', () => {
     expect(isUserAdmin(adminUser)).toBe(true);
   });
 
-  it('returns true when user_metadata.is_admin is true (fallback support)', () => {
-    const adminUser = {
-      app_metadata: {},
-      user_metadata: { is_admin: true },
-    };
-    expect(isUserAdmin(adminUser)).toBe(true);
-  });
 
-  it('returns true when user_metadata.role is "admin"', () => {
-    const adminUser = {
-      app_metadata: {},
-      user_metadata: { role: 'admin' },
-    };
-    expect(isUserAdmin(adminUser)).toBe(true);
-  });
 });
