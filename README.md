@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ceylon Weaves
 
-## Getting Started
+Ceylon Weaves is an online storefront for Sri Lankan handloom textiles, connecting customers with traditional craftsmanship and artisan-made clothing and home goods. The site combines a product catalogue and shopping experience with customer accounts, secure checkout, and tools for managing the shop.
 
-First, run the development server:
+## Features
+
+- Browse products by category, filter the catalogue, and sort by newest or price
+- View product details, choose available variants, and manage a persistent shopping cart
+- Create an account, sign in, and access customer account pages
+- Check out with Stripe, with prices verified against the product catalogue on the server
+- Manage products, orders, customers, contact enquiries, and newsletter subscribers in the admin area
+- Collect contact enquiries and newsletter subscriptions, with optional Cloudflare Turnstile verification
+- Explore brand, craft, shipping, size, FAQ, and policy information
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) App Router, [React](https://react.dev/), and TypeScript
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Supabase](https://supabase.com/) for authentication and data storage
+- [Stripe Checkout](https://stripe.com/payments/checkout) for payments
+- [Vitest](https://vitest.dev/) and Testing Library for tests
+
+## Getting started
+
+### Prerequisites
+
+- Node.js and npm
+- A Supabase project
+- A Stripe account for checkout and order processing
+
+### Install and configure
+
+```bash
+npm ci
+```
+
+Create `.env.local` in the project root and set the variables below.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Public Supabase key used by the app |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-only key for privileged admin and form operations; never expose it to the browser |
+| `STRIPE_SECRET_KEY` | Yes for checkout | Stripe secret API key |
+| `STRIPE_WEBHOOK_SECRET` | Yes for order processing | Signing secret for the Stripe webhook |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical site origin used for checkout return URLs, e.g. `http://localhost:3000` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional | Cloudflare Turnstile site key for contact and newsletter forms |
+| `TURNSTILE_SECRET_KEY` | Optional | Matching server-side Turnstile secret; configure together with the site key to enable verification |
+
+Do not commit `.env.local` or share secret keys. Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser and must not contain secrets.
+
+### Prepare Supabase
+
+Apply the SQL files in `supabase/migrations/` to your Supabase project in ascending filename order. These migrations create the application tables and configure row-level security. Add product records to the `products` table (or use the admin product tools) before expecting the storefront to show catalogue items.
+
+To grant an account access to `/admin`, set its Supabase user metadata to identify it as an administrator, for example `app_metadata: { "role": "admin" }` or `app_metadata: { "is_admin": true }`. Keep the service-role key server-side.
+
+### Run the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stripe setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure a Stripe webhook endpoint pointing to:
 
-## Learn More
+```text
+https://<your-domain>/api/webhooks/stripe
+```
 
-To learn more about Next.js, take a look at the following resources:
+Subscribe it to the `checkout.session.completed` event and set the endpoint's signing secret as `STRIPE_WEBHOOK_SECRET`. Checkout is configured for card payments and UK shipping in GBP. The app applies standard shipping below £50 and free shipping above £50.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Useful commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev     # Start the local development server
+npm run lint    # Run ESLint
+npm test        # Run the test suite once
+npm run build   # Create a production build
+npm start       # Serve the production build
+```
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+  app/                 Storefront pages, API routes, and admin pages
+  components/          Shared layout, shop, and admin components
+  lib/                 Supabase, Stripe, authentication, and utilities
+  store/               Shopping cart state
+  types/               Shared TypeScript types
+supabase/
+  migrations/          Ordered database migrations
+  schema.sql           Database schema reference
+```
